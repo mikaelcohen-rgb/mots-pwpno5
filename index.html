@@ -622,7 +622,8 @@ const CFG = {
   minChoices: 4, maxChoices: 8,
   wrongPause: 2000,
   consGaps: [2, 5],     // mot raté : revient 2 questions plus tard, puis 5 ; 2 réussites espacées = consolidé pour aujourd'hui
-  maxCons: 4            // mots en consolidation en même temps (au-delà : pas de mot nouveau)
+  maxCons: 4,           // mots en consolidation en même temps (au-delà : pas de mot nouveau)
+  knownMaster: 0.75     // mot juste du premier coup ET prévu facile (≥ 75 %) : acquis tout de suite, pas de répétition
 };
 // Curseur par enfant : taux de réussite visé, mots nouveaux minimum par séance,
 // et chance visée de connaître un mot nouveau (plus bas = plus dur).
@@ -669,6 +670,8 @@ const list = f => Object.keys(S.words).filter(w=>BY_W[w] && f(S.words[w]));
 const masteredList = () => list(r=>r.m);
 const learnedList  = () => list(r=>r.m && r.o==='learn');
 const activeList   = () => list(r=>!r.m);
+const learningList = () => list(r=>!r.m && r.o==='learn');     // vrais mots en apprentissage (ratés au moins une fois)
+const restOk = w => (S.words[w].next||'') <= today();          // un mot « au repos » ne revient pas avant ce jour-là
 const unseen       = () => WORDS.filter(x=>!S.words[x.w]).map(x=>x.w);
 const level = () => Math.max(1, Math.round((S.theta + 1.5) * 3));
 
@@ -700,7 +703,7 @@ function consUpdate(w, ok){
     c = sess.cons[w] = {hits:0, due:0};
   } else if(c.hits >= CFG.consGaps.length) return;
   if(ok) c.hits++; else c.hits = 0;
-  if(c.hits >= CFG.consGaps.length) return;
+  if(c.hits >= CFG.consGaps.length){ S.words[w].next = addDays(today(), 1); return; }   // consolidé : repos jusqu'à demain
   // l'écart prévu (2 puis 5), resserré si la fin de séance approche, pour que tous les retours tiennent dans les 22
   const left = CFG.sessionN - sess.asked, need = CFG.consGaps.length - c.hits;
   c.due = sess.asked + Math.max(1, Math.min(CFG.consGaps[c.hits], Math.floor(left / need)));
@@ -719,9 +722,9 @@ function pickWord(last){
   const cw = consDue(last) || consUrgent(last); if(cw) return cw;
   if(sess.placement){
     if(canAddNew()){ const w = frontierWord(0.5); if(w){ introduce(w); sess.newAsked++; return w; } }
-    return reviewWord(last, true);
+    return easyNew(last);
   }
-  if(!canAddNew()) return reviewWord(last, true);
+  if(!canAddNew()) return easyNew(last);
   const n = sess.asked;
   // garantir les mots nouveaux du jour, tôt dans la séance
   if(sess.introduced < P.newMin && n >= 1 && n % 3 === 1){ const w = frontierWord(S.pNew); if(w){ introduce(w); return w; } }
@@ -731,14 +734,19 @@ function pickWord(last){
   }
   // agrandir le groupe de mots en cours si ça va bien
   const okToGrow = S.recent.length < 6 || acc() >= P.target - 0.1;
-  if(activeList().length < S.poolTarget && okToGrow){ const w = frontierWord(S.pNew); if(w){ introduce(w); return w; } }
+  if(learningList().length < S.poolTarget && okToGrow){ const w = frontierWord(S.pNew); if(w){ introduce(w); return w; } }
   return reviewWord(last, false);
+}
+// fin de séance (plus de place pour consolider un raté) : un mot nouveau mais probablement connu, plutôt qu'une répétition
+function easyNew(last){
+  if(!consFull()){ const w = frontierWord(Math.min(0.92, S.pNew + 0.35)); if(w){ introduce(w); return w; } }
+  return reviewWord(last, true);
 }
 // mot déjà vu : révision d'un mot acquis de temps en temps, sinon le mot en cours le plus en retard
 function reviewWord(last, noNew){
   const dueM = masteredList().filter(w=>(S.words[w].rev||'') <= today() && w!==last);
   if(dueM.length && Math.random() < 0.15) return dueM[Math.floor(Math.random()*dueM.length)];
-  let act = activeList().filter(w=>w!==last);
+  let act = activeList().filter(w=>w!==last && restOk(w));
   if(!act.length && !noNew){ const w = frontierWord(S.pNew); if(w){ introduce(w); return w; } }
   if(!act.length) act = masteredList().filter(w=>w!==last);
   if(!act.length) act = consPending().length ? consPending() : Object.keys(S.words);
@@ -766,12 +774,16 @@ function record(w, ok){
   const r = S.words[w], first = r.fresh, d = today();
   // 1) le modèle n'apprend que sur les premières rencontres (sinon on mesurerait la répétition)
   if(first){
+    const pk = know(w);
     const e = (ok?1:0) - pCorrect(w);
     const k = sess.placement ? Math.max(0.35, 1.2/(1+0.25*sess.newAsked)) : 0.12;
     S.theta += k*e;
     const c = BY_W[w].c; S.dc[c] = Math.max(-1, Math.min(1, (S.dc[c]||0) + 0.1*e));
     S.bAdj[w] = Math.max(-1.5, Math.min(1.5, (S.bAdj[w]||0) - 0.3*e));
     r.fresh = false; r.o = ok ? 'known' : 'learn';
+    // connu du premier coup : facile → acquis tout de suite ; surprenant → une seule vérification un autre jour
+    if(ok && pk >= CFG.knownMaster){ r.m = true; r.ivl = 21; r.rev = addDays(d, 21); }
+    else if(ok) r.next = addDays(d, 1);
     if(ok) sess.knownNew++; else sess.discovered.push(w);
   }
   // 2) progression du mot
@@ -779,7 +791,7 @@ function record(w, ok){
   if(ok){
     r.s++;
     if(!r.days.includes(d)){ r.days.push(d); r.days = r.days.slice(-5); }
-    if(r.m){ r.ivl = Math.min((r.ivl||7)*2, 60); r.rev = addDays(d, r.ivl); }
+    if(r.m){ if(!first){ r.ivl = Math.min((r.ivl||7)*2, 60); r.rev = addDays(d, r.ivl); } }
     else {
       r.due = S.q + [3,6,10][Math.min(r.s-1,2)];
       const need = r.o === 'known' ? 2 : 3;     // déjà connu : une confirmation un autre jour suffit
@@ -831,17 +843,25 @@ function resetTest(){
   if(HAS_G) gcall('resetState', KID).catch(()=>{});
   showHome();
 }
+// anciens états : un mot connu du premier coup restait « en cours » et revenait sans cesse
+function fixKnown(){
+  Object.keys(S.words).forEach(w=>{ const r = S.words[w];
+    if(!BY_W[w] || r.m || r.o !== 'known' || r.wrong) return;
+    if(r.s >= 2 || know(w) >= CFG.knownMaster){ r.m = true; r.ivl = 21; r.rev = addDays(today(), 21); }
+    else if(!r.next) r.next = addDays(r.days[r.days.length-1] || today(), 1);
+  });
+}
 async function choose(k){
   if(k === 'test') return show('sMik');
   KID = k; P = KIDS[k]; localStorage.setItem(lsKey('kid'), k);
   let st = null; try{ st = JSON.parse(localStorage.getItem(lsKey('state_'+k)) || 'null'); }catch(e){}
-  S = (st && st.v === 2) ? st : newState();
+  S = (st && st.v === 2) ? st : newState(); fixKnown();
   showHome();
   if(HAS_G){
     $('loadTxt').textContent = 'טוֹעֵן…'; $('startBtn').disabled = true;
     try{
       const remote = await gcall('loadState', k);
-      if(remote){ const r = JSON.parse(remote); if(r.v === 2 && (r.updated||0) > (S.updated||0)) S = r; }
+      if(remote){ const r = JSON.parse(remote); if(r.v === 2 && (r.updated||0) > (S.updated||0)){ S = r; fixKnown(); } }
     }catch(e){}
     $('startBtn').disabled = false; $('loadTxt').textContent = '';
     showHome();
