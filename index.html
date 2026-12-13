@@ -772,7 +772,9 @@ const CFG = {
 const KIDS = {
   milan:  {name:'Milan',  heb:'מִילָאן',  theta:1.4, target:0.72, newMin:3, pNew:0.45, choices:6},
   chiara: {name:'Chiara', heb:'קְיָארָה', theta:0.9, target:0.85, newMin:1, pNew:0.65, choices:4, maxCons:3},
-  mik:    {name:'Mik',    heb:'מִיק',     theta:2.0, target:0.75, newMin:3, pNew:0.45, choices:6, noMail:true}
+  mik:    {name:'Mik',    heb:'מִיק',     theta:2.0, target:0.75, newMin:3, pNew:0.45, choices:6, noMail:true},
+  // Oriana : part du niveau de Mik (θ 5,35 le 2026-12-13), placement adaptatif, pas de mail
+  oriana: {name:'Oriana', heb:'אוֹרִיאָנָה', theta:5.3, target:0.75, newMin:3, pNew:0.45, choices:6, noMail:true}
 };
 const CAT_GROUP = {nat:'n',bio:'n',obj:'n',plc:'n',abs:'n',emo:'n',soc:'n',sci:'n',job:'p',car:'p',vrb:'v',adj:'a'};
 const BY_W = Object.fromEntries(WORDS.map(x=>[x.w,x]));
