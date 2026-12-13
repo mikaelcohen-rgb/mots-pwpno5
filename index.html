@@ -561,14 +561,13 @@ const WORDS = [{"w":"מֶמְשָׁלָה","d":"קְבוּצַת הַשָּׂר�
 {"w":"קַו הַמַּשְׁוֶה","d":"קַו דִּמְיוֹנִי שֶׁמְּחַלֵּק אֶת כַּדּוּר הָאָרֶץ לַצָּפוֹן וְלִדְרוֹם","c":"sci","b":3.96}];
 // ================== RÉGLAGES ==================
 const CFG = {
-  goal: 15,             // bonnes réponses pour finir une séance
-  placementN: 18,       // questions du test de départ
+  sessionN: 22,         // nombre FIXE de questions par séance (test de départ compris) : la barre ne bouge jamais
+  newRoom: 7,           // pas de mot nouveau s'il reste moins de 7 questions (place pour le faire revenir 2 fois)
   window: 20,           // réponses récentes pour mesurer le taux
   minChoices: 4, maxChoices: 8,
   wrongPause: 2000,
   consGaps: [2, 5],     // mot raté : revient 2 questions plus tard, puis 5 ; 2 réussites espacées = consolidé pour aujourd'hui
-  maxCons: 4,           // mots en consolidation en même temps (au-delà : pas de mot nouveau)
-  hardCap: 45           // sécurité : la séance s'arrête quoi qu'il arrive après tant de questions
+  maxCons: 4            // mots en consolidation en même temps (au-delà : pas de mot nouveau)
 };
 // Curseur par enfant : taux de réussite visé, mots nouveaux minimum par séance,
 // et chance visée de connaître un mot nouveau (plus bas = plus dur).
@@ -645,24 +644,34 @@ function consUpdate(w, ok){
     if(ok || consFull()) return;
     c = sess.cons[w] = {hits:0, due:0};
   } else if(c.hits >= CFG.consGaps.length) return;
-  if(ok){ c.hits++; if(c.hits < CFG.consGaps.length) c.due = sess.asked + CFG.consGaps[c.hits]; }
-  else { c.hits = 0; c.due = sess.asked + CFG.consGaps[0]; }
+  if(ok) c.hits++; else c.hits = 0;
+  if(c.hits >= CFG.consGaps.length) return;
+  // l'écart prévu (2 puis 5), resserré si la fin de séance approche, pour que tous les retours tiennent dans les 22
+  const left = CFG.sessionN - sess.asked, need = CFG.consGaps.length - c.hits;
+  c.due = sess.asked + Math.max(1, Math.min(CFG.consGaps[c.hits], Math.floor(left / need)));
 }
-function canAddNew(){ return !consFull() && !(sess.placement ? sess.newAsked >= CFG.placementN : sess.correct >= CFG.goal); }
+const qLeft = () => CFG.sessionN - sess.asked;
+function canAddNew(){ return !consFull() && qLeft() >= CFG.newRoom; }
+// fin de séance proche : il faut placer les retours en attente maintenant
+function consUrgent(last){
+  const p = consPending(); if(!p.length) return null;
+  const need = p.reduce((t,w)=>t + CFG.consGaps.length - sess.cons[w].hits, 0);
+  if(need < qLeft()) return null;
+  return p.filter(w=>w!==last).sort((a,b)=>sess.cons[a].due-sess.cons[b].due)[0] || null;
+}
 
 function pickWord(last){
-  const cw = consDue(last); if(cw) return cw;
+  const cw = consDue(last) || consUrgent(last); if(cw) return cw;
   if(sess.placement){
     if(canAddNew()){ const w = frontierWord(0.5); if(w){ introduce(w); sess.newAsked++; return w; } }
-    return consPending().filter(w=>w!==last).sort((a,b)=>sess.cons[a].due-sess.cons[b].due)[0]
-        || consPending()[0] || frontierFallback(last);
+    return reviewWord(last, true);
   }
   if(!canAddNew()) return reviewWord(last, true);
   const n = sess.asked;
   // garantir les mots nouveaux du jour, tôt dans la séance
   if(sess.introduced < P.newMin && n >= 1 && n % 3 === 1){ const w = frontierWord(S.pNew); if(w){ introduce(w); return w; } }
   // garantir au moins un mot vraiment découvert : si rien aux 2/3, on tente plus dur
-  if(!sess.discovered.length && sess.correct >= CFG.goal*0.6 && sess.extraTries < 3 && n % 2 === 0){
+  if(!sess.discovered.length && sess.asked >= CFG.sessionN*0.4 && sess.extraTries < 3 && n % 2 === 0){
     const w = frontierWord(Math.max(0.2, S.pNew-0.25)); if(w){ sess.extraTries++; introduce(w); return w; }
   }
   // agrandir le groupe de mots en cours si ça va bien
@@ -670,7 +679,6 @@ function pickWord(last){
   if(activeList().length < S.poolTarget && okToGrow){ const w = frontierWord(S.pNew); if(w){ introduce(w); return w; } }
   return reviewWord(last, false);
 }
-function frontierFallback(last){ const w = frontierWord(0.5); if(w){ introduce(w); return w; } return masteredList()[0]; }
 // mot déjà vu : révision d'un mot acquis de temps en temps, sinon le mot en cours le plus en retard
 function reviewWord(last, noNew){
   const dueM = masteredList().filter(w=>(S.words[w].rev||'') <= today() && w!==last);
@@ -782,7 +790,7 @@ async function choose(k){
 function showHome(){
   const lastOk = S.lastDay === today() || S.lastDay === addDays(today(),-1);
   $('hello').textContent = 'שָׁלוֹם ' + P.heb + '!';
-  $('goalTxt').textContent = S.placed ? 'הַמְּשִׂימָה: ' + CFG.goal + ' תְּשׁוּבוֹת נְכוֹנוֹת'
+  $('goalTxt').textContent = S.placed ? 'הַמְּשִׂימָה: ' + CFG.sessionN + ' שְׁאֵלוֹת'
                                       : 'פַּעַם רִאשׁוֹנָה: מִבְחָן קָצָר כְּדֵי לִמְצֹא אֶת הָרָמָה שֶׁלְּךָ';
   $('stStreak').textContent = lastOk ? S.streakDays : 0;
   $('stMast').textContent = learnedList().length;
@@ -800,17 +808,11 @@ function startSession(){
 function updBar(){
   let a, b;
   if(fix){ a = fix.fixed; b = fix.total; }
-  else if(sess.placement){ a = sess.newAsked; b = CFG.placementN; }
-  else { a = Math.min(sess.correct, CFG.goal); b = CFG.goal; }
-  const pend = fix ? 0 : consPending().length;
-  $('countTxt').textContent = a + '/' + b + (pend ? '  🔁' + pend : '');
+  else { a = sess.asked; b = CFG.sessionN; }
+  $('countTxt').textContent = a + '/' + b;
   $('barFill').style.width = (100*a/b) + '%';
 }
-function sessionDone(){
-  if(sess.asked >= CFG.hardCap + (sess.placement ? CFG.placementN : 0)) return true;
-  if(consPending().length) return false;     // un mot raté doit être consolidé avant la fin
-  return sess.placement ? sess.newAsked >= CFG.placementN : sess.correct >= CFG.goal;
-}
+function sessionDone(){ return sess.asked >= CFG.sessionN; }
 
 function nextQ(){
   if(fix){ if(!fix.queue.length) return endFix(); }
