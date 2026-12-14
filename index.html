@@ -772,9 +772,9 @@ const CFG = {
 const KIDS = {
   milan:  {name:'Milan',  heb:'מִילָאן',  theta:1.4, target:0.72, newMin:3, pNew:0.45, choices:6},
   chiara: {name:'Chiara', heb:'קְיָארָה', theta:0.9, target:0.85, newMin:1, pNew:0.65, choices:4, maxCons:3},
-  mik:    {name:'Mik',    heb:'מִיק',     theta:2.0, target:0.75, newMin:3, pNew:0.45, choices:6, noMail:true},
+  mik:    {name:'Mik',    heb:'מִיק',     theta:2.0, target:0.75, newMin:3, pNew:0.45, choices:6, noMail:true, adult:true, consGaps:[4], maxCons:3},
   // Oriana : part du niveau de Mik (θ 5,35 le 2026-12-13), placement adaptatif, pas de mail
-  oriana: {name:'Oriana', heb:'אוֹרִיאָנָה', theta:5.3, target:0.75, newMin:3, pNew:0.45, choices:6, noMail:true}
+  oriana: {name:'Oriana', heb:'אוֹרִיאָנָה', theta:5.3, target:0.75, newMin:3, pNew:0.45, choices:6, noMail:true, adult:true, consGaps:[4], maxCons:3}
 };
 const CAT_GROUP = {nat:'n',bio:'n',obj:'n',plc:'n',abs:'n',emo:'n',soc:'n',sci:'n',job:'p',car:'p',vrb:'v',adj:'a'};
 const BY_W = Object.fromEntries(WORDS.map(x=>[x.w,x]));
@@ -832,7 +832,8 @@ function introduce(w){
 }
 
 // ---- consolidation dans la séance ----
-const consPending = () => Object.keys(sess.cons).filter(w=>sess.cons[w].hits < CFG.consGaps.length);
+const gaps = () => P.consGaps || CFG.consGaps;   // adultes : un seul retour dans la séance
+const consPending = () => Object.keys(sess.cons).filter(w=>sess.cons[w].hits < gaps().length);
 const consFull = () => consPending().length >= (P.maxCons || CFG.maxCons);
 function consDue(last){
   const due = consPending().filter(w=>sess.cons[w].due <= sess.asked && w!==last);
@@ -845,19 +846,19 @@ function consUpdate(w, ok){
   if(!c){
     if(ok || consFull()) return;
     c = sess.cons[w] = {hits:0, due:0};
-  } else if(c.hits >= CFG.consGaps.length) return;
+  } else if(c.hits >= gaps().length) return;
   if(ok) c.hits++; else c.hits = 0;
-  if(c.hits >= CFG.consGaps.length){ S.words[w].next = addDays(today(), 1); return; }   // consolidé : repos jusqu'à demain
+  if(c.hits >= gaps().length){ S.words[w].next = addDays(today(), 1); return; }   // consolidé : repos jusqu'à demain
   // l'écart prévu (2 puis 5), resserré si la fin de séance approche, pour que tous les retours tiennent dans les 22
-  const left = CFG.sessionN - sess.asked, need = CFG.consGaps.length - c.hits;
-  c.due = sess.asked + Math.max(1, Math.min(CFG.consGaps[c.hits], Math.floor(left / need)));
+  const left = CFG.sessionN - sess.asked, need = gaps().length - c.hits;
+  c.due = sess.asked + Math.max(1, Math.min(gaps()[c.hits], Math.floor(left / need)));
 }
 const qLeft = () => CFG.sessionN - sess.asked;
 function canAddNew(){ return !consFull() && qLeft() >= CFG.newRoom; }
 // fin de séance proche : il faut placer les retours en attente maintenant
 function consUrgent(last){
   const p = consPending(); if(!p.length) return null;
-  const need = p.reduce((t,w)=>t + CFG.consGaps.length - sess.cons[w].hits, 0);
+  const need = p.reduce((t,w)=>t + gaps().length - sess.cons[w].hits, 0);
   if(need < qLeft()) return null;
   return p.filter(w=>w!==last).sort((a,b)=>sess.cons[a].due-sess.cons[b].due)[0] || null;
 }
@@ -879,6 +880,8 @@ function pickWord(last){
   // agrandir le groupe de mots en cours si ça va bien
   const okToGrow = S.recent.length < 6 || acc() >= P.target - 0.1;
   if(learningList().length < S.poolTarget && okToGrow){ const w = frontierWord(S.pNew); if(w){ introduce(w); return w; } }
+  // adultes : plus de mots nouveaux, moins de répétitions
+  if(P.adult && Math.random() < 0.8){ const w = frontierWord(S.pNew); if(w){ introduce(w); return w; } }
   return reviewWord(last, false);
 }
 // fin de séance (plus de place pour consolider un raté) : un mot nouveau mais probablement connu, plutôt qu'une répétition
@@ -902,14 +905,19 @@ function reviewWord(last, noNew){
 
 function buildChoices(w){
   const n = S.choices, c = BY_W[w].c, g = CAT_GROUP[c];
+  S.optQ = S.optQ || {};
   const near = (x)=>Math.abs(x.b - BY_W[w].b);   // pièges de difficulté voisine
+  // un mot déjà montré comme piège récemment passe derrière les autres (variété d'une question et d'une séance à l'autre)
+  const fresh = x => (S.q - (S.optQ[x.w] ?? -999)) > (P.adult ? 60 : 25) ? 0 : 1;
   const others = WORDS.filter(x=>x.w!==w);
-  const same = shuffle(others.filter(x=>x.c===c)).sort((a,b)=>near(a)-near(b)).map(x=>x.w);
-  const grp  = shuffle(others.filter(x=>x.c!==c && CAT_GROUP[x.c]===g)).map(x=>x.w);
-  const rest = shuffle(others.filter(x=>CAT_GROUP[x.c]!==g)).map(x=>x.w);
+  const win = P.adult ? 6 : 2;                    // adultes : fenêtre de difficulté plus large, sinon toujours les mêmes mots rares
+  const same = shuffle(others.filter(x=>x.c===c)).sort((a,b)=>near(a)-near(b));
+  const grp  = shuffle(others.filter(x=>x.c!==c && CAT_GROUP[x.c]===g)).sort((a,b)=>fresh(a)-fresh(b)).map(x=>x.w);
+  const rest = shuffle(others.filter(x=>CAT_GROUP[x.c]!==g)).sort((a,b)=>fresh(a)-fresh(b)).map(x=>x.w);
   const nSame = Math.min(same.length, Math.ceil((n-1)/2));
-  const pickSame = shuffle(same.slice(0, nSame*2)).slice(0, nSame);
-  const out = [...pickSame, ...grp, ...same.filter(x=>!pickSame.includes(x)), ...rest].slice(0, n-1);
+  const pickSame = shuffle(same.slice(0, nSame*win)).sort((a,b)=>fresh(a)-fresh(b)).slice(0, nSame).map(x=>x.w);
+  const out = [...pickSame, ...grp, ...same.map(x=>x.w).filter(x=>!pickSame.includes(x)), ...rest].slice(0, n-1);
+  out.forEach(x=>S.optQ[x] = S.q);
   return shuffle([w, ...out]);
 }
 
