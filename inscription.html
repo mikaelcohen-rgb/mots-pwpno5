@@ -1,84 +1,109 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quiz מילים — inscription</title>
-<meta name="description" content="Quiz de vocabulaire en hébreu pour les enfants : inscrivez vos enfants, recevez leurs liens et le compte rendu de chaque séance.">
+<title>חידון מילים — הרשמה</title>
+<meta name="description" content="חידון אוצר מילים בעברית לילדים: הגדרה, ובוחרים את המילה הנכונה. הרמה מתאימה את עצמה לכל ילד, והסיכום נשלח להורים במייל.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);
-  --mute:light-dark(#6e6e73,#98989d);--line:light-dark(#d2d2d7,#38383a);--acc:light-dark(#0066cc,#4c9dff);--bad:light-dark(#d70015,#ff453a);--ok:light-dark(#248a3d,#30d158)}
+  --mute:light-dark(#6e6e73,#98989d);--line:light-dark(#d2d2d7,#38383a);--acc:light-dark(#0066cc,#4c9dff);--accbg:light-dark(#e8f1fb,#0d2440);--bad:light-dark(#d70015,#ff453a)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Arial Hebrew",system-ui,sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Arial Hebrew","Segoe UI",system-ui,sans-serif;
   padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
 main{max-width:520px;margin:0 auto;padding:32px 0 48px}
 .owl{font-size:56px;line-height:1}
 h1{font-size:32px;line-height:1.1;font-weight:600;margin:12px 0 8px}
-.lead{color:var(--mute);margin:0 0 24px}
-.points{display:grid;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+h2{font-size:20px;font-weight:600;margin:0}
+.lead{color:var(--mute);margin:0 0 20px}
+.points{display:grid;gap:8px;margin:0 0 24px;padding:0;list-style:none}
 .points li{background:var(--card);border-radius:12px;padding:12px 14px}
 .points b{font-weight:600}
-form,.done{background:var(--card);border-radius:12px;padding:20px 16px;display:grid;gap:16px}
+.card{background:var(--card);border-radius:12px;padding:20px 16px;display:grid;gap:14px;margin-bottom:24px}
+.demo{background:var(--accbg)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
 label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
 input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:44px;width:100%}
 input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
-.kid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:16px;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.check small{display:block;color:var(--mute);font-size:14px}
+.kid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}
 .kids{display:grid;gap:10px}
-button{font:inherit;border:0;border-radius:8px;min-height:44px;cursor:pointer}
-.main{background:var(--acc);color:#fff;font-weight:600;padding:12px}
+button,.btn{font:inherit;border:0;border-radius:8px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--acc);color:#fff;font-weight:600;padding:12px 18px}
 .main:disabled{opacity:.5}
 .add{background:none;color:var(--acc);justify-self:start;padding:0 4px}
 .err{color:var(--bad);font-size:15px;margin:0}
-.done h2{margin:0;font-size:22px;font-weight:600}
-.done a{color:var(--acc);word-break:break-all}
+.done a{color:var(--acc);word-break:break-all;direction:ltr;unicode-bidi:isolate}
 .links{display:grid;gap:10px}
 .links div{border-top:1px solid var(--line);padding-top:10px}
-.small{font-size:14px;color:var(--mute);margin:20px 4px 0}
+.small{font-size:14px;color:var(--mute);margin:0}
 .hide{display:none!important}
 </style>
 </head>
 <body>
 <main>
   <div class="owl">🦉</div>
-  <h1>Quiz מילים</h1>
-  <p class="lead">Un petit quiz de vocabulaire en hébreu pour les enfants : une définition, le bon mot à trouver. Le niveau s'adapte tout seul à chaque enfant.</p>
+  <h1>חידון מילים</h1>
+  <p class="lead">חידון אוצר מילים לילדים: מופיעה הגדרה, ובוחרים את המילה הנכונה. הרמה מתאימה את עצמה לכל ילד וילדה.</p>
   <ul class="points">
-    <li><b>5 minutes par jour</b> : 22 questions, puis on revoit les erreurs.</li>
-    <li><b>Un lien par enfant</b>, sur son téléphone ou sa tablette, sans compte ni mot de passe.</li>
-    <li><b>Le compte rendu par email</b> après chaque séance : mots découverts, mots appris, progrès.</li>
+    <li><b>5 דקות ביום</b>: 22 שאלות, ואז מתקנים את הטעויות.</li>
+    <li><b>קישור אישי לכל ילד</b>, בטלפון או בטאבלט, בלי חשבון ובלי סיסמה.</li>
+    <li><b>סיכום במייל</b> אחרי כל תרגול: מילים חדשות, מילים שנלמדו, התקדמות.</li>
   </ul>
 
-  <form id="f" novalidate>
-    <label>Votre email (pour recevoir les liens et les comptes rendus)
-      <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="prenom@exemple.com">
+  <section class="card demo">
+    <h2>רוצים לנסות קודם?</h2>
+    <div class="row">
+      <label>רמה
+        <select id="demoGrade"></select>
+      </label>
+      <a class="btn main" id="demoBtn" href="./?demo=5" target="_blank" rel="noopener">▶ להדגמה</a>
+    </div>
+    <p class="small">ההדגמה לא נשמרת ולא שולחת כלום.</p>
+  </section>
+
+  <form class="card" id="f" novalidate>
+    <h2>הרשמה</h2>
+    <label>המייל שלכם (לקבלת הקישורים והסיכומים)
+      <input id="email" type="email" dir="ltr" autocomplete="email" inputmode="email" required placeholder="name@example.com">
     </label>
     <div class="kids" id="kids"></div>
-    <button type="button" class="add" id="add">+ Ajouter un enfant</button>
+    <button type="button" class="add" id="add">+ להוסיף ילד/ה</button>
+    <label class="check"><input type="checkbox" id="me" checked>
+      <span>גם קישור בשבילי<small>כדי שתוכלו לתרגל בעצמכם, ברמת מבוגרים</small></span></label>
+    <label id="meNameL">השם שלכם
+      <input id="meName" maxlength="30" autocomplete="given-name" placeholder="השם שלכם">
+    </label>
     <p class="err hide" id="err"></p>
-    <button class="main" id="go">Recevoir les liens</button>
+    <button class="main" id="go">לקבל את הקישורים</button>
   </form>
 
-  <div class="done hide" id="done">
-    <h2>C'est envoyé ✓</h2>
-    <p style="margin:0">Les liens sont aussi dans votre boîte mail (regardez dans les spams ou « Promotions » si vous ne les voyez pas).</p>
+  <div class="card done hide" id="done">
+    <h2>נשלח ✓</h2>
+    <p style="margin:0">הקישורים נשלחו גם למייל (אם לא רואים, כדאי לבדוק בספאם או בקידומי מכירות).</p>
     <div class="links" id="links"></div>
-    <p class="small" style="margin:0">Sur iPhone : ouvrez le lien dans Safari, puis Partager → « Sur l'écran d'accueil ».</p>
+    <p class="small">באייפון: פותחים את הקישור בספארי, ואז שיתוף ← הוספה למסך הבית.</p>
   </div>
 
-  <p class="small">Les prénoms, les classes et les réponses sont enregistrés uniquement pour faire fonctionner le quiz et vous envoyer les comptes rendus.</p>
+  <p class="small">השמות, הכיתות והתשובות נשמרים רק כדי שהחידון יעבוד וכדי לשלוח לכם את הסיכומים.</p>
 </main>
 <script>
 {
 const API = 'https://script.google.com/macros/s/AKfycbzEgzpY3I33pQzHtSXL0zihmFyKqve6STApA4SKvELeG_PU_2w59FIUEu_c2QexP2Y2/exec';
-const GRADES = [['2','2e année (כיתה ב׳)'],['3','3e année (כיתה ג׳)'],['4','4e année (כיתה ד׳)'],['5','5e année (כיתה ה׳)'],
-  ['6','6e année (כיתה ו׳)'],['7','7e année (כיתה ז׳)'],['8','8e année (כיתה ח׳)'],['9','9e et plus'],['adulte','Adulte']];
+const GRADES = [['2','כיתה ב׳'],['3','כיתה ג׳'],['4','כיתה ד׳'],['5','כיתה ה׳'],['6','כיתה ו׳'],['7','כיתה ז׳'],['8','כיתה ח׳'],['9','כיתה ט׳ ומעלה']];
+const opts = (list, sel) => list.map(([v,t])=>`<option value="${v}"${v===sel?' selected':''}>${t}</option>`).join('');
 const $ = id => document.getElementById(id);
+$('demoGrade').innerHTML = opts(GRADES.concat([['adulte','מבוגר/ת']]), '5');
+$('demoGrade').onchange = () => { $('demoBtn').href = './?demo=' + $('demoGrade').value; };
+$('me').onchange = () => $('meNameL').classList.toggle('hide', !$('me').checked);
 let n = 0;
 function addKid(){
   if(n >= 4) return; n++;
   const d = document.createElement('div'); d.className = 'kid';
-  d.innerHTML = `<label>Enfant ${n} : prénom<input class="kn" maxlength="30" autocomplete="off" placeholder="Prénom"></label>
-    <label>Classe<select class="kg">${GRADES.map(([v,t])=>`<option value="${v}"${v==='4'?' selected':''}>${t}</option>`).join('')}</select></label>`;
+  d.innerHTML = `<label>ילד/ה ${n}: שם<input class="kn" maxlength="30" autocomplete="off" placeholder="שם"></label>
+    <label>כיתה<select class="kg">${opts(GRADES, '4')}</select></label>`;
   $('kids').appendChild(d);
   if(n >= 4) $('add').classList.add('hide');
 }
@@ -89,9 +114,10 @@ $('f').onsubmit = async e => {
   e.preventDefault(); $('err').classList.add('hide');
   const email = $('email').value.trim();
   const kids = [...document.querySelectorAll('.kid')].map(d=>({name:d.querySelector('.kn').value.trim(), grade:d.querySelector('.kg').value})).filter(k=>k.name);
-  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return fail('Vérifiez l\'adresse email.');
-  if(!kids.length) return fail('Indiquez au moins un prénom.');
-  $('go').disabled = true; $('go').textContent = 'Envoi…';
+  if($('me').checked) kids.push({name: $('meName').value.trim() || 'אני', grade: 'adulte'});
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return fail('כדאי לבדוק את כתובת המייל.');
+  if(!kids.length) return fail('צריך לפחות שם אחד.');
+  $('go').disabled = true; $('go').textContent = 'שולח…';
   try{
     const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn:'register', args:[email, JSON.stringify(kids)]})});
     const j = await r.json();
@@ -99,10 +125,10 @@ $('f').onsubmit = async e => {
     $('links').innerHTML = '';
     j.r.forEach(o=>{ const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = o.name;
       const a = document.createElement('a'); a.href = o.url; a.textContent = o.url; d.append(b, document.createElement('br'), a); $('links').appendChild(d); });
-    $('f').classList.add('hide'); $('done').classList.remove('hide'); window.scrollTo(0,0);
+    $('f').classList.add('hide'); $('done').classList.remove('hide'); $('done').scrollIntoView();
   }catch(err){
-    $('go').disabled = false; $('go').textContent = 'Recevoir les liens';
-    fail(String(err).includes('limite') ? 'Trop d\'inscriptions aujourd\'hui, réessayez demain.' : 'Ça n\'a pas marché. Réessayez dans un instant.');
+    $('go').disabled = false; $('go').textContent = 'לקבל את הקישורים';
+    fail(String(err).includes('limite') ? 'יותר מדי הרשמות היום, נסו שוב מחר.' : 'משהו לא עבד. נסו שוב בעוד רגע.');
   }
 };
 }

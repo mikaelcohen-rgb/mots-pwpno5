@@ -1230,6 +1230,7 @@ const HAS_G = IN_GAS || (/^https:/.test(location.protocol) && !/localhost|127\.0
 function gcall(fn, ...args){
   if(IN_GAS) return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
   if(!HAS_G) return Promise.reject('offline');
+  if(P && P.demo) return Promise.reject('demo');      // démo : rien n'est enregistré ni envoyé
   // text/plain = requête simple (pas de pré-vol CORS) ; fetch n'envoie pas les cookies Google en cross-origin
   return fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args})})
     .then(r=>r.json()).then(j=>{ if(!j.ok) throw j.err; return j.r; });
@@ -1450,7 +1451,7 @@ async function choose(k){
   if(k === 'test') return show('sMik');
   KID = k; P = KIDS[k]; localStorage.setItem(lsKey('kid'), k);
   let st = null; try{ st = JSON.parse(localStorage.getItem(lsKey('state_'+k)) || 'null'); }catch(e){}
-  S = (st && st.v === 2) ? st : newState(); fixKnown();
+  S = (st && st.v === 2 && !P.demo) ? st : newState(); fixKnown();
   showHome();
   if(HAS_G){
     $('loadTxt').textContent = 'טוֹעֵן…'; $('startBtn').disabled = true;
@@ -1574,6 +1575,7 @@ async function endSession(){
     choices: S.choices, pNew: Math.round(S.pNew*100)/100, streakDays: S.streakDays,
     frontier: frontierSample()
   };
+  if(P.demo){ $('sentTxt').textContent = 'זוֹ הַדְגָּמָה — הַתּוֹצָאוֹת לֹא נִשְׁמָרוֹת'; return; }
   if(!HAS_G){ $('sentTxt').textContent = '(מצב בדיקה — לא נשלח)'; window.lastSummary = summary; return; }
   const to = P.family ? 'לַהוֹרִים' : 'לְאַבָּא';
   $('sentTxt').textContent = 'שׁוֹלֵחַ אֶת הַתּוֹצָאוֹת ' + to + '…';
@@ -1660,6 +1662,10 @@ function beep(ok){
   k = k.toLowerCase();
   if(KIDS[k] || k === 'test') choose(k);
   else if(/^f[a-z0-9]{8}$/.test(k)) loadFamily(k);
+  else if(new URLSearchParams(location.search).has('demo')){   // démo depuis la page d'inscription : ?demo=classe (ou adulte)
+    const g = new URLSearchParams(location.search).get('demo') || '5';
+    KIDS.demo = Object.assign(gradeProfile(g, 'הַדְגָּמָה'), {demo:true}); choose('demo');
+  }
   else show('sPick');
 })();
 // enfant d'une famille inscrite (page inscription.html) : profil lu sur le serveur, niveau de départ selon la classe
@@ -1673,12 +1679,15 @@ async function loadFamily(k){
   }
   if(!f){ $('sPick').innerHTML = '<div class="mascot">🦉</div><p class="sub">הַקִּשּׁוּר לֹא תָּקִין. בַּקְּשׁוּ קִשּׁוּר חָדָשׁ.</p>'; return; }
   try{ localStorage.setItem(lsKey('fam_'+k), JSON.stringify(f)); }catch(e){}
-  const g = String(f.grade), adult = g === 'adulte', n = adult ? 9 : Math.max(1, Math.min(12, parseInt(g,10) || 4));
-  KIDS[k] = adult
-    ? {name:f.name, heb:f.name, theta:4.0, target:0.75, newMin:3, pNew:0.45, choices:6, adult:true, consGaps:[4], maxCons:3, family:true}
-    : {name:f.name, heb:f.name, theta:Math.max(-1.5, Math.min(3, 0.9 + (n-5)*0.5)), target:0.8, newMin:2, pNew:0.55,
-       choices: n >= 6 ? 6 : 4, maxCons:3, family:true};
+  KIDS[k] = Object.assign(gradeProfile(f.grade, f.name), {family:true});
   choose(k);
+}
+// profil de départ selon la classe (Chiara, 5e : θ 0,9 ; Milan, 6e : θ 1,4) ; adulte : niveau proche de Mik
+function gradeProfile(grade, name){
+  const g = String(grade);
+  if(g === 'adulte') return {name, heb:name, theta:4.0, target:0.75, newMin:3, pNew:0.45, choices:6, adult:true, consGaps:[4], maxCons:3};
+  const n = Math.max(1, Math.min(12, parseInt(g,10) || 4));
+  return {name, heb:name, theta:Math.max(-1.5, Math.min(3, 0.9 + (n-5)*0.5)), target:0.8, newMin:2, pNew:0.55, choices: n >= 6 ? 6 : 4, maxCons:3};
 }
 </script>
 </body>
