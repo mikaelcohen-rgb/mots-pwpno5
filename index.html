@@ -1664,7 +1664,7 @@ function beep(ok){
   else if(/^f[a-z0-9]{8}$/.test(k)) loadFamily(k);
   else if(new URLSearchParams(location.search).has('demo')){   // démo depuis la page d'inscription : ?demo=classe (ou adulte)
     const g = new URLSearchParams(location.search).get('demo') || '5';
-    KIDS.demo = Object.assign(gradeProfile(g, 'הַדְגָּמָה'), {demo:true}); choose('demo');
+    KIDS.demo = Object.assign(gradeProfile(g, 'לָכֶם'), {demo:true}); choose('demo');
   }
   else show('sPick');
 })();
