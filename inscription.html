@@ -95,6 +95,14 @@ const API = 'https://script.google.com/macros/s/AKfycbzEgzpY3I33pQzHtSXL0zihmFyK
 const GRADES = [['2','כיתה ב׳'],['3','כיתה ג׳'],['4','כיתה ד׳'],['5','כיתה ה׳'],['6','כיתה ו׳'],['7','כיתה ז׳'],['8','כיתה ח׳'],['9','כיתה ט׳ ומעלה']];
 const opts = (list, sel) => list.map(([v,t])=>`<option value="${v}"${v===sel?' selected':''}>${t}</option>`).join('');
 const $ = id => document.getElementById(id);
+// compteur de visites (rien de personnel : type, classe de la démo, téléphone ou ordinateur, première visite ou non)
+const NEWV = !localStorage.getItem('insc_seen'); try{ localStorage.setItem('insc_seen', '1'); }catch(e){}
+const DEV = /iPhone|Android|Mobile/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
+const hit = (kind, detail) => { if(/[?&]nostat/.test(location.search) || localStorage.getItem('insc_nostat')) return;
+  fetch(API, {method:'POST', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn:'hit', args:[kind, detail || '', DEV, NEWV]})}).catch(()=>{}); };
+if(/[?&]nostat/.test(location.search)) try{ localStorage.setItem('insc_nostat', '1'); }catch(e){}
+hit('open');
+$('demoBtn').addEventListener('click', () => hit('demo', $('demoGrade').value));
 $('demoGrade').innerHTML = opts(GRADES.concat([['adulte','מבוגר/ת']]), '5');
 $('demoGrade').onchange = () => { $('demoBtn').href = './?demo=' + $('demoGrade').value; };
 $('me').onchange = () => $('meNameL').classList.toggle('hide', !$('me').checked);
@@ -125,6 +133,7 @@ $('f').onsubmit = async e => {
     $('links').innerHTML = '';
     j.r.forEach(o=>{ const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = o.name;
       const a = document.createElement('a'); a.href = o.url; a.textContent = o.url; d.append(b, document.createElement('br'), a); $('links').appendChild(d); });
+    hit('signup', String(kids.length));
     $('f').classList.add('hide'); $('done').classList.remove('hide'); $('done').scrollIntoView();
   }catch(err){
     $('go').disabled = false; $('go').textContent = 'לקבל את הקישורים';
