@@ -1575,11 +1575,12 @@ async function endSession(){
     frontier: frontierSample()
   };
   if(!HAS_G){ $('sentTxt').textContent = '(מצב בדיקה — לא נשלח)'; window.lastSummary = summary; return; }
-  $('sentTxt').textContent = 'שׁוֹלֵחַ אֶת הַתּוֹצָאוֹת לְאַבָּא…';
+  const to = P.family ? 'לַהוֹרִים' : 'לְאַבָּא';
+  $('sentTxt').textContent = 'שׁוֹלֵחַ אֶת הַתּוֹצָאוֹת ' + to + '…';
   try{
     sess.row = await gcall('saveSession', KID, JSON.stringify(S), JSON.stringify(summary), JSON.stringify(sess.answers));
-    $('sentTxt').textContent = '✓ הַתּוֹצָאוֹת נִשְׁלְחוּ לְאַבָּא';
-  }catch(e){ $('sentTxt').textContent = '⚠️ לֹא הִצְלַחְתִּי לִשְׁלֹחַ — תַּרְאֶה אֶת הַמָּסָךְ לְאַבָּא'; }
+    $('sentTxt').textContent = '✓ הַתּוֹצָאוֹת נִשְׁלְחוּ ' + to;
+  }catch(e){ $('sentTxt').textContent = '⚠️ לֹא הִצְלַחְתִּי לִשְׁלֹחַ — תַּרְאוּ אֶת הַמָּסָךְ ' + to; }
 }
 
 // ================== CORRECTION DES ERREURS ==================
@@ -1657,8 +1658,28 @@ function beep(ok){
   if(k.indexOf('<') === 0) k = '';
   if(!k) k = new URLSearchParams(location.search).get('kid') || '';
   k = k.toLowerCase();
-  if(KIDS[k] || k === 'test') choose(k); else show('sPick');
+  if(KIDS[k] || k === 'test') choose(k);
+  else if(/^f[a-z0-9]{8}$/.test(k)) loadFamily(k);
+  else show('sPick');
 })();
+// enfant d'une famille inscrite (page inscription.html) : profil lu sur le serveur, niveau de départ selon la classe
+async function loadFamily(k){
+  show('sPick'); $('sPick').innerHTML = '<div class="mascot">🦉</div><p class="sub">טוֹעֵן…</p>';
+  let f = null;
+  try{ f = await gcall('getProfile', k); }catch(e){}
+  if(!f){
+    let st = null; try{ st = JSON.parse(localStorage.getItem(lsKey('fam_'+k)) || 'null'); }catch(e){}
+    f = st;
+  }
+  if(!f){ $('sPick').innerHTML = '<div class="mascot">🦉</div><p class="sub">הַקִּשּׁוּר לֹא תָּקִין. בַּקְּשׁוּ קִשּׁוּר חָדָשׁ.</p>'; return; }
+  try{ localStorage.setItem(lsKey('fam_'+k), JSON.stringify(f)); }catch(e){}
+  const g = String(f.grade), adult = g === 'adulte', n = adult ? 9 : Math.max(1, Math.min(12, parseInt(g,10) || 4));
+  KIDS[k] = adult
+    ? {name:f.name, heb:f.name, theta:4.0, target:0.75, newMin:3, pNew:0.45, choices:6, adult:true, consGaps:[4], maxCons:3, family:true}
+    : {name:f.name, heb:f.name, theta:Math.max(-1.5, Math.min(3, 0.9 + (n-5)*0.5)), target:0.8, newMin:2, pNew:0.55,
+       choices: n >= 6 ? 6 : 4, maxCons:3, family:true};
+  choose(k);
+}
 </script>
 </body>
 </html>
