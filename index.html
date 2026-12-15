@@ -152,10 +152,11 @@
 
   <!-- Fin -->
   <div id="sEnd" class="hide screen">
-    <h1>כָּל הַכָּבוֹד! 🎉</h1>
+    <h1 id="endTitle">כָּל הַכָּבוֹד! 🎉</h1>
     <div class="stars" id="endStars"></div>
     <div class="sum" id="endSum"></div>
     <button class="btn hide" id="fixBtn" onclick="startFix()"></button>
+    <button class="btn hide" id="againBtn" onclick="startSession()">🔁 לְנַסּוֹת שׁוּב</button>
     <p class="sent" id="sentTxt">שׁוֹלֵחַ אֶת הַתּוֹצָאוֹת לְאַבָּא…</p>
     <button class="btn alt" onclick="showHome()">חֲזָרָה</button>
   </div>
@@ -1207,7 +1208,11 @@ const CFG = {
   wrongPause: 2000,
   consGaps: [2, 5],     // mot raté : revient 2 questions plus tard, puis 5 ; 2 réussites espacées = consolidé pour aujourd'hui
   maxCons: 4,           // mots en consolidation en même temps (au-delà : pas de mot nouveau)
-  knownMaster: 0.75     // mot juste du premier coup ET prévu facile (≥ 75 %) : acquis tout de suite, pas de répétition
+  knownMaster: 0.75,    // mot juste du premier coup ET prévu facile (≥ 75 %) : acquis tout de suite, pas de répétition
+  // séance réussie / ratée (contre le « clic au hasard ») : ratée si trop de réponses en moins de fastMs,
+  // si la réponse médiane prend moins de medianMs, ou (hors test de départ) si moins de minPct % de justes.
+  // Une séance ratée ne compte pas : l'état d'avant est remis, pas de série, et il faut la refaire.
+  fastMs: 1500, maxFast: 6, medianMs: 2000, minPct: 50
 };
 // Curseur par enfant : taux de réussite visé, mots nouveaux minimum par séance,
 // et chance visée de connaître un mot nouveau (plus bas = plus dur).
@@ -1477,7 +1482,7 @@ function showHome(){
 
 function startSession(){
   fix = null;
-  sess = {start:Date.now(), placement:!S.placed, asked:0, correct:0, answers:[], learned:[], discovered:[],
+  sess = {start:Date.now(), snap:JSON.stringify(S), placement:!S.placed, asked:0, correct:0, answers:[], learned:[], discovered:[],
           knownNew:0, introduced:0, extraTries:0, forgotten:[], missed:[], last:null, row:null, cons:{}, newAsked:0};
   $('combo').textContent = ''; show('sQuiz'); nextQ();
 }
@@ -1517,6 +1522,9 @@ function answer(c, btn){
     combo(ok);
     sess.asked++; if(ok) sess.correct++; else if(!sess.missed.includes(cur.w)) sess.missed.push(cur.w);
     sess.answers.push({w:cur.w, ok, chosen:c, ms:Date.now()-cur.t0, ch:S.choices});
+    // trois réponses trop rapides d'affilée : un rappel doux avant que la séance soit ratée
+    sess.fastRun = (Date.now()-cur.t0 < CFG.fastMs) ? (sess.fastRun||0) + 1 : 0;
+    if(sess.fastRun === 3) toast('🐢 לְאַט לְאַט — קוֹרְאִים אֶת הַהַגְדָּרָה');
     record(cur.w, ok); consUpdate(cur.w, ok); saveLocal();
   }
   document.querySelectorAll('.ch').forEach(b=>{ b.disabled=true; if(b.textContent===cur.w) b.classList.add('ok'); });
@@ -1538,7 +1546,43 @@ function answer(c, btn){
 // mots que l'enfant a à peu près une chance sur deux de connaître : sa frontière
 function frontierSample(){ return unseen().sort((a,b)=>Math.abs(know(a)-0.5)-Math.abs(know(b)-0.5)).slice(0,3); }
 
+// verdict de la séance : null si réussie, sinon la raison ('fast' ou 'errors')
+function verdict(){
+  const ms = sess.answers.map(a=>a.ms).sort((a,b)=>a-b);
+  const fast = ms.filter(x=>x < CFG.fastMs).length, median = ms[Math.floor(ms.length/2)] || 0;
+  if(fast >= CFG.maxFast || median < CFG.medianMs) return {why:'fast', fast};
+  if(!sess.placement && 100*sess.correct/sess.asked < CFG.minPct) return {why:'errors', fast};
+  return null;
+}
+async function failSession(v){
+  const end = Date.now(), wasPlacement = sess.placement;
+  S = JSON.parse(sess.snap); fixKnown(); saveLocal();          // rien ne compte : on remet l'état d'avant
+  const pct = Math.round(100*sess.correct/sess.asked);
+  const mins = Math.max(1, Math.round((end-sess.start)/60000));
+  $('endTitle').textContent = 'הַתִּרְגּוּל לֹא נֶחְשָׁב';
+  $('endStars').textContent = '⏸️';
+  $('endSum').innerHTML = '<div><span>' + (v.why === 'fast'
+      ? 'עָנִיתָ מַהֵר מִדַּי, בְּלִי לִקְרֹא אֶת הַהַגְדָּרוֹת.'
+      : 'הָיוּ יוֹתֵר מִדַּי טָעֻיּוֹת.') + '</span></div>' +
+    '<div><span>קוֹרְאִים כָּל הַגְדָּרָה בְּשֶׁקֶט, וּמְנַסִּים שׁוּב.</span></div>';
+  $('fixBtn').classList.add('hide'); $('againBtn').classList.remove('hide');
+  show('sEnd');
+  const summary = {kid: P.name, test: !!P.test, noMail: !!P.noMail, placement: wasPlacement, failed: v.why, fast: v.fast,
+    minutes: mins, asked: sess.asked, correct: sess.correct, pct, discovered: [], learned: [], knownNew: 0, forgotten: [],
+    totalLearned: learnedList().length, totalKnown: masteredList().length - learnedList().length,
+    inProgress: activeList().length, theta: Math.round(S.theta*100)/100, level: level(),
+    choices: S.choices, pNew: Math.round(S.pNew*100)/100, streakDays: S.streakDays, frontier: []};
+  if(P.demo){ $('sentTxt').textContent = 'זוֹ הַדְגָּמָה — הַתּוֹצָאוֹת לֹא נִשְׁמָרוֹת'; return; }
+  if(!HAS_G){ $('sentTxt').textContent = '(מצב בדיקה — לא נשלח)'; window.lastSummary = summary; return; }
+  const to = P.family ? 'לַהוֹרִים' : 'לְאַבָּא';
+  $('sentTxt').textContent = '';
+  try{ await gcall('saveSession', KID, JSON.stringify(S), JSON.stringify(summary), JSON.stringify(sess.answers));
+       $('sentTxt').textContent = 'הַהוֹדָעָה נִשְׁלְחָה ' + to; }catch(e){}
+}
+
 async function endSession(){
+  const v = verdict(); if(v) return failSession(v);
+  $('endTitle').textContent = 'כָּל הַכָּבוֹד! 🎉'; $('againBtn').classList.add('hide');
   const end = Date.now(), d = today(), wasPlacement = sess.placement;
   if(wasPlacement) S.placed = true;
   if(S.lastDay !== d){ S.streakDays = (S.lastDay === addDays(d,-1)) ? S.streakDays+1 : 1; S.lastDay = d; }
