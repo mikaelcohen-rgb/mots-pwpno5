@@ -2135,7 +2135,9 @@ async function loadMap(){
 function mapView(p){
   const B = MAP.box[p.c], t = MAP.by[p.n].b, cw = B[2] - B[0], ch = B[3] - B[1];
   const tw = t[2] - t[0], th = t[3] - t[1];
-  let w = Math.max(cw * (p.c === 'eu' ? 0.55 : 0.7), tw * 2.6, th * 2.6 / 0.9), h = w * 0.9;
+  // très grand pays (Russie, Canada…) : marge réduite, sinon la fenêtre dépasse la carte et le monde se tasse dans un coin
+  const f = Math.max(tw, th) > 1200 ? 1.25 : 2.6;
+  let w = Math.min(MAP.W, Math.max(cw * (p.c === 'eu' ? 0.55 : 0.7), tw * f, th * f / 0.9)), h = w * 0.9;
   const lo = (a, b) => a + Math.random() * Math.max(0, b - a);
   // le pays doit être dans la fenêtre, avec une marge ; la fenêtre reste dans le continent si possible
   let x = lo(Math.max(B[0], t[2] + w * 0.08 - w), Math.min(B[2] - w, t[0] - w * 0.08));
