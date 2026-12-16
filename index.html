@@ -121,9 +121,10 @@
   .fb.bad{display:block;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
   .fb.ok{display:block;background:var(--okBg);text-align:center;font-weight:600;color:var(--ok)}
   .new{position:absolute;top:-11px;left:14px;background:var(--acc);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px;font-weight:600}
-  .gq{font-size:22px;text-align:center}
+  .gq{font-size:clamp(24px,7.5vw,30px);line-height:1.35;text-align:center}
   .gq b{color:var(--acc)}
-  .gsub{text-align:center;color:var(--muted);font-size:17px;margin-top:4px}
+  .gsub{text-align:center;color:var(--muted);font-size:19px;margin-top:4px}
+  .gsub.gfl{font-size:48px;line-height:1.1;margin-top:8px}
   .gflag{font-size:96px;text-align:center;line-height:1.15}
   .gmap{margin-top:12px;border-radius:16px;overflow:hidden;background:var(--sea);box-shadow:inset 0 0 0 1px var(--line);touch-action:manipulation}
   .gmap svg{display:block;width:100%;height:auto;max-height:58vh}
@@ -135,7 +136,7 @@
   .gmap path.hi{fill:light-dark(#3478f6,#4c9dff);animation:blink 1s 2}
   .gmap path.wrong{fill:light-dark(#8e8e93,#636366)}
   .gmap .lbl{font-family:inherit;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;vector-effect:non-scaling-stroke;pointer-events:none}
-  .ch small.en,.mis small.en{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px;direction:ltr}
+  .ch small.en,.mis small.en{display:block;font-size:clamp(17px,5.4vw,21px);font-weight:400;line-height:1.2;color:var(--muted);margin-top:4px;direction:ltr}
   .ch.ok small.en{color:var(--muted)}
   @keyframes blink{50%{opacity:.45}}
 
@@ -1467,6 +1468,17 @@ function gcall(fn, ...args){
     .then(r=>r.json()).then(j=>{ if(!j.ok) throw j.err; return j.r; });
 }
 const lsKey = k => 'quizmots_'+k;
+// statistiques anonymes (démo, enfants inscrits) : onglet « Visites » ; un appareil qui a ouvert un lien de la famille n'est jamais compté
+const FAM_LINK = k => /^(milan|chiara|mik|oriana|test|mik_)/.test(String(k));
+function track(kind, detail){
+  try{
+    if(!HAS_G || localStorage.getItem('insc_nostat') || /[?&]nostat/.test(location.search)) return;
+    let v = localStorage.getItem('masa_vid'), nv = !v;
+    if(!v){ v = Math.random().toString(36).slice(2, 10); localStorage.setItem('masa_vid', v); }
+    const dev = /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
+    fetch(API, {method:'POST', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn:'hit', args:[kind, String(detail || ''), dev, nv, v]})}).catch(()=>{});
+  }catch(e){}
+}
 const saveLocal = () => localStorage.setItem(lsKey('state_'+KID), JSON.stringify(S));
 
 // ================== ÉTAT ==================
@@ -1681,6 +1693,8 @@ function fixKnown(){
 async function choose(k){
   if(k === 'test') return show('sMik');
   KID = k; P = KIDS[k]; localStorage.setItem(lsKey('kid'), k); document.body.dataset.kid = k;
+  if(FAM_LINK(k)) try{ localStorage.setItem('insc_nostat', '1'); }catch(e){}
+  if(P.demo) track('dopen', P.grade); else if(P.family) track('fopen', k);
   let st = null; try{ st = JSON.parse(localStorage.getItem(lsKey('state_'+k)) || 'null'); }catch(e){}
   S = (st && st.v === 2 && !P.demo) ? st : newState(); fixKnown();
   show('sLoad');
@@ -2057,7 +2071,7 @@ function geoNext(){
   const ds = distractors(p, q.act, 3), choices = gshuf([p, ...ds]);
   if(q.kind === 'flag2name') card.innerHTML = '<div class="gflag">' + flagOf(p.i) + '</div><div class="gq">שֶׁל אֵיזוֹ מְדִינָה הַדֶּגֶל?</div>';
   if(q.kind === 'name2flag') card.innerHTML = '<div class="gq">אֵיזֶה דֶּגֶל שֶׁל <b>' + nmi(p.h) + '</b>?</div>';
-  if(q.kind === 'name2cap')  card.innerHTML = '<div class="gq">מָה עִיר הַבִּירָה שֶׁל <b>' + nmi(p.h) + '</b>?</div><div class="gsub">' + flagOf(p.i) + '</div>';
+  if(q.kind === 'name2cap')  card.innerHTML = '<div class="gq">מָה עִיר הַבִּירָה שֶׁל <b>' + nmi(p.h) + '</b>?</div><div class="gsub gfl">' + flagOf(p.i) + '</div>';
   if(q.kind === 'cap2name')  card.innerHTML = '<div class="gq"><b>' + nmi(p.k) + '</b> הִיא עִיר הַבִּירָה שֶׁל…</div>';
   opts.classList.toggle('flags', q.kind === 'name2flag');
   choices.forEach(c=>{
@@ -2232,6 +2246,8 @@ function showPassScreen(act, st){
   if(P.demo && (st.failed || st.toFix)) html += demoCard();
   if(st.failed || st.toFix) html += '<button class="btn alt" onclick="showHub()">חֲזָרָה לַמְּשִׂימוֹת</button>';
   $('passBox').innerHTML = html; show('sPass');
+  const res = st.failed ? 'ratée' : st.toFix ? 'à corriger' : 'passée';
+  if(P.demo) track('dend', act + ' ' + res); else if(P.family) track('fend', KID + ' ' + act + ' ' + res);
   // célébration courte, seulement quand les 4 missions du jour sont passées
   if(!st.failed && !st.toFix && ACT_ORDER.every(a=>passToday(a))) confetti(1);
 }
@@ -2239,7 +2255,7 @@ function showPassScreen(act, st){
 // démo : à la fin d'une mission (et sous les missions), la porte vers la page d'inscription
 const DEMO_SIGN = 'https://mikaelcohen-rgb.github.io/mots-pwpno5/inscription.html';
 function demoCard(){
-  return '<a class="dcard" href="' + DEMO_SIGN + '" target="_top"><b>אָהַבְתֶּם? קִשּׁוּר אִישִׁי לְכָל יֶלֶד</b>' +
+  return '<a class="dcard" href="' + DEMO_SIGN + '" target="_top" onclick="track(\'dsign\')"><b>אָהַבְתֶּם? קִשּׁוּר אִישִׁי לְכָל יֶלֶד</b>' +
     '<small>הַרְשָׁמָה בְּדַקָּה, בְּלִי סִיסְמָה. הָרָמָה מִתְאִימָה אֶת עַצְמָהּ, וְהַהוֹרִים מְקַבְּלִים סִכּוּם בַּמַּיְיל.</small><span class="pill">לְהַרְשָׁמָה</span></a>';
 }
 
@@ -2316,6 +2332,7 @@ function showHub(){
   show('sHub');
 }
 function openMission(a){
+  if(P.demo) track('dmis', a);
   if(a === 'mots'){
     if(G.pending.mots && G.pending.mots.day === today() && sess && sess.missed && sess.missed.length && !passToday('mots')) return startFix();
     return startSession();
