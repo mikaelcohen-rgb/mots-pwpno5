@@ -3,95 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>מִילִים</title>
+<title>עוֹלָם וּמִלִּים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#7c6cf2">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f5f5f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="מילים">
+<meta name="apple-mobile-web-app-title" content="עולם ומילים">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf6'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='118' font-size='92' text-anchor='middle'%3E%F0%9F%A6%89%3C/text%3E%3C/svg%3E">
 <style>
+  /* Charte UX de Mik : sobre, une seule couleur d'accent (celle de la personne), police arrondie (appli d'enfants) */
   :root{
-    --ink:#2b2350; --muted:#7a7396; --card:#ffffff;
-    --acc:#7c6cf2; --acc2:#f472b6; --accD:#5b4bd6;
-    --ok:#22c55e; --okD:#16a34a; --okBg:#e8fbef;
-    --bad:#fb7185; --badD:#e11d48; --badBg:#fff0f2;
-    --gold:#fbbf24; --line:#ebe7fb;
+    color-scheme:light dark;
+    --bg:light-dark(#f5f5f7,#000); --card:light-dark(#fff,#1c1c1e); --ink:light-dark(#1d1d1f,#f5f5f7);
+    --muted:light-dark(#6e6e73,#98989d); --line:light-dark(#e5e5ea,#38383a); --soft:light-dark(#f2f2f7,#2c2c2e);
+    --acc:#5856d6; --accBg:light-dark(#eeeefc,#26264a);
+    --ok:light-dark(#248a3d,#30d158); --okBg:light-dark(#e9f7ee,#13301c);
+    --warn:light-dark(#b25000,#ff9f0a); --warnBg:light-dark(#fff4e5,#3a2a10);
+    --bad:light-dark(#d70015,#ff453a); --badBg:light-dark(#fdecee,#3a1416);
+    --sea:light-dark(#e8f1fb,#0f1d2e); --land:light-dark(#d4d8de,#3a3a3c);
   }
+  body[data-kid="milan"]{--acc:light-dark(#0a66d8,#4c9dff);--accBg:light-dark(#e8f1fd,#14253d)}
+  body[data-kid="chiara"]{--acc:light-dark(#c2307a,#ff6fb1);--accBg:light-dark(#fcebf3,#3a1729)}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;min-height:100%}
-  body{color:var(--ink);font-family:"Rubik",ui-rounded,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh;
-    background:linear-gradient(160deg,#f3efff 0%,#fdf2f8 55%,#fff7ed 100%) fixed;overflow-x:hidden}
-  body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(40px);opacity:.55}
-  body::before{width:260px;height:260px;background:#c4b5fd;top:-80px;right:-80px}
-  body::after{width:240px;height:240px;background:#fbcfe8;bottom:-70px;left:-70px}
-  .wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
-  h1{font-size:30px;font-weight:800;margin:10px 0 4px;text-align:center;letter-spacing:-.3px}
+  body{color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden;
+    font-family:ui-rounded,"SF Pro Rounded","Rubik",-apple-system,"Arial Hebrew",system-ui,sans-serif}
+  .wrap{max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
+  h1{font-size:28px;font-weight:700;margin:6px 0 2px;letter-spacing:-.2px}
   .sub{color:var(--muted);text-align:center;margin:0 0 20px;font-size:17px}
-  .mascot{font-size:64px;text-align:center;margin-top:8px;animation:float 3s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-8px)}}
+  .mascot{font-size:56px;text-align:center;margin-top:8px}
+  .mute{color:var(--muted)}
 
-  .btn{display:block;width:100%;border:0;border-radius:18px;padding:17px;font:800 22px "Rubik",sans-serif;color:#fff;margin:12px 0;cursor:pointer;
-    background:linear-gradient(135deg,var(--acc),#9b8cfb);box-shadow:0 5px 0 var(--accD),0 10px 24px #7c6cf233;transition:transform .08s,box-shadow .08s}
-  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--accD),0 4px 10px #7c6cf233}
-  .btn.alt{background:#fff;color:var(--acc);box-shadow:0 4px 0 var(--line),0 8px 18px #0000000d}
-  .btn.kid{display:flex;align-items:center;gap:14px;text-align:right;padding:18px 20px}
-  .btn.kid .em{font-size:38px}
-  .btn.kid small{display:block;font-weight:500;font-size:15px;opacity:.85}
-  .btn.pink{background:linear-gradient(135deg,var(--acc2),#fb923c);box-shadow:0 5px 0 #db2777,0 10px 24px #f472b633}
-  .btn.pink:active{box-shadow:0 1px 0 #db2777}
+  .btn{display:block;width:100%;border:0;border-radius:14px;min-height:54px;padding:14px;font:600 20px inherit;font-family:inherit;color:#fff;margin:12px 0;cursor:pointer;
+    background:var(--acc);transition:transform .12s,opacity .12s}
+  .btn:active{transform:scale(.98);opacity:.85}
+  .btn.alt{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 1px var(--line)}
+  .btn.kid{display:flex;align-items:center;gap:14px;text-align:right;padding:16px 18px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .btn.kid .em{font-size:34px}
+  .btn.kid small{display:block;font-weight:400;font-size:15px;color:var(--muted)}
 
-  .stats{display:flex;gap:10px;justify-content:center;margin:18px 0 8px}
-  .stat{border-radius:18px;padding:12px 8px;text-align:center;flex:1;color:#fff;box-shadow:0 8px 18px #0000001a}
-  .stat:nth-child(1){background:linear-gradient(135deg,#fb923c,#f43f5e)}
-  .stat:nth-child(2){background:linear-gradient(135deg,#fbbf24,#f59e0b)}
-  .stat:nth-child(3){background:linear-gradient(135deg,#8b5cf6,#6366f1)}
-  .stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}
-  .stat span{font-size:13px;opacity:.95}
+  /* accueil */
+  .hub{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 6px}
+  .hsub{margin:2px 0 0;color:var(--muted);font-size:16px}
+  .ring{--p:0;width:76px;height:76px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:conic-gradient(var(--ok) calc(var(--p)*360deg), var(--line) 0);transition:background .4s}
+  .ring span{direction:ltr;width:62px;height:62px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:15px;color:var(--muted)}
+  .ring b{font-size:24px;color:var(--ink);font-weight:700}
+  .streak{display:inline-block;background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+  .streak b{color:var(--ink)}
+  .sec{font-size:15px;font-weight:600;color:var(--muted);margin:26px 4px 10px;letter-spacing:.2px}
+  .mis{display:flex;align-items:center;gap:14px;width:100%;border:0;background:var(--card);color:var(--ink);border-radius:16px;
+    padding:14px 16px;margin:0 0 10px;text-align:right;font-family:inherit;cursor:pointer;min-height:72px;
+    box-shadow:0 1px 2px rgb(0 0 0 / .06);transition:transform .12s}
+  .mis:active{transform:scale(.985)}
+  .mem{font-size:30px;width:46px;height:46px;border-radius:12px;background:var(--accBg);display:grid;place-items:center;flex:none}
+  .mtx{flex:1;min-width:0}
+  .mtx b{display:block;font-size:19px;font-weight:600}
+  .mtx small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+  .tag{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+  .tag.ok{background:var(--okBg);color:var(--ok);font-weight:600}
+  .tag.almost{background:var(--warnBg);color:var(--warn);font-weight:600}
+  .mis.done .mem{background:var(--okBg)}
+  .mis.fun .mem{background:var(--soft)}
 
-  .top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-  .bar{flex:1;height:16px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:inset 0 2px 4px #0000000f}
-  .bar i{display:block;height:100%;width:0;border-radius:10px;transition:width .4s cubic-bezier(.3,1.4,.6,1);
-    background:linear-gradient(90deg,#a78bfa,#f472b6,#fb923c);position:relative}
-  .bar i::after{content:"";position:absolute;inset:3px 6px auto 6px;height:4px;border-radius:4px;background:#ffffff66}
-  .count{font-weight:800;min-width:54px;text-align:left;direction:ltr;color:var(--accD)}
-  .combo{font-weight:800;color:#f97316;min-width:44px;text-align:center;transition:transform .2s}
+  /* question */
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .x{border:0;background:var(--card);color:var(--muted);width:40px;height:40px;border-radius:50%;font-size:16px;cursor:pointer;flex:none;box-shadow:inset 0 0 0 1px var(--line)}
+  .bar{flex:1;height:10px;background:var(--line);border-radius:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:10px;background:var(--acc);transition:width .35s ease}
+  .count{font-weight:600;min-width:48px;text-align:left;direction:ltr;color:var(--muted);font-variant-numeric:tabular-nums}
+  .combo{font-weight:700;color:var(--warn);min-width:40px;text-align:center}
   .combo.bump{animation:bump .4s}
-  @keyframes bump{40%{transform:scale(1.5)}}
-
-  .card{background:var(--card);border-radius:24px;padding:24px 20px 16px;box-shadow:0 12px 30px #7c6cf21f;font-size:24px;line-height:1.6;min-height:130px;position:relative;font-weight:500}
+  @keyframes bump{40%{transform:scale(1.4)}}
+  .gtitle{font-size:15px;color:var(--muted);margin:0 4px 10px;font-weight:600}
+  .card{background:var(--card);border-radius:18px;padding:22px 18px 14px;box-shadow:0 1px 2px rgb(0 0 0 / .06);font-size:23px;line-height:1.6;min-height:120px;position:relative}
   .tools{display:flex;justify-content:space-between;margin-top:12px}
-  .icon{border:0;background:#f1edff;border-radius:14px;padding:8px 14px;font-size:20px;cursor:pointer}
-  .icon.flag{background:#f6f4fb;font:500 14px "Rubik",sans-serif;color:var(--muted)}
-  .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-  .ch{border:0;background:#fff;border-radius:18px;padding:14px 6px;font:600 25px "Rubik",sans-serif;cursor:pointer;color:var(--ink);min-height:66px;
-    box-shadow:0 4px 0 var(--line),0 6px 14px #0000000a;transition:transform .08s,box-shadow .08s,background .15s}
-  .ch:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-  .ch.ok{background:var(--ok);color:#fff;box-shadow:0 4px 0 var(--okD);animation:yay .45s}
-  .ch.bad{background:var(--bad);color:#fff;box-shadow:0 4px 0 var(--badD);animation:shake .4s}
+  .icon{border:0;background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:18px;cursor:pointer;min-height:40px}
+  .icon.flag{font:400 14px inherit;font-family:inherit;color:var(--muted)}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .choices.flags .ch{font-size:48px;line-height:1}
+  .ch{border:0;background:var(--card);border-radius:14px;padding:12px 6px;font:600 22px inherit;font-family:inherit;cursor:pointer;color:var(--ink);min-height:64px;
+    box-shadow:inset 0 0 0 1px var(--line);transition:transform .1s,background .15s}
+  .ch:active:not(:disabled){transform:scale(.97)}
+  .ch.ok{background:var(--ok);color:#fff;box-shadow:none;animation:yay .4s}
+  .ch.bad{background:var(--bad);color:#fff;box-shadow:none;animation:shake .35s}
   .ch:disabled{opacity:1}
-  .ch:disabled:not(.ok):not(.bad){opacity:.55}
-  @keyframes yay{40%{transform:scale(1.08)}}
-  @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+  .ch:disabled:not(.ok):not(.bad){opacity:.45}
+  @keyframes yay{40%{transform:scale(1.05)}}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .fb{margin-top:14px;padding:12px 16px;border-radius:14px;font-size:18px;display:none;line-height:1.55}
+  .fb.bad{display:block;background:var(--badBg)}
+  .fb.ok{display:block;background:var(--okBg);text-align:center;font-weight:600;color:var(--ok)}
+  .new{position:absolute;top:-11px;left:14px;background:var(--acc);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px;font-weight:600}
+  .gq{font-size:22px;text-align:center}
+  .gq b{color:var(--acc)}
+  .gsub{text-align:center;color:var(--muted);font-size:17px;margin-top:4px}
+  .gflag{font-size:96px;text-align:center;line-height:1.15}
+  .gmap{margin-top:12px;border-radius:16px;overflow:hidden;background:var(--sea);box-shadow:inset 0 0 0 1px var(--line);touch-action:manipulation}
+  .gmap svg{display:block;width:100%;height:auto;max-height:58vh}
+  .gmap .sea{fill:var(--sea)}
+  .gmap path{stroke:var(--card);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .2s}
+  /* 6 teintes douces, deux voisins jamais de la même couleur (carte de « Géographie Milan ») */
+  .gmap path.k0{fill:light-dark(#e6d6ac,#5c5238)} .gmap path.k1{fill:light-dark(#c9dcbc,#41523b)} .gmap path.k2{fill:light-dark(#f0cbb6,#5e4537)}
+  .gmap path.k3{fill:light-dark(#d6cdea,#48425e)} .gmap path.k4{fill:light-dark(#eac6d1,#5a3e48)} .gmap path.k5{fill:light-dark(#d9d3a4,#545038)}
+  .gmap path.hi{fill:light-dark(#3478f6,#4c9dff);animation:blink 1s 2}
+  .gmap path.wrong{fill:light-dark(#8e8e93,#636366)}
+  .gmap .lbl{font-family:inherit;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;vector-effect:non-scaling-stroke;pointer-events:none}
+  .ch small.en,.mis small.en{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px;direction:ltr}
+  .ch.ok small.en,.ch.bad small.en{color:#fff;opacity:.85}
+  @keyframes blink{50%{opacity:.45}}
 
-  .fb{margin-top:16px;padding:14px 16px;border-radius:18px;font-size:19px;display:none;line-height:1.55}
-  .fb.bad{display:block;background:var(--badBg);border:2px solid #fecdd3}
-  .fb.ok{display:block;background:var(--okBg);text-align:center;font-weight:800;font-size:22px;color:var(--okD);animation:pop .3s}
-  .new{position:absolute;top:-12px;left:16px;background:linear-gradient(135deg,#fbbf24,#fb923c);color:#fff;font-size:13px;padding:4px 12px;border-radius:12px;font-weight:700;box-shadow:0 4px 10px #fb923c55}
+  /* pass */
+  .pmis{text-align:center;color:var(--muted);font-size:16px;margin:18px 0 10px;font-weight:600}
+  .stamp{margin:0 auto 18px;text-align:center;font-size:34px;font-weight:700;padding:18px 10px;border-radius:20px;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+  .stamp small{display:block;font-size:15px;font-weight:400;margin-top:4px;opacity:.8}
+  .stamp.ok{background:var(--okBg);color:var(--ok)}
+  .stamp.almost{background:var(--warnBg);color:var(--warn)}
+  .stamp.no{background:var(--badBg);color:var(--bad)}
+  .steps{list-style:none;padding:6px 16px;margin:0;background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgb(0 0 0 / .06)}
+  .steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
+  .steps li:last-child{border:0}
+  .steps i{font-style:normal;width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;font-weight:700;background:var(--soft);color:var(--muted)}
+  .steps li.ok i{background:var(--ok);color:#fff}
+  .steps li.no i{background:var(--bad);color:#fff}
+  .steps li.todo i{background:var(--warnBg);color:var(--warn)}
+  .steps small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+  .pnote{text-align:center;color:var(--muted);font-size:15px;margin:14px 0 0}
 
-  .stars{font-size:56px;text-align:center;letter-spacing:6px;margin:8px 0 14px;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
-  .sum{background:var(--card);border-radius:22px;padding:14px 18px;font-size:18px;line-height:2.1;box-shadow:0 12px 30px #7c6cf21a}
-  .sum div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line)}
-  .sum div:last-child{border:0}
-  .sum b{color:var(--accD)}
-  .sent{text-align:center;color:var(--muted);margin-top:12px;font-size:16px}
+  /* juste pour s'amuser */
+  .funcard{text-align:center;min-height:280px;display:flex;flex-direction:column;justify-content:center}
+  .femo{font-size:64px;line-height:1.2}
+  .fname{font-weight:700;font-size:22px;margin:6px 0 8px}
+  .funcard p{margin:0;font-size:20px;line-height:1.6}
+
+  .sent{text-align:center;color:var(--muted);margin-top:12px;font-size:15px}
   .hide{display:none!important}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font-size:16px;display:none}
-  .screen{animation:fadeUp .35s ease-out}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
-  @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-  .pop{animation:pop .35s ease-out}
+  .toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-size:16px;display:none;z-index:20}
+  .screen{animation:fadeUp .25s ease-out}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+  @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+  .pop{animation:pop .3s ease-out}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   #confetti{position:fixed;inset:0;pointer-events:none;z-index:10}
 </style>
 </head>
@@ -115,24 +168,30 @@
     <button class="btn" onclick="chooseTest('milan')">Comme Milan (6e)</button>
   </div>
 
-  <!-- Accueil -->
-  <div id="sHome" class="hide screen">
-    <div class="mascot">🦉</div>
-    <h1 id="hello"></h1>
-    <p class="sub" id="goalTxt"></p>
-    <div class="stats">
-      <div class="stat"><b id="stStreak">0</b><span>🔥 יָמִים בִּרְצִיפוּת</span></div>
-      <div class="stat"><b id="stMast">0</b><span>⭐ מִילִים שֶׁלָּמַדְתִּי</span></div>
-      <div class="stat"><b id="stLvl">1</b><span>🏅 רָמָה</span></div>
-    </div>
-    <button class="btn" id="startBtn" onclick="startSession()">🚀 מַתְחִילִים!</button>
-    <p class="sent" id="loadTxt"></p>
+  <!-- Chargement -->
+  <div id="sLoad" class="hide screen"><p class="sent" style="margin-top:40vh">טוֹעֵן…</p></div>
+
+  <!-- Accueil : missions du jour + « juste pour s'amuser » -->
+  <div id="sHub" class="hide screen">
+    <header class="hub">
+      <div>
+        <h1 id="hHello"></h1>
+        <p class="hsub" id="hToday"></p>
+      </div>
+      <div class="ring" id="hRing"><span id="hRingTxt"></span></div>
+    </header>
+    <div class="streak">🔥 <b id="hStreak">0</b> יָמִים בִּרְצִיפוּת</div>
+    <h2 class="sec">הַמְּשִׂימוֹת שֶׁל הַיּוֹם</h2>
+    <div id="hMis"></div>
+    <h2 class="sec">סְתָם בִּשְׁבִיל הַכֵּיף</h2>
+    <button class="mis fun" onclick="showFun()"><span class="mem">💡</span><span class="mtx"><b>הֲיָדַעְתָּ?</b><small>עֻבְדּוֹת מַפְתִּיעוֹת מֵהָעוֹלָם</small></span><span class="tag">בְּלִי נְקֻדּוֹת</span></button>
     <button class="btn alt hide" id="resetBtn" onclick="resetTest()">🔄 Remettre le test à zéro</button>
   </div>
 
   <!-- Jeu -->
   <div id="sQuiz" class="hide screen">
     <div class="top">
+      <button class="x" onclick="showHub()" aria-label="סְגִירָה">✕</button>
       <div class="bar"><i id="barFill"></i></div>
       <div class="combo" id="combo"></div>
       <div class="count" id="countTxt">0/22</div>
@@ -150,15 +209,29 @@
     <button class="btn hide" id="nextBtn" onclick="nextQ()">הַבָּא ←</button>
   </div>
 
-  <!-- Fin -->
-  <div id="sEnd" class="hide screen">
-    <h1 id="endTitle">כָּל הַכָּבוֹד! 🎉</h1>
-    <div class="stars" id="endStars"></div>
-    <div class="sum" id="endSum"></div>
-    <button class="btn hide" id="fixBtn" onclick="startFix()"></button>
-    <button class="btn hide" id="againBtn" onclick="startSession()">🔁 לְנַסּוֹת שׁוּב</button>
-    <p class="sent" id="sentTxt">שׁוֹלֵחַ אֶת הַתּוֹצָאוֹת לְאַבָּא…</p>
-    <button class="btn alt" onclick="showHome()">חֲזָרָה</button>
+  <!-- Missions « monde » -->
+  <div id="sGeo" class="hide screen">
+    <div class="top">
+      <button class="x" onclick="showHub()" aria-label="סְגִירָה">✕</button>
+      <div class="bar"><i id="gBar"></i></div>
+      <div class="count" id="gCount">0/10</div>
+    </div>
+    <div class="gtitle" id="gTitle"></div>
+    <div class="card gcard pop" id="gCard"></div>
+    <div class="gmap hide" id="gMap"></div>
+    <div class="choices" id="gOpts"></div>
+    <div class="fb" id="gFb"></div>
+    <button class="btn hide" id="gNext" onclick="geoNext()">הַבָּא ←</button>
+  </div>
+
+  <!-- Pass : la même fin pour toutes les missions -->
+  <div id="sPass" class="hide screen"><div id="passBox"></div></div>
+
+  <!-- Juste pour s'amuser -->
+  <div id="sFun" class="hide screen">
+    <div class="top"><button class="x" onclick="showHub()" aria-label="סְגִירָה">✕</button><div class="gtitle" style="margin:0">💡 הֲיָדַעְתָּ?</div></div>
+    <div class="card funcard pop" id="funCard"></div>
+    <button class="btn" onclick="funNext()">עוֹד עֻבְדָּה ←</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1199,6 +1272,8 @@ const WORDS = [{"w":"אֵבֶל","d":"צַעַר גָּדוֹל אַחֲרֵי �
 {"w":"כְּמִיהָה","d":"רָצוֹן חָזָק מְאוֹד לְמַשֶּׁהוּ רָחוֹק","c":"emo","b":5.21},
 {"w":"לַהֲטוּטָן","d":"מִי שֶׁעוֹשֶׂה תַּרְגִּילִים מַדְהִימִים, כְּמוֹ בַּקִּרְקָס","c":"car","b":5.21},
 {"w":"גַּנְדְּרָן","d":"מִי שֶׁמִּתְלַבֵּשׁ בְּהַגְזָמָה כְּדֵי לְהֵרָאוֹת יָפֶה","c":"car","b":5.21}];
+const GEO = {"K":[{"n":"ישראל","iso":"IL","cap":"ירושלים","c":"as","la":31.8,"lo":35.2,"l":1,"id":"376"},{"n":"צרפת","iso":"FR","cap":"פריז","c":"eu","la":48.9,"lo":2.35,"l":1,"id":"250"},{"n":"איטליה","iso":"IT","cap":"רומא","c":"eu","la":41.9,"lo":12.5,"l":1,"id":"380"},{"n":"ספרד","iso":"ES","cap":"מדריד","c":"eu","la":40.4,"lo":-3.7,"l":1,"id":"724"},{"n":"בריטניה","iso":"GB","cap":"לונדון","c":"eu","la":51.5,"lo":-0.1,"l":1,"id":"826"},{"n":"גרמניה","iso":"DE","cap":"ברלין","c":"eu","la":52.5,"lo":13.4,"l":1,"id":"276"},{"n":"ארצות הברית","iso":"US","cap":"וושינגטון","c":"na","la":38.9,"lo":-77,"l":1,"id":"840"},{"n":"קנדה","iso":"CA","cap":"אוטווה","c":"na","la":45.4,"lo":-75.7,"l":1,"id":"124"},{"n":"מקסיקו","iso":"MX","cap":"מקסיקו סיטי","c":"na","la":19.4,"lo":-99.1,"l":1,"id":"484"},{"n":"ברזיל","iso":"BR","cap":"ברזיליה","c":"sa","la":-15.8,"lo":-47.9,"l":1,"id":"076"},{"n":"ארגנטינה","iso":"AR","cap":"בואנוס איירס","c":"sa","la":-34.6,"lo":-58.4,"l":1,"id":"032"},{"n":"סין","iso":"CN","cap":"בייג׳ינג","c":"as","la":39.9,"lo":116.4,"l":1,"id":"156"},{"n":"יפן","iso":"JP","cap":"טוקיו","c":"as","la":35.7,"lo":139.7,"l":1,"id":"392"},{"n":"הודו","iso":"IN","cap":"ניו דלהי","c":"as","la":28.6,"lo":77.2,"l":1,"id":"356"},{"n":"רוסיה","iso":"RU","cap":"מוסקבה","c":"eu","la":55.8,"lo":37.6,"l":1,"id":"643"},{"n":"אוסטרליה","iso":"AU","cap":"קנברה","c":"oc","la":-35.3,"lo":149.1,"l":1,"id":"036"},{"n":"מצרים","iso":"EG","cap":"קהיר","c":"af","la":30,"lo":31.2,"l":1,"id":"818"},{"n":"יוון","iso":"GR","cap":"אתונה","c":"eu","la":38,"lo":23.7,"l":1,"id":"300"},{"n":"טורקיה","iso":"TR","cap":"אנקרה","c":"as","la":39.9,"lo":32.9,"l":1,"id":"792"},{"n":"פורטוגל","iso":"PT","cap":"ליסבון","c":"eu","la":38.7,"lo":-9.1,"l":1,"id":"620"},{"n":"הולנד","iso":"NL","cap":"אמסטרדם","c":"eu","la":52.4,"lo":4.9,"l":2,"id":"528"},{"n":"בלגיה","iso":"BE","cap":"בריסל","c":"eu","la":50.8,"lo":4.4,"l":2,"id":"056"},{"n":"שוויץ","iso":"CH","cap":"ברן","c":"eu","la":46.9,"lo":7.4,"l":2,"id":"756"},{"n":"אוסטריה","iso":"AT","cap":"וינה","c":"eu","la":48.2,"lo":16.4,"l":2,"id":"040"},{"n":"פולין","iso":"PL","cap":"ורשה","c":"eu","la":52.2,"lo":21,"l":2,"id":"616"},{"n":"שוודיה","iso":"SE","cap":"שטוקהולם","c":"eu","la":59.3,"lo":18.1,"l":2,"id":"752"},{"n":"נורווגיה","iso":"NO","cap":"אוסלו","c":"eu","la":59.9,"lo":10.8,"l":2,"id":"578"},{"n":"דנמרק","iso":"DK","cap":"קופנהגן","c":"eu","la":55.7,"lo":12.6,"l":2,"id":"208"},{"n":"פינלנד","iso":"FI","cap":"הלסינקי","c":"eu","la":60.2,"lo":24.9,"l":2,"id":"246"},{"n":"אירלנד","iso":"IE","cap":"דבלין","c":"eu","la":53.3,"lo":-6.3,"l":2,"id":"372"},{"n":"הונגריה","iso":"HU","cap":"בודפשט","c":"eu","la":47.5,"lo":19,"l":2,"id":"348"},{"n":"צ׳כיה","iso":"CZ","cap":"פראג","c":"eu","la":50.1,"lo":14.4,"l":2,"id":"203"},{"n":"אוקראינה","iso":"UA","cap":"קייב","c":"eu","la":50.5,"lo":30.5,"l":2,"id":"804"},{"n":"דרום קוריאה","iso":"KR","cap":"סיאול","c":"as","la":37.6,"lo":127,"l":2,"id":"410"},{"n":"תאילנד","iso":"TH","cap":"בנגקוק","c":"as","la":13.8,"lo":100.5,"l":2,"id":"764"},{"n":"אינדונזיה","iso":"ID","cap":"ג׳קרטה","c":"as","la":-6.2,"lo":106.8,"l":2,"id":"360"},{"n":"ערב הסעודית","iso":"SA","cap":"ריאד","c":"as","la":24.7,"lo":46.7,"l":2,"id":"682"},{"n":"איראן","iso":"IR","cap":"טהרן","c":"as","la":35.7,"lo":51.4,"l":2,"id":"364"},{"n":"ירדן","iso":"JO","cap":"עמאן","c":"as","la":31.9,"lo":35.9,"l":2,"id":"400"},{"n":"לבנון","iso":"LB","cap":"ביירות","c":"as","la":33.9,"lo":35.5,"l":2,"id":"422"},{"n":"קניה","iso":"KE","cap":"ניירובי","c":"af","la":-1.3,"lo":36.8,"l":2,"id":"404"},{"n":"מרוקו","iso":"MA","cap":"רבאט","c":"af","la":34,"lo":-6.8,"l":2,"id":"504"},{"n":"ניגריה","iso":"NG","cap":"אבוג׳ה","c":"af","la":9.1,"lo":7.5,"l":2,"id":"566"},{"n":"דרום אפריקה","iso":"ZA","cap":"","c":"af","la":-25.7,"lo":28.2,"l":2,"id":"710"},{"n":"צ׳ילה","iso":"CL","cap":"סנטיאגו","c":"sa","la":-33.4,"lo":-70.7,"l":2,"id":"152"},{"n":"פרו","iso":"PE","cap":"לימה","c":"sa","la":-12,"lo":-77,"l":2,"id":"604"},{"n":"קולומביה","iso":"CO","cap":"בוגוטה","c":"sa","la":4.7,"lo":-74.1,"l":2,"id":"170"},{"n":"קובה","iso":"CU","cap":"הוואנה","c":"na","la":23.1,"lo":-82.4,"l":2,"id":"192"},{"n":"ניו זילנד","iso":"NZ","cap":"ולינגטון","c":"oc","la":-41.3,"lo":174.8,"l":2,"id":"554"},{"n":"איסלנד","iso":"IS","cap":"רייקיאוויק","c":"eu","la":64.1,"lo":-21.9,"l":2,"id":"352"},{"n":"רומניה","iso":"RO","cap":"בוקרשט","c":"eu","la":44.4,"lo":26.1,"l":3,"id":"642"},{"n":"בולגריה","iso":"BG","cap":"סופיה","c":"eu","la":42.7,"lo":23.3,"l":3,"id":"100"},{"n":"סרביה","iso":"RS","cap":"בלגרד","c":"eu","la":44.8,"lo":20.5,"l":3,"id":"688"},{"n":"קרואטיה","iso":"HR","cap":"זאגרב","c":"eu","la":45.8,"lo":16,"l":3,"id":"191"},{"n":"סלובקיה","iso":"SK","cap":"ברטיסלבה","c":"eu","la":48.1,"lo":17.1,"l":3,"id":"703"},{"n":"ליטא","iso":"LT","cap":"וילנה","c":"eu","la":54.7,"lo":25.3,"l":3,"id":"440"},{"n":"לטביה","iso":"LV","cap":"ריגה","c":"eu","la":56.9,"lo":24.1,"l":3,"id":"428"},{"n":"אסטוניה","iso":"EE","cap":"טאלין","c":"eu","la":59.4,"lo":24.7,"l":3,"id":"233"},{"n":"וייטנאם","iso":"VN","cap":"האנוי","c":"as","la":21,"lo":105.8,"l":3,"id":"704"},{"n":"הפיליפינים","iso":"PH","cap":"מנילה","c":"as","la":14.6,"lo":121,"l":3,"id":"608"},{"n":"מלזיה","iso":"MY","cap":"קואלה לומפור","c":"as","la":3.1,"lo":101.7,"l":3,"id":"458"},{"n":"פקיסטן","iso":"PK","cap":"איסלמאבאד","c":"as","la":33.7,"lo":73.1,"l":3,"id":"586"},{"n":"אפגניסטן","iso":"AF","cap":"קאבול","c":"as","la":34.5,"lo":69.2,"l":3,"id":"004"},{"n":"עיראק","iso":"IQ","cap":"בגדאד","c":"as","la":33.3,"lo":44.4,"l":3,"id":"368"},{"n":"סוריה","iso":"SY","cap":"דמשק","c":"as","la":33.5,"lo":36.3,"l":3,"id":"760"},{"n":"קפריסין","iso":"CY","cap":"ניקוסיה","c":"as","la":35.2,"lo":33.4,"l":3,"id":"196"},{"n":"מונגוליה","iso":"MN","cap":"אולן בטור","c":"as","la":47.9,"lo":106.9,"l":3,"id":"496"},{"n":"נפאל","iso":"NP","cap":"קטמנדו","c":"as","la":27.7,"lo":85.3,"l":3,"id":"524"},{"n":"אתיופיה","iso":"ET","cap":"אדיס אבבה","c":"af","la":9,"lo":38.7,"l":3,"id":"231"},{"n":"טנזניה","iso":"TZ","cap":"דודומה","c":"af","la":-6.2,"lo":35.7,"l":3,"id":"834"},{"n":"גאנה","iso":"GH","cap":"אקרה","c":"af","la":5.6,"lo":-0.2,"l":3,"id":"288"},{"n":"אלג׳יריה","iso":"DZ","cap":"אלג׳יר","c":"af","la":36.8,"lo":3.1,"l":3,"id":"012"},{"n":"תוניסיה","iso":"TN","cap":"תוניס","c":"af","la":36.8,"lo":10.2,"l":3,"id":"788"},{"n":"סנגל","iso":"SN","cap":"דקאר","c":"af","la":14.7,"lo":-17.4,"l":3,"id":"686"},{"n":"ונצואלה","iso":"VE","cap":"קראקס","c":"sa","la":10.5,"lo":-66.9,"l":3,"id":"862"},{"n":"אקוודור","iso":"EC","cap":"קיטו","c":"sa","la":-0.2,"lo":-78.5,"l":3,"id":"218"},{"n":"אורוגוואי","iso":"UY","cap":"מונטווידאו","c":"sa","la":-34.9,"lo":-56.2,"l":3,"id":"858"},{"n":"ג׳מייקה","iso":"JM","cap":"קינגסטון","c":"na","la":18,"lo":-76.8,"l":3,"id":"388"},{"n":"קזחסטן","iso":"KZ","cap":"אסטנה","c":"as","la":51.2,"lo":71.4,"l":3,"id":"398"},{"n":"לוקסמבורג","iso":"LU","cap":"לוקסמבורג","c":"eu","la":49.6,"lo":6.1,"l":4,"id":"442"},{"n":"סלובניה","iso":"SI","cap":"ליובליאנה","c":"eu","la":46.1,"lo":14.5,"l":4,"id":"705"},{"n":"מולדובה","iso":"MD","cap":"קישינב","c":"eu","la":47,"lo":28.9,"l":4,"id":"498"},{"n":"בלארוס","iso":"BY","cap":"מינסק","c":"eu","la":53.9,"lo":27.6,"l":4,"id":"112"},{"n":"גאורגיה","iso":"GE","cap":"טביליסי","c":"as","la":41.7,"lo":44.8,"l":4,"id":"268"},{"n":"ארמניה","iso":"AM","cap":"ירוואן","c":"as","la":40.2,"lo":44.5,"l":4,"id":"051"},{"n":"אזרבייג׳ן","iso":"AZ","cap":"באקו","c":"as","la":40.4,"lo":49.9,"l":4,"id":"031"},{"n":"אוזבקיסטן","iso":"UZ","cap":"טשקנט","c":"as","la":41.3,"lo":69.3,"l":4,"id":"860"},{"n":"קטאר","iso":"QA","cap":"דוחה","c":"as","la":25.3,"lo":51.5,"l":4,"id":"634"},{"n":"איחוד האמירויות","iso":"AE","cap":"אבו דאבי","c":"as","la":24.5,"lo":54.4,"l":4,"id":"784"},{"n":"עומאן","iso":"OM","cap":"מסקט","c":"as","la":23.6,"lo":58.4,"l":4,"id":"512"},{"n":"בנגלדש","iso":"BD","cap":"דאקה","c":"as","la":23.8,"lo":90.4,"l":4,"id":"050"},{"n":"מיאנמר","iso":"MM","cap":"נייפידו","c":"as","la":19.8,"lo":96.1,"l":4,"id":"104"},{"n":"קמבודיה","iso":"KH","cap":"פנום פן","c":"as","la":11.6,"lo":104.9,"l":4,"id":"116"},{"n":"לאוס","iso":"LA","cap":"ויינטיאן","c":"as","la":18,"lo":102.6,"l":4,"id":"418"},{"n":"מדגסקר","iso":"MG","cap":"אנטננריבו","c":"af","la":-18.9,"lo":47.5,"l":4,"id":"450"},{"n":"זימבבואה","iso":"ZW","cap":"הרארה","c":"af","la":-17.8,"lo":31,"l":4,"id":"716"},{"n":"אנגולה","iso":"AO","cap":"לואנדה","c":"af","la":-8.8,"lo":13.2,"l":4,"id":"024"},{"n":"אוגנדה","iso":"UG","cap":"קמפלה","c":"af","la":0.3,"lo":32.6,"l":4,"id":"800"},{"n":"רואנדה","iso":"RW","cap":"קיגלי","c":"af","la":-1.9,"lo":30.1,"l":4,"id":"646"},{"n":"מאלי","iso":"ML","cap":"במקו","c":"af","la":12.6,"lo":-8,"l":4,"id":"466"},{"n":"פרגוואי","iso":"PY","cap":"אסונסיון","c":"sa","la":-25.3,"lo":-57.6,"l":4,"id":"600"},{"n":"פנמה","iso":"PA","cap":"פנמה סיטי","c":"na","la":9,"lo":-79.5,"l":4,"id":"591"},{"n":"קוסטה ריקה","iso":"CR","cap":"סן חוסה","c":"na","la":9.9,"lo":-84.1,"l":4,"id":"188"},{"n":"האיטי","iso":"HT","cap":"פורט או פרנס","c":"na","la":18.5,"lo":-72.3,"l":4,"id":"332"},{"n":"פיג׳י","iso":"FJ","cap":"סובה","c":"oc","la":-18.1,"lo":178.4,"l":4,"id":"242"},{"n":"מלטה","iso":"MT","cap":"ולטה","c":"eu","la":35.9,"lo":14.5,"l":4,"id":"470"},{"n":"אלבניה","iso":"AL","cap":"טירנה","c":"eu","la":41.3,"lo":19.8,"l":4,"id":"008"},{"n":"צפון קוריאה","iso":"KP","cap":"פיונגיאנג","c":"as","la":39,"lo":125.8,"l":4,"id":"408"},{"n":"סודן","iso":"SD","cap":"חרטום","c":"af","la":15.6,"lo":32.5,"l":4,"id":"729"},{"n":"לוב","iso":"LY","cap":"טריפולי","c":"af","la":32.9,"lo":13.2,"l":4,"id":"434"}],"WORD":["IL","FR","IT","ES","GB","DE","US","CA","MX","BR","AR","CN","JP","IN","RU","AU","EG","GR","TR","PT","MA","DZ","TN","LY","SA","ZA","JO","LB","SY","IQ","IR","NL","BE","CH","AT","PL","SE","NO","IE","KR","TH","NZ","CL","PE","CO","CU","FI","DK","UA","ID","KE","NG","ET","IS","VE","KZ","PK","AF","HU","CZ","RO","BG","HR","SD","MG","CY","VN","PH","MY","MN","NP"],"NQ":{"השקט":"הַשָּׁקֵט","ההודי":"הַהֹדִּי","ישראל":"יִשְׂרָאֵל","צרפת":"צָרְפַת","איטליה":"אִיטַלְיָה","ספרד":"סְפָרַד","בריטניה":"בְּרִיטַנְיָה","גרמניה":"גֶּרְמַנְיָה","ארצות הברית":"אַרְצוֹת הַבְּרִית","קנדה":"קָנָדָה","מקסיקו סיטי":"מֶקְסִיקוֹ סִיטִי","מקסיקו":"מֶקְסִיקוֹ","ברזיליה":"בְּרָזִילְיָה","ברזיל":"בְּרָזִיל","ארגנטינה":"אַרְגֶנְטִינָה","סין":"סִין","יפן":"יַפָּן","הודו":"הֹדּוּ","רוסיה":"רוּסְיָה","אוסטרליה":"אוֹסְטְרַלְיָה","מצרים":"מִצְרַיִם","יוון":"יָוָן","טורקיה":"טוּרְקִיָּה","פורטוגל":"פּוֹרְטוּגָל","הולנד":"הוֹלַנְד","בלגיה":"בֶּלְגְּיָה","שוויץ":"שְׁוַיְץ","אוסטריה":"אוֹסְטְרִיָּה","פולין":"פּוֹלִין","שוודיה":"שְׁוֶדְיָה","נורווגיה":"נוֹרְוֶגְיָה","דנמרק":"דֶּנְמַרְק","פינלנד":"פִינְלַנְד","אירלנד":"אִירְלַנְד","הונגריה":"הוּנְגַּרְיָה","צ׳כיה":"צֶ׳כְיָה","אוקראינה":"אוּקְרַאִינָה","דרום קוריאה":"דְּרוֹם קוֹרֵיאָה","צפון קוריאה":"צְפוֹן קוֹרֵיאָה","תאילנד":"תָּאִילַנְד","אינדונזיה":"אִינְדּוֹנֶזְיָה","ערב הסעודית":"עֲרָב הַסְּעוּדִית","איראן":"אִירָאן","ירדן":"יַרְדֵּן","לבנון":"לְבָנוֹן","קניה":"קֶנְיָה","מרוקו":"מָרוֹקוֹ","ניגריה":"נִיגֶרְיָה","דרום אפריקה":"דְּרוֹם אַפְרִיקָה","צ׳ילה":"צִ׳ילֶה","פרו":"פֶּרוּ","קולומביה":"קוֹלוֹמְבְּיָה","קובה":"קוּבָּה","ניו זילנד":"נְיוּ זִילַנְד","איסלנד":"אִיסְלַנְד","רומניה":"רוֹמַנְיָה","בולגריה":"בּוּלְגַרְיָה","סרביה":"סֶרְבְּיָה","קרואטיה":"קְרוֹאַטְיָה","סלובקיה":"סְלוֹבַקְיָה","ליטא":"לִיטָא","לטביה":"לַטְבִיָּה","אסטוניה":"אֶסְטוֹנְיָה","וייטנאם":"וְיֶטְנָאם","הפיליפינים":"הַפִילִיפִּינִים","פיליפינים":"פִילִיפִּינִים","מלזיה":"מָלֶזְיָה","פקיסטן":"פָּקִיסְטָן","אפגניסטן":"אַפְגָנִיסְטָן","עיראק":"עִירָאק","סוריה":"סוּרְיָה","קפריסין":"קַפְרִיסִין","מונגוליה":"מוֹנְגּוֹלְיָה","נפאל":"נֶפָּאל","אתיופיה":"אֶתְיוֹפְּיָה","טנזניה":"טַנְזַנְיָה","גאנה":"גָאנָה","אלג׳יריה":"אַלְגִ׳ירְיָה","תוניסיה":"תּוּנִיסְיָה","סנגל":"סֶנֶגָל","ונצואלה":"וֵנֶצוּאֶלָה","אקוודור":"אֶקְוָדוֹר","אורוגוואי":"אוּרוּגְוַאי","ג׳מייקה":"גָ׳מַייקָה","קזחסטן":"קָזַחְסְטָן","לוקסמבורג":"לוּקְסֶמְבּוּרְג","סלובניה":"סְלוֹבֶנְיָה","מולדובה":"מוֹלְדוֹבָה","בלארוס":"בֶּלָארוּס","גאורגיה":"גֵאוֹרְגְיָה","ארמניה":"אַרְמֶנְיָה","אזרבייג׳ן":"אָזֶרְבַּייגָ׳ן","אוזבקיסטן":"אוּזְבֶּקִיסְטָן","קטאר":"קָטָאר","איחוד האמירויות":"אִיחוּד הָאֶמִירוּיוֹת","עומאן":"עוֹמָאן","בנגלדש":"בַּנְגְּלָדֵשׁ","מיאנמר":"מְיַאנְמָר","קמבודיה":"קַמְבּוֹדְיָה","לאוס":"לָאוֹס","מדגסקר":"מָדָגַסְקָר","זימבבואה":"זִימְבַּבּוּאֶה","אנגולה":"אַנְגּוֹלָה","אוגנדה":"אוּגַנְדָּה","רואנדה":"רְוַאנְדָּה","מאלי":"מָאלִי","פרגוואי":"פָּרָגְוַאי","פנמה סיטי":"פָּנָמָה סִיטִי","פנמה":"פָּנָמָה","קוסטה ריקה":"קוֹסְטָה רִיקָה","האיטי":"הָאִיטִי","פיג׳י":"פִיגִ׳י","מלטה":"מַלְטָה","אלבניה":"אַלְבַּנְיָה","סודן":"סוּדָן","לוב":"לוּב","ירושלים":"יְרוּשָׁלַיִם","פריז":"פָּרִיז","רומא":"רוֹמָא","מדריד":"מַדְרִיד","לונדון":"לוֹנְדּוֹן","ברלין":"בֶּרְלִין","וושינגטון":"וָשִׁינְגְטוֹן","אוטווה":"אוֹטָוָה","בואנוס איירס":"בּוּאֶנוֹס אַיירֶס","בייג׳ינג":"בֵּייגִ׳ינְג","טוקיו":"טוֹקְיוֹ","ניו דלהי":"נְיוּ דֶּלְהִי","מוסקבה":"מוֹסְקְבָה","קנברה":"קַנְבֶּרָה","קהיר":"קָהִיר","אתונה":"אַתּוּנָה","אנקרה":"אַנְקָרָה","ליסבון":"לִיסַבּוֹן","אמסטרדם":"אַמְסְטֶרְדָּם","בריסל":"בְּרִיסֶל","ברן":"בֶּרְן","וינה":"וִינָה","ורשה":"וַרְשָׁה","וורשה":"וַורְשָׁה","שטוקהולם":"שְׁטוֹקְהוֹלְם","אוסלו":"אוֹסְלוֹ","קופנהגן":"קוֹפֶּנְהָגֶן","הלסינקי":"הֶלְסִינְקִי","דבלין":"דַּבְּלִין","בודפשט":"בּוּדַפֶּשְׁט","פראג":"פְּרָאג","קייב":"קְיֵיב","סיאול":"סֵיאוּל","בנגקוק":"בַּנְגְּקוֹק","ג׳קרטה":"גָ׳קַרְטָה","ריאד":"רִיאַד","טהרן":"טֶהֶרָן","עמאן":"עַמָּאן","ביירות":"בֵּירוּת","ניירובי":"נַיְרוֹבִּי","רבאט":"רַבָּאט","אבוג׳ה":"אַבּוּגָ׳ה","סנטיאגו":"סַנְטִיאָגוֹ","לימה":"לִימָה","בוגוטה":"בּוֹגוֹטָה","הוואנה":"הָוָואנָה","ולינגטון":"וֶלִינְגְטוֹן","רייקיאוויק":"רֵייקְיָאוִיק","בוקרשט":"בּוּקָרֶשְׁט","סופיה":"סוֹפְיָה","בלגרד":"בֶּלְגְרָד","זאגרב":"זָאגְרֶב","ברטיסלבה":"בְּרָטִיסְלָבָה","וילנה":"וִילְנָה","ריגה":"רִיגָה","טאלין":"טָאלִין","האנוי":"הָאנוֹי","מנילה":"מָנִילָה","קואלה לומפור":"קוּאָלָה לוּמְפּוּר","איסלמאבאד":"אִיסְלָאמָאבָּאד","קאבול":"קָאבּוּל","בגדאד":"בַּגְדָּאד","דמשק":"דַּמֶּשֶׂק","ניקוסיה":"נִיקוֹסְיָה","אולן בטור":"אוּלָן בָּטוֹר","קטמנדו":"קָטְמַנְדּוּ","אדיס אבבה":"אַדִּיס אַבָּבָה","דודומה":"דּוֹדוֹמָה","אקרה":"אַקְרָה","אלג׳יר":"אַלְגִ׳יר","תוניס":"תּוּנִיס","דקאר":"דָּקָאר","קראקס":"קָרָקָס","קיטו":"קִיטוֹ","מונטווידאו":"מוֹנְטֵוִידֵאוֹ","קינגסטון":"קִינְגְסְטוֹן","אסטנה":"אַסְטָנָה","ליובליאנה":"לְיוּבְּלְיָאנָה","קישינב":"קִישִׁינֵב","מינסק":"מִינְסְק","טביליסי":"טְבִּילִיסִי","ירוואן":"יֶרֶוָאן","באקו":"בָּאקוּ","טשקנט":"טַשְׁקֶנְט","דוחה":"דּוֹחָה","אבו דאבי":"אַבּוּ דַאבִּי","מסקט":"מַסְקַט","דאקה":"דָאקָה","נייפידו":"נֵייפִּידוֹ","פנום פן":"פְּנוֹם פֶּן","ויינטיאן":"וְיֶנְטְיָאן","אנטננריבו":"אַנְטַנַנָרִיבוֹ","הרארה":"הָרָארֶה","לואנדה":"לוּאַנְדָּה","קמפלה":"קַמְפָּלָה","קיגלי":"קִיגָלִי","במקו":"בָּמָקוֹ","אסונסיון":"אָסוּנְסְיוֹן","סן חוסה":"סָן חוֹסֶה","פורט או פרנס":"פּוֹרְט אוֹ פְּרַנְס","סובה":"סוּבָה","ולטה":"וָלֶטָה","טירנה":"טִירָנָה","פיונגיאנג":"פְּיוֹנְגְיָאנְג","חרטום":"חַרְטוּם","טריפולי":"טְרִיפּוֹלִי","אירופה":"אֵירוֹפָּה","אסיה":"אַסְיָה","אפריקה":"אַפְרִיקָה","צפון אמריקה":"צְפוֹן אָמֶרִיקָה","דרום אמריקה":"דְּרוֹם אָמֶרִיקָה","אמריקה":"אָמֶרִיקָה","אוקיאניה":"אוֹקְיָאנְיָה","אנטארקטיקה":"אַנְטַארְקְטִיקָה","האוקיינוס השקט":"הָאוֹקְיָנוֹס הַשָּׁקֵט","האוקיינוס האטלנטי":"הָאוֹקְיָנוֹס הָאַטְלַנְטִי","האוקיינוס ההודי":"הָאוֹקְיָנוֹס הַהֹדִּי","האוקיינוס הדרומי":"הָאוֹקְיָנוֹס הַדְּרוֹמִי","אוקיינוס הקרח הצפוני":"אוֹקְיָנוֹס הַקֶּרַח הַצְּפוֹנִי","האטלנטי":"הָאַטְלַנְטִי","הים התיכון":"הַיָּם הַתִּיכוֹן","הים הקריבי":"הַיָּם הַקָּרִיבִּי","הים האדום":"הַיָּם הָאָדֹם","הים השחור":"הַיָּם הַשָּׁחֹר","הים הכספי":"הַיָּם הַכַּסְפִּי","הכספי":"הַכַּסְפִּי","הים הבלטי":"הַיָּם הַבַּלְטִי","ים המלח":"יַם הַמֶּלַח","הכנרת":"הַכִּנֶּרֶת","האוורסט":"הָאֶוֶרֶסְט","אוורסט":"אֶוֶרֶסְט","קילימנג׳רו":"קִילִימַנְגָ׳רוֹ","מון בלאן":"מוֹן בְּלָאן","אקונקגואה":"אַקוֹנְקָגוּאָה","דנאלי":"דֶּנָאלִי","החרמון":"הַחֶרְמוֹן","פוג׳י":"פוּגִ׳י","הימלאיה":"הִימָלַאיָה","אנדים":"אַנְדִים","סהרה":"סַהֲרָה","גובי":"גּוֹבִּי","אטקמה":"אָטָקָמָה","הנגב":"הַנֶּגֶב","קלהארי":"קָלַהָארִי","המדבר הערבי":"הַמִּדְבָּר הָעֲרָבִי","מדבר סונורה":"מִדְבַּר סוֹנוֹרָה","מדבר נמיב":"מִדְבַּר נָמִיבּ","עמק המוות":"עֵמֶק הַמָּוֶת","נילוס":"נִילוּס","אמזונס":"אָמָזוֹנָס","מיסיסיפי":"מִיסִיסִיפִּי","יאנגצה":"יַאנְגְצֶה","דנובה":"דָּנוּבָּה","גנגס":"גַּנְגֶּס","ריין":"רַיְן","הסן":"הַסֵּן","התמזה":"הַתֶּמְזָה","הלואר":"הַלּוּאָר","זמבזי":"זַמְבֶּזִי","ויקטוריה":"וִיקְטוֹרְיָה","סופיריור":"סוּפִּירְיוֹר","בייקל":"בַּייקָל","טיטיקקה":"טִיטִיקָקָה","ז׳נבה":"זֵ׳נֶבָה","גיברלטר":"גִּיבְּרַלְטַר","בוספורוס":"בּוֹסְפּוֹרוֹס","סואץ":"סוּאֶץ","מגלן":"מָגֶלָן","למאנש":"לָמַאנְשׁ","ברינג":"בֶּרִינְג","הורמוז":"הוֹרְמוּז","קו המשווה":"קַו הַמַּשְׁוֶה","חוג הסרטן":"חוּג הַסַּרְטָן","חוג הגדי":"חוּג הַגְּדִי","חוג הקוטב הצפוני":"חוּג הַקֹּטֶב הַצְּפוֹנִי","קו התאריך":"קַו הַתַּאֲרִיךְ","גריניץ׳":"גְּרִינִיץ׳","מריאנה":"מָרִיאָנָה","מכתש רמון":"מַכְתֵּשׁ רָמוֹן","הגרנד קניון":"הַגְּרַנְד קַנְיוֹן","המשולש הברמודי":"הַמְּשֻׁלָּשׁ הַבֶּרְמוּדִי","גיזה":"גִּיזָה","איסטנבול":"אִיסְטַנְבּוּל","קונסטנטינופול":"קוֹנְסְטַנְטִינוֹפּוֹל","ותיקן":"וָתִיקָן","הוותיקן":"הַוָּתִיקָן","מונקו":"מוֹנָקוֹ","סן מרינו":"סָן מָרִינוֹ","ליכטנשטיין":"לִיכְטֶנְשְׁטַיין","אנדורה":"אַנְדּוֹרָה","סינגפור":"סִינְגָּפּוּר","לסוטו":"לֶסוֹטוֹ","אסוואטיני":"אֶסְוָואטִינִי","בוטסואנה":"בּוֹטְסְוָאנָה","נמיביה":"נָמִיבְּיָה","מוזמביק":"מוֹזַמְבִּיק","זמביה":"זַמְבְּיָה","מלאווי":"מָלָאוִי","בהוטן":"בְּהוּטָן","גרינלנד":"גְּרִינְלַנְד","מנהטן":"מַנְהֶטֶן","ניו יורק":"נְיוּ יוֹרְק","ניו":"נְיוּ","יורק":"יוֹרְק","ג׳רזי":"גֶ׳רְזִי","המפשייר":"הֶמְפְּשַׁייר","אורלינס":"אוֹרְלִינְס","סיביר":"סִיבִּיר","סיציליה":"סִיצִילְיָה","נאפולי":"נָאפּוֹלִי","פומפיי":"פּוֹמְפֵּיי","וזוב":"וֶזוּב","אתנה":"אֶתְנָה","סטרומבולי":"סְטְרוֹמְבּוֹלִי","מאצ׳ו פיצ׳ו":"מָאצ׳וּ פִּיצ׳וּ","קומודו":"קוֹמוֹדוֹ","לה פאס":"לָה פָּאס","בוליביה":"בּוֹלִיבְיָה","איל דה לה סיטה":"אִיל דֶה לָה סִיטֶה","נוטרדאם":"נוֹטְרְדָאם","נוטרדאם דה פריז":"נוֹטְרְדָאם דֶה פָּרִיז","אלסקה":"אַלַסְקָה","מקטן":"מַקְטָן","טיירה דל פואגו":"טְיֶירָה דֵל פוּאֶגוֹ","וול סטריט":"וּוֹל סְטְרִיט","ים התיכון":"יָם הַתִּיכוֹן","ים הקריבי":"יָם הַקָּרִיבִּי","ים האדום":"יָם הָאָדֹם","ים השחור":"יָם הַשָּׁחֹר","ים הכספי":"יָם הַכַּסְפִּי","אוקיינוס השקט":"אוֹקְיָנוֹס הַשָּׁקֵט","אוקיינוס האטלנטי":"אוֹקְיָנוֹס הָאַטְלַנְטִי","אוקיינוס ההודי":"אוֹקְיָנוֹס הַהֹדִּי","איי בהאמה":"אִיֵּי בָּהָאמָה","איי פוקלנד":"אִיֵּי פוֹקְלֶנְד","איי שלמה":"אִיֵּי שְׁלֹמֹה","אל סלבדור":"אֶל סַלְבָדוֹר","אריתריאה":"אֶרִיתְרֵיאָה","בוסניה והרצגובינה":"בּוֹסְנְיָה וְהֶרְצֶגוֹבִינָה","בורונדי":"בּוּרוּנְדִּי","בורקינה פאסו":"בּוּרְקִינָה פָאסוֹ","בחריין":"בַּחְרֵיין","בליז":"בֶּלִיז","בנין":"בֶּנִין","ברוניי":"בְּרוּנֵיי","גבון":"גַּבּוֹן","גואטמלה":"גוּאָטֶמָלָה","גיאנה":"גַּיאָנָה","גינאה":"גִּינֵאָה","גינאה ביסאו":"גִּינֵאָה בִּיסָאוּ","גינאה המשוונית":"גִּינֵאָה הַמַּשְׁוָנִית","גמביה":"גַּמְבְּיָה","ג׳יבוטי":"גִ׳יבּוּטִי","דרום סודן":"דְּרוֹם סוּדָן","הונדורס":"הוֹנְדוּרָס","הרפובליקה הדומיניקנית":"הָרֶפּוּבְּלִיקָה הַדּוֹמִינִיקָנִית","הרפובליקה המרכז־אפריקאית":"הָרֶפּוּבְּלִיקָה הַמֶּרְכָּז־אַפְרִיקָאִית","ונואטו":"וָנוּאָטוּ","חוף השנהב":"חוֹף הַשֶּׁנְהָב","טג׳יקיסטן":"טָגִ׳יקִיסְטָן","טוגו":"טוֹגוֹ","טורקמניסטן":"טוּרְקְמֶנִיסְטָן","טייוואן":"טַיְוָואן","טרינידד וטובגו":"טְרִינִידָד וְטוֹבָּגוֹ","כווית":"כֻּוֵית","ליבריה":"לִיבֶּרְיָה","מאוריטניה":"מָאוּרִיטַנְיָה","מאוריציוס":"מָאוּרִיצְיוּס","מונטנגרו":"מוֹנְטֶנֶגְרוֹ","מזרח טימור":"מִזְרַח טִימוֹר","ניז׳ר":"נִיזֶ׳ר","ניקרגואה":"נִיקָרָגוּאָה","סהרה המערבית":"סַהֲרָה הַמַּעֲרָבִית","סומליה":"סוֹמַלְיָה","סומלילנד":"סוֹמָלִילַנְד","סורינאם":"סוּרִינָאם","סיירה לאון":"סְיֶירָה לֵאוֹן","סרי לנקה":"סְרִי לַנְקָה","פוארטו ריקו":"פּוּאֶרְטוֹ רִיקוֹ","פפואה גינאה החדשה":"פָּפּוּאָה גִּינֵאָה הַחֲדָשָׁה","צפון מקדוניה":"צְפוֹן מָקֶדוֹנְיָה","צ׳אד":"צָ׳אד","קונגו":"קוֹנְגוֹ","קונגו קינשאסה":"קוֹנְגוֹ קִינְשָׁאסָה","קוסובו":"קוֹסוֹבוֹ","קירגיזסטן":"קִירְגִיזְסְטָן","קלדוניה החדשה":"קָלֶדוֹנְיָה הַחֲדָשָׁה","קמרון":"קָמֶרוּן","תימן":"תֵּימָן","אגם ויקטוריה":"אֲגַם וִיקְטוֹרְיָה","מפל ויקטוריה":"מַפַּל וִיקְטוֹרְיָה","אגם בייקל":"אֲגַם בַּייקָל","אגם סופיריור":"אֲגַם סוּפִּירְיוֹר","אגם טיטיקקה":"אֲגַם טִיטִיקָקָה","אגם ז׳נבה":"אֲגַם זֵ׳נֶבָה","מצר גיברלטר":"מֵצַר גִּיבְּרַלְטַר","מצר מגלן":"מֵצַר מָגֶלָן","מצר ברינג":"מֵצַר בֶּרִינְג","מצר הורמוז":"מֵצַר הוֹרְמוּז","תעלת סואץ":"תְּעָלַת סוּאֶץ","תעלת פנמה":"תְּעָלַת פָּנָמָה","תעלת למאנש":"תְּעָלַת לָמַאנְשׁ","מכתש מריאנה":"מַכְתֵּשׁ מָרִיאָנָה","קו גריניץ׳":"קַו גְּרִינִיץ׳","מפרץ מקסיקו":"מִפְרַץ מֶקְסִיקוֹ","ניו אמסטרדם":"נְיוּ אַמְסְטֶרְדָּם","ניו לונדון":"נְיוּ לוֹנְדּוֹן","ניו פריז":"נְיוּ פָּרִיז","ניו ג׳רזי":"נְיוּ גֶ׳רְזִי","ניו המפשייר":"נְיוּ הֶמְפְּשַׁייר","ניו אורלינס":"נְיוּ אוֹרְלִינְס","ניו מדריד":"נְיוּ מַדְרִיד","ניו ברלין":"נְיוּ בֶּרְלִין"},"EN":{"השקט":"Pacific","ההודי":"Indian","ישראל":"Israel","צרפת":"France","איטליה":"Italy","ספרד":"Spain","בריטניה":"United Kingdom","גרמניה":"Germany","ארצות הברית":"United States","קנדה":"Canada","מקסיקו סיטי":"Mexico City","מקסיקו":"Mexico","ברזיליה":"Brasília","ברזיל":"Brazil","ארגנטינה":"Argentina","סין":"China","יפן":"Japan","הודו":"India","רוסיה":"Russia","אוסטרליה":"Australia","מצרים":"Egypt","יוון":"Greece","טורקיה":"Turkey","פורטוגל":"Portugal","הולנד":"Netherlands","בלגיה":"Belgium","שוויץ":"Switzerland","אוסטריה":"Austria","פולין":"Poland","שוודיה":"Sweden","נורווגיה":"Norway","דנמרק":"Denmark","פינלנד":"Finland","אירלנד":"Ireland","הונגריה":"Hungary","צ׳כיה":"Czechia","אוקראינה":"Ukraine","דרום קוריאה":"South Korea","צפון קוריאה":"North Korea","תאילנד":"Thailand","אינדונזיה":"Indonesia","ערב הסעודית":"Saudi Arabia","איראן":"Iran","ירדן":"Jordan","לבנון":"Lebanon","קניה":"Kenya","מרוקו":"Morocco","ניגריה":"Nigeria","דרום אפריקה":"South Africa","צ׳ילה":"Chile","פרו":"Peru","קולומביה":"Colombia","קובה":"Cuba","ניו זילנד":"New Zealand","איסלנד":"Iceland","רומניה":"Romania","בולגריה":"Bulgaria","סרביה":"Serbia","קרואטיה":"Croatia","סלובקיה":"Slovakia","ליטא":"Lithuania","לטביה":"Latvia","אסטוניה":"Estonia","וייטנאם":"Vietnam","הפיליפינים":"Philippines","פיליפינים":"Philippines","מלזיה":"Malaysia","פקיסטן":"Pakistan","אפגניסטן":"Afghanistan","עיראק":"Iraq","סוריה":"Syria","קפריסין":"Cyprus","מונגוליה":"Mongolia","נפאל":"Nepal","אתיופיה":"Ethiopia","טנזניה":"Tanzania","גאנה":"Ghana","אלג׳יריה":"Algeria","תוניסיה":"Tunisia","סנגל":"Senegal","ונצואלה":"Venezuela","אקוודור":"Ecuador","אורוגוואי":"Uruguay","ג׳מייקה":"Jamaica","קזחסטן":"Kazakhstan","לוקסמבורג":"Luxembourg","סלובניה":"Slovenia","מולדובה":"Moldova","בלארוס":"Belarus","גאורגיה":"Georgia","ארמניה":"Armenia","אזרבייג׳ן":"Azerbaijan","אוזבקיסטן":"Uzbekistan","קטאר":"Qatar","איחוד האמירויות":"United Arab Emirates","עומאן":"Oman","בנגלדש":"Bangladesh","מיאנמר":"Myanmar","קמבודיה":"Cambodia","לאוס":"Laos","מדגסקר":"Madagascar","זימבבואה":"Zimbabwe","אנגולה":"Angola","אוגנדה":"Uganda","רואנדה":"Rwanda","מאלי":"Mali","פרגוואי":"Paraguay","פנמה סיטי":"Panama City","פנמה":"Panama","קוסטה ריקה":"Costa Rica","האיטי":"Haiti","פיג׳י":"Fiji","מלטה":"Malta","אלבניה":"Albania","סודן":"Sudan","לוב":"Libya","ירושלים":"Jerusalem","פריז":"Paris","רומא":"Rome","מדריד":"Madrid","לונדון":"London","ברלין":"Berlin","וושינגטון":"Washington","אוטווה":"Ottawa","בואנוס איירס":"Buenos Aires","בייג׳ינג":"Beijing","טוקיו":"Tokyo","ניו דלהי":"New Delhi","מוסקבה":"Moscow","קנברה":"Canberra","קהיר":"Cairo","אתונה":"Athens","אנקרה":"Ankara","ליסבון":"Lisbon","אמסטרדם":"Amsterdam","בריסל":"Brussels","ברן":"Bern","וינה":"Vienna","ורשה":"Warsaw","וורשה":"Warsaw","שטוקהולם":"Stockholm","אוסלו":"Oslo","קופנהגן":"Copenhagen","הלסינקי":"Helsinki","דבלין":"Dublin","בודפשט":"Budapest","פראג":"Prague","קייב":"Kyiv","סיאול":"Seoul","בנגקוק":"Bangkok","ג׳קרטה":"Jakarta","ריאד":"Riyadh","טהרן":"Tehran","עמאן":"Amman","ביירות":"Beirut","ניירובי":"Nairobi","רבאט":"Rabat","אבוג׳ה":"Abuja","סנטיאגו":"Santiago","לימה":"Lima","בוגוטה":"Bogotá","הוואנה":"Havana","ולינגטון":"Wellington","רייקיאוויק":"Reykjavík","בוקרשט":"Bucharest","סופיה":"Sofia","בלגרד":"Belgrade","זאגרב":"Zagreb","ברטיסלבה":"Bratislava","וילנה":"Vilnius","ריגה":"Riga","טאלין":"Tallinn","האנוי":"Hanoi","מנילה":"Manila","קואלה לומפור":"Kuala Lumpur","איסלמאבאד":"Islamabad","קאבול":"Kabul","בגדאד":"Baghdad","דמשק":"Damascus","ניקוסיה":"Nicosia","אולן בטור":"Ulaanbaatar","קטמנדו":"Kathmandu","אדיס אבבה":"Addis Ababa","דודומה":"Dodoma","אקרה":"Accra","אלג׳יר":"Algiers","תוניס":"Tunis","דקאר":"Dakar","קראקס":"Caracas","קיטו":"Quito","מונטווידאו":"Montevideo","קינגסטון":"Kingston","אסטנה":"Astana","ליובליאנה":"Ljubljana","קישינב":"Chișinău","מינסק":"Minsk","טביליסי":"Tbilisi","ירוואן":"Yerevan","באקו":"Baku","טשקנט":"Tashkent","דוחה":"Doha","אבו דאבי":"Abu Dhabi","מסקט":"Muscat","דאקה":"Dhaka","נייפידו":"Naypyidaw","פנום פן":"Phnom Penh","ויינטיאן":"Vientiane","אנטננריבו":"Antananarivo","הרארה":"Harare","לואנדה":"Luanda","קמפלה":"Kampala","קיגלי":"Kigali","במקו":"Bamako","אסונסיון":"Asunción","סן חוסה":"San José","פורט או פרנס":"Port-au-Prince","סובה":"Suva","ולטה":"Valletta","טירנה":"Tirana","פיונגיאנג":"Pyongyang","חרטום":"Khartoum","טריפולי":"Tripoli","אירופה":"Europe","אסיה":"Asia","אפריקה":"Africa","צפון אמריקה":"North America","דרום אמריקה":"South America","אמריקה":"America","אוקיאניה":"Oceania","אנטארקטיקה":"Antarctica","האוקיינוס השקט":"Pacific Ocean","האוקיינוס האטלנטי":"Atlantic Ocean","האוקיינוס ההודי":"Indian Ocean","האוקיינוס הדרומי":"Southern Ocean","אוקיינוס הקרח הצפוני":"Arctic Ocean","האטלנטי":"Atlantic","הים התיכון":"Mediterranean Sea","הים הקריבי":"Caribbean Sea","הים האדום":"Red Sea","הים השחור":"Black Sea","הים הכספי":"Caspian Sea","הכספי":"Caspian","הים הבלטי":"Baltic Sea","ים המלח":"Dead Sea","הכנרת":"Sea of Galilee","האוורסט":"Everest","אוורסט":"Everest","קילימנג׳רו":"Kilimanjaro","מון בלאן":"Mont Blanc","אקונקגואה":"Aconcagua","דנאלי":"Denali","החרמון":"Mount Hermon","פוג׳י":"Fuji","הימלאיה":"Himalayas","אנדים":"Andes","סהרה":"Sahara","גובי":"Gobi","אטקמה":"Atacama","הנגב":"Negev","קלהארי":"Kalahari","המדבר הערבי":"Arabian Desert","מדבר סונורה":"Sonoran Desert","מדבר נמיב":"Namib Desert","עמק המוות":"Death Valley","נילוס":"Nile","אמזונס":"Amazon","מיסיסיפי":"Mississippi","יאנגצה":"Yangtze","דנובה":"Danube","גנגס":"Ganges","ריין":"Rhine","הסן":"Seine","התמזה":"Thames","הלואר":"Loire","זמבזי":"Zambezi","ויקטוריה":"Victoria","סופיריור":"Superior","בייקל":"Baikal","טיטיקקה":"Titicaca","ז׳נבה":"Geneva","גיברלטר":"Gibraltar","בוספורוס":"Bosphorus","סואץ":"Suez","מגלן":"Magellan","למאנש":"English Channel","ברינג":"Bering","הורמוז":"Hormuz","קו המשווה":"Equator","חוג הסרטן":"Tropic of Cancer","חוג הגדי":"Tropic of Capricorn","חוג הקוטב הצפוני":"Arctic Circle","קו התאריך":"Date Line","גריניץ׳":"Greenwich","מריאנה":"Mariana","מכתש רמון":"Ramon Crater","הגרנד קניון":"Grand Canyon","המשולש הברמודי":"Bermuda Triangle","גיזה":"Giza","איסטנבול":"Istanbul","קונסטנטינופול":"Constantinople","ותיקן":"Vatican","הוותיקן":"Vatican","מונקו":"Monaco","סן מרינו":"San Marino","ליכטנשטיין":"Liechtenstein","אנדורה":"Andorra","סינגפור":"Singapore","לסוטו":"Lesotho","אסוואטיני":"Eswatini","בוטסואנה":"Botswana","נמיביה":"Namibia","מוזמביק":"Mozambique","זמביה":"Zambia","מלאווי":"Malawi","בהוטן":"Bhutan","גרינלנד":"Greenland","מנהטן":"Manhattan","ניו יורק":"New York","סיביר":"Siberia","סיציליה":"Sicily","נאפולי":"Naples","פומפיי":"Pompeii","וזוב":"Vesuvius","אתנה":"Etna","סטרומבולי":"Stromboli","מאצ׳ו פיצ׳ו":"Machu Picchu","קומודו":"Komodo","לה פאס":"La Paz","בוליביה":"Bolivia","איל דה לה סיטה":"Île de la Cité","נוטרדאם":"Notre-Dame","נוטרדאם דה פריז":"Notre-Dame de Paris","אלסקה":"Alaska","מקטן":"Mactan","טיירה דל פואגו":"Tierra del Fuego","וול סטריט":"Wall Street","ים התיכון":"Mediterranean Sea","ים הקריבי":"Caribbean Sea","ים האדום":"Red Sea","ים השחור":"Black Sea","ים הכספי":"Caspian Sea","אוקיינוס השקט":"Pacific Ocean","אוקיינוס האטלנטי":"Atlantic Ocean","אוקיינוס ההודי":"Indian Ocean","איי בהאמה":"Bahamas","איי פוקלנד":"Falkland Islands","איי שלמה":"Solomon Islands","אל סלבדור":"El Salvador","אריתריאה":"Eritrea","בוסניה והרצגובינה":"Bosnia and Herzegovina","בורונדי":"Burundi","בורקינה פאסו":"Burkina Faso","בחריין":"Bahrain","בליז":"Belize","בנין":"Benin","ברוניי":"Brunei","גבון":"Gabon","גואטמלה":"Guatemala","גיאנה":"Guyana","גינאה":"Guinea","גינאה ביסאו":"Guinea-Bissau","גינאה המשוונית":"Equatorial Guinea","גמביה":"Gambia","ג׳יבוטי":"Djibouti","דרום סודן":"South Sudan","הונדורס":"Honduras","הרפובליקה הדומיניקנית":"Dominican Republic","הרפובליקה המרכז־אפריקאית":"Central African Republic","ונואטו":"Vanuatu","חוף השנהב":"Ivory Coast","טג׳יקיסטן":"Tajikistan","טוגו":"Togo","טורקמניסטן":"Turkmenistan","טייוואן":"Taiwan","טרינידד וטובגו":"Trinidad and Tobago","כווית":"Kuwait","ליבריה":"Liberia","מאוריטניה":"Mauritania","מאוריציוס":"Mauritius","מונטנגרו":"Montenegro","מזרח טימור":"East Timor","ניז׳ר":"Niger","ניקרגואה":"Nicaragua","סהרה המערבית":"Western Sahara","סומליה":"Somalia","סומלילנד":"Somaliland","סורינאם":"Suriname","סיירה לאון":"Sierra Leone","סרי לנקה":"Sri Lanka","פוארטו ריקו":"Puerto Rico","פפואה גינאה החדשה":"Papua New Guinea","צפון מקדוניה":"North Macedonia","צ׳אד":"Chad","קונגו":"Congo","קונגו קינשאסה":"DR Congo","קוסובו":"Kosovo","קירגיזסטן":"Kyrgyzstan","קלדוניה החדשה":"New Caledonia","קמרון":"Cameroon","תימן":"Yemen","אגם ויקטוריה":"Lake Victoria","מפל ויקטוריה":"Victoria Falls","אגם בייקל":"Lake Baikal","אגם סופיריור":"Lake Superior","אגם טיטיקקה":"Lake Titicaca","אגם ז׳נבה":"Lake Geneva","מצר גיברלטר":"Strait of Gibraltar","מצר מגלן":"Strait of Magellan","מצר ברינג":"Bering Strait","מצר הורמוז":"Strait of Hormuz","תעלת סואץ":"Suez Canal","תעלת פנמה":"Panama Canal","תעלת למאנש":"English Channel","מכתש מריאנה":"Mariana Trench","קו גריניץ׳":"Greenwich Meridian","מפרץ מקסיקו":"Gulf of Mexico","ניו אמסטרדם":"New Amsterdam","ניו לונדון":"New London","ניו פריז":"New Paris","ניו ג׳רזי":"New Jersey","ניו המפשייר":"New Hampshire","ניו אורלינס":"New Orleans","ניו מדריד":"New Madrid","ניו ברלין":"New Berlin"},"F":[{"id":"f1","l":1,"q":"מה המדינה הכי גדולה בעולם בשטח?","a":"רוסיה","o":"C","p":[95,62],"t":"רוסיה כל כך גדולה שיש בה 11 אזורי זמן: כשבמוסקבה הולכים לישון, בחוף האוקיינוס השקט של רוסיה כבר מתחיל בוקר. היא גדולה כמעט פי שניים מקנדה, המדינה השנייה בגודלה."},{"id":"f2","l":1,"q":"איזה הר הוא הגבוה בעולם?","a":"האוורסט","o":["קילימנג׳רו","מון בלאן","אקונקגואה","דנאלי","החרמון","פוג׳י","K2"],"p":[86.9,28],"t":"האוורסט, 8,849 מטר, נמצא בהרי ההימלאיה, על הגבול בין נפאל לסין. בפסגה יש רק שליש מהחמצן שיש ליד הים, ולכן רוב המטפסים נושמים מבלוני חמצן. ההר עדיין \"גדל\" בכמה מילימטרים בשנה, כי הודו ממשיכה להידחף לתוך אסיה."},{"id":"f3","l":1,"q":"מה האוקיינוס הגדול בעולם?","a":"האוקיינוס השקט","o":["האוקיינוס האטלנטי","האוקיינוס ההודי","אוקיינוס הקרח הצפוני","האוקיינוס הדרומי","הים התיכון","הים הקריבי","הים האדום"],"p":[-150,5],"t":"האוקיינוס השקט מכסה כמעט שליש מכדור הארץ — יותר מכל היבשות ביחד. מגלן קרא לו \"שקט\" כי כשהפליג בו הים היה רגוע, אבל דווקא בו נוצרים הטייפונים החזקים בעולם."},{"id":"f4","l":1,"q":"באיזו יבשת יש הכי הרבה מדינות?","a":"אפריקה","o":["אסיה","אירופה","צפון אמריקה","דרום אמריקה","אוקיאניה","אנטארקטיקה"],"p":[20,5],"t":"באפריקה יש 54 מדינות. הרבה מהגבולות שלה ישרים כמו סרגל, כי מדינות אירופה ציירו אותם על המפה לפני יותר מ־100 שנה, בלי לשאול את האנשים שגרו שם."},{"id":"f5","l":1,"q":"באיזו מדינה נמצאות הפירמידות של גיזה?","a":"מצרים","o":"C","p":[31.1,30],"t":"הפירמידה הגדולה נבנתה לפני כ־4,500 שנה בשביל המלך ח׳ופו. במשך כמעט 4,000 שנה היא הייתה המבנה הגבוה בעולם. יש עליה סיפור שלם בחלק \"סיפורים\"."},{"id":"f6","l":1,"q":"מה המדבר החם הגדול בעולם?","a":"סהרה","o":["גובי","אטקמה","הנגב","קלהארי","המדבר הערבי","מדבר סונורה","מדבר נמיב"],"p":[10,23],"t":"הסהרה גדול כמעט כמו ארצות הברית כולה, ורובו אבנים וסלעים, לא רק דיונות. לפני כ־6,000 שנה הוא היה ירוק, עם אגמים, היפופוטמים ותנינים — ציורים עתיקים על סלעים מראים את זה. ושים לב: המדבר הכי גדול בעולם הוא בכלל אנטארקטיקה, כי \"מדבר\" זה מקום שכמעט לא יורד בו גשם או שלג."},{"id":"f7","l":1,"q":"איזו מדינה היא גם יבשת שלמה?","a":"אוסטרליה","o":"C","p":[134,-25],"t":"רוב התושבים באוסטרליה גרים ליד החוף, כי במרכז היבשת, \"האאוטבק\", חם ויבש מאוד. רק שם חיים בטבע קנגורו, קואלה ופלטיפוס — יונק שמטיל ביצים!"},{"id":"f8","l":1,"q":"מה הנהר הארוך בעולם (לפי רוב המדידות)?","a":"הנילוס","o":["האמזונס","המיסיסיפי","היאנגצה","הדנובה","הירדן","הגנגס","הריין"],"p":[31,20],"t":"הנילוס זורם כ־6,650 קילומטר, מאגם ויקטוריה עד הים התיכון. יש מדענים שחושבים שהאמזונס קצת יותר ארוך — זה תלוי מאיפה מתחילים למדוד. בלי הנילוס לא הייתה קמה מצרים העתיקה: כל שנה הוא עלה על גדותיו והשאיר בוץ פורה לחקלאות."},{"id":"f9","l":1,"q":"איזו מדינה נראית כמו מגף?","a":"איטליה","o":"C","p":[12.5,42.5],"t":"איטליה נראית כמו מגף שבועט בכדור — והכדור הוא האי סיציליה. בתוך רומא, הבירה שלה, יש מדינה שלמה: הוותיקן, המדינה הכי קטנה בעולם."},{"id":"f10","l":1,"q":"באיזו מדינה נמצא מגדל אייפל?","a":"צרפת","o":"C","p":[2.3,48.9],"t":"מגדל אייפל נבנה ב־1889 לתערוכה עולמית, ובהתחלה היה אמור לעמוד רק 20 שנה. הרבה פריזאים חשבו שהוא מכוער! בקיץ הברזל מתרחב בחום, והמגדל גבוה בכ־15 סנטימטר."},{"id":"f11","l":1,"q":"איזו מדינה נקראת \"ארץ השמש העולה\"?","a":"יפן","o":"C","p":[138,36],"t":"השם של יפן ביפנית, ניהון, פירושו \"מקור השמש\", כי ממזרח לה יש רק את האוקיינוס השקט. לכן בדגל שלה יש עיגול אדום — השמש. ביפן יש יותר מ־100 הרי געש פעילים, והמפורסם שבהם הוא הר פוג׳י."},{"id":"f12","l":2,"q":"באיזו מדינה יש הכי הרבה אנשים בעולם?","a":"הודו","o":"C","p":[78,22],"t":"בשנת 2023 הודו עקפה את סין והפכה למדינה עם הכי הרבה תושבים: יותר מ־1.4 מיליארד. כלומר, כמעט אחד מכל שישה אנשים בעולם גר בהודו."},{"id":"f13","l":2,"q":"איזו יבשת היא הקרה ביותר?","a":"אנטארקטיקה","o":["אסיה","אפריקה","אירופה","צפון אמריקה","דרום אמריקה","אוקיאניה"],"p":[0,-80],"t":"באנטארקטיקה נמדדה הטמפרטורה הנמוכה ביותר על כדור הארץ: כמעט 90 מעלות מתחת לאפס. הקרח שם עבה בממוצע כ־2 קילומטר. אם כל הקרח הזה היה נמס, גובה הים בעולם היה עולה ביותר מ־50 מטר."},{"id":"f14","l":2,"q":"באיזו מדינה יש הכי הרבה אגמים?","a":"קנדה","o":"C","p":[-100,58],"t":"בקנדה יש יותר אגמים מבכל מדינה אחרת — בערך 60% מכל האגמים בעולם. בעידן הקרח, קרחונים ענקיים חפרו את האדמה, וכשנמסו השאירו מים בכל הבורות."},{"id":"f15","l":2,"q":"באיזה ים אפשר לצוף בלי לשחות, כי הוא מלוח כל כך?","a":"ים המלח","o":["הים התיכון","הים האדום","הים השחור","הים הכספי","הים הבלטי","הים הקריבי","הכנרת"],"p":[35.5,31.5],"t":"ים המלח מלוח פי 9 בערך מהאוקיינוס, ולכן הגוף צף עליו כמו פקק. החוף שלו הוא המקום הנמוך ביותר ביבשה בעולם, יותר מ־430 מטר מתחת לפני הים — וכל שנה הוא יורד בעוד כמטר."},{"id":"f16","l":2,"q":"איזה נהר מוביל הכי הרבה מים בעולם?","a":"האמזונס","o":["הנילוס","המיסיסיפי","היאנגצה","הדנובה","הירדן","הגנגס","הריין"],"p":[-60,-3],"t":"האמזונס מוביל יותר מים משבעת הנהרות הגדולים אחריו ביחד. במקומות מסוימים הוא כל כך רחב שלא רואים את הגדה השנייה. ואין עליו אפילו גשר אחד לכל אורכו!"},{"id":"f17","l":2,"q":"באיזו מדינה מדברים פורטוגזית, למרות שהיא בדרום אמריקה?","a":"ברזיל","o":"C","p":[-50,-10],"t":"ב־1494 פורטוגל וספרד חילקו ביניהן את \"העולם החדש\" בקו דמיוני על המפה. החלק המזרחי של דרום אמריקה נפל לפורטוגל — וזו ברזיל של היום. בכל שאר דרום אמריקה מדברים בעיקר ספרדית."},{"id":"f18","l":2,"q":"איזו מדינה בנויה על יותר מ־17,000 איים?","a":"אינדונזיה","o":"C","p":[118,-2],"t":"אינדונזיה היא המדינה עם הכי הרבה איים בעולם. יש בה יותר מ־100 הרי געש פעילים, כי היא יושבת על \"טבעת האש\" של האוקיינוס השקט. באי קומודו חיים דרקוני קומודו — הלטאות הגדולות בעולם, באורך של עד 3 מטר."},{"id":"f19","l":2,"q":"באיזו מדינה השמש לא שוקעת בכלל באמצע הקיץ, בצפון שלה?","a":"נורווגיה","o":["ספרד","איטליה","מצרים","יוון","פורטוגל","ברזיל","הודו"],"p":[18,69],"t":"מעל חוג הקוטב הצפוני, בקיץ השמש נשארת בשמיים גם בחצות — קוראים לזה \"שמש חצות\". בחורף זה הפוך: יש שבועות שהשמש לא עולה בכלל. אבל אז רואים את הזוהר הצפוני, אורות ירוקים שרוקדים בשמיים."},{"id":"f20","l":2,"q":"מה המדינה הכי קטנה בעולם?","a":"הוותיקן","o":["מונקו","סן מרינו","ליכטנשטיין","מלטה","לוקסמבורג","אנדורה","סינגפור"],"p":[12.45,41.9],"t":"הוותיקן נמצא בתוך העיר רומא, ושטחו פחות מחצי קמ\"ר. גרים בו פחות מ־1,000 אנשים, ויש לו דגל, דואר וצבא קטן משלו: המשמר השווייצרי, בבגדים מפוספסים צבעוניים."},{"id":"f21","l":2,"q":"באיזו מדינה נמצאת עיר שחציה באירופה וחציה באסיה?","a":"טורקיה","o":["יוון","מצרים","איטליה","ספרד","איראן","קפריסין","ירדן"],"p":[29,41],"t":"איסטנבול שוכנת משני צדי מצר הבוספורוס: חצי באירופה וחצי באסיה. פעם היא נקראה קונסטנטינופול והייתה בירה של שתי אימפריות גדולות. אפשר לעבור בה במעבורת מאירופה לאסיה בעשר דקות."},{"id":"f22","l":2,"q":"איזו מדינה ארוכה כ־4,300 קילומטר, אבל צרה מאוד?","a":"צ׳ילה","o":["ברזיל","ארגנטינה","פרו","מקסיקו","ספרד","צרפת","אוסטרליה"],"p":[-71,-35],"t":"צ׳ילה רחבה בממוצע רק כ־175 קילומטר. בצפון שלה נמצא המדבר היבש בעולם, ובדרום — קרחונים ופינגווינים. אם היו מניחים אותה על מפת אירופה, היא הייתה מגיעה מנורווגיה עד אפריקה."},{"id":"f23","l":2,"q":"איזו חיה אפשר למצוא בטבע רק במדגסקר?","a":"למור","o":["קואלה","פנדה","קנגורו","פינגווין","ג׳ירפה","בבון","זברה"],"p":[47,-19],"t":"מדגסקר נפרדה מאפריקה ומהודו לפני עשרות מיליוני שנים, והחיות בה התפתחו לבד. לכן רוב החיות והצמחים שלה לא קיימים בשום מקום אחר בעולם — כמו הלמורים ועצי הבאובב המוזרים."},{"id":"f24","l":2,"q":"באיזו מדינה נמצאת העיר העתיקה מאצ׳ו פיצ׳ו?","a":"פרו","o":"C","p":[-72.5,-13.2],"t":"מאצ׳ו פיצ׳ו היא עיר אבן שבנו האינקה לפני כ־550 שנה, על רכס הר בגובה 2,400 מטר. האבנים חתוכות כל כך מדויק, שבלי מלט אי אפשר להכניס ביניהן אפילו סכין. הספרדים שכבשו את האזור בכלל לא מצאו אותה."},{"id":"f25","l":2,"q":"איזו מדינה אירופית נמצאת בחלקה מתחת לגובה פני הים?","a":"הולנד","o":["שוויץ","אוסטריה","פולין","ספרד","יוון","צ׳כיה","הונגריה"],"p":[5.3,52.2],"t":"כרבע מהולנד נמצא מתחת לפני הים. ההולנדים בנו סכרים ותעלות, ובעבר השתמשו בטחנות רוח כדי לשאוב את המים החוצה. יש להם משפט: \"אלוהים ברא את העולם, וההולנדים בראו את הולנד\"."},{"id":"f26","l":2,"q":"מה מפריד בין אירופה לאפריקה, ליד ספרד?","a":"מצר גיברלטר","o":["הבוספורוס","תעלת סואץ","מצר מגלן","תעלת למאנש","מצר ברינג","תעלת פנמה","מצר הורמוז"],"p":[-5.6,36],"t":"במקום הצר ביותר, רק כ־14 קילומטר של ים מפרידים בין ספרד למרוקו. ביום בהיר רואים את אפריקה מאירופה. ביוון העתיקה קראו לסלעים משני הצדדים \"עמודי הרקולס\", וחשבו שמעבר להם נגמר העולם."},{"id":"f27","l":2,"q":"מה מחבר בין הים התיכון לים האדום?","a":"תעלת סואץ","o":["מצר גיברלטר","הבוספורוס","מצר מגלן","תעלת למאנש","מצר ברינג","תעלת פנמה","מצר הורמוז"],"p":[32.5,30.5],"t":"תעלת סואץ במצרים נפתחה ב־1869. לפניה, ספינה מאירופה להודו הייתה צריכה להקיף את כל אפריקה. ב־2021 ספינה ענקית, \"אבר גיבן\", נתקעה בה לרוחב וחסמה אותה לשישה ימים."},{"id":"f28","l":2,"q":"באיזו מדינה יש הרבה יותר כבשים מאנשים, ואין נחשים בכלל?","a":"ניו זילנד","o":["פיג׳י","אינדונזיה","יפן","הפיליפינים","צ׳ילה","פרו","קנדה"],"p":[174,-41],"t":"בניו זילנד יש כ־5 מיליון אנשים ובערך 25 מיליון כבשים (פעם היו 70 מיליון!). יש בה ציפור שלא יודעת לעוף: הקיווי — ועל שמה קוראים לתושבים \"קיווים\"."},{"id":"f29","l":3,"q":"מה האגם הגדול בעולם?","a":"הים הכספי","o":["אגם ויקטוריה","אגם סופיריור","אגם בייקל","הכנרת","אגם טיטיקקה","ים המלח","אגם ז׳נבה"],"p":[51,42],"t":"למרות השם \"ים\", הכספי הוא אגם: הוא סגור מכל הצדדים ולא מתחבר לאוקיינוס. הוא גדול כמעט כמו גרמניה. המים שלו קצת מלוחים, והוא מפורסם בדג החידקן, שמהביצים שלו עושים קוויאר."},{"id":"f30","l":3,"q":"מה האגם הכי עמוק בעולם?","a":"אגם בייקל","o":["הים הכספי","אגם ויקטוריה","אגם סופיריור","הכנרת","אגם טיטיקקה","ים המלח","אגם ז׳נבה"],"p":[108,53.5],"t":"אגם בייקל בסיביר, ברוסיה, עמוק יותר מ־1,600 מטר, ויש בו כחמישית מכל המים המתוקים בעולם שלא קפואים. הוא גם האגם הכי עתיק — בן 25 מיליון שנה בערך. חיה בו כלבת ים מיוחדת שאין בשום מקום אחר."},{"id":"f31","l":3,"q":"איזה קו דמיוני עובר ב־0 מעלות אורך, דרך לונדון?","a":"קו גריניץ׳","o":["קו המשווה","חוג הסרטן","חוג הגדי","חוג הקוטב הצפוני","קו התאריך","קו האופק","הקו הירוק"],"p":[0,51.5],"t":"בשכונת גריניץ׳ בלונדון יש מצפה כוכבים, ובחצר שלו מסומן קו על הרצפה: 0 מעלות אורך. אפשר לעמוד עם רגל אחת בחצי הכדור המזרחי ורגל אחת בחצי המערבי. לפיו מחשבים את השעות בכל העולם."},{"id":"f32","l":3,"q":"כמה אזורי זמן יש בסין, למרות שהיא רחבה מאוד?","a":"אחד","o":["שניים","שלושה","ארבעה","חמישה","שבעה","תשעה","11"],"p":[100,35],"t":"סין רחבה כמו ארצות הברית, אבל כל המדינה משתמשת בשעה אחת: שעון בייג׳ינג. לכן במערב סין, בחורף, השמש זורחת רק קרוב לעשר בבוקר!"},{"id":"f33","l":3,"q":"מה מפריד בין אסיה (רוסיה) לאמריקה (אלסקה)?","a":"מצר ברינג","o":["מצר גיברלטר","הבוספורוס","תעלת סואץ","מצר מגלן","תעלת למאנש","תעלת פנמה","מצר הורמוז"],"p":[-169,66],"t":"מצר ברינג רחב רק כ־85 קילומטר. באמצעו יש שני איים, אחד של רוסיה ואחד של ארצות הברית, במרחק 4 קילומטר זה מזה — וביניהם עובר קו התאריך, אז על אחד מהם כבר \"מחר\"! בעידן הקרח היה פה גשר יבשה, ובני האדם הראשונים הגיעו דרכו לאמריקה."},{"id":"f34","l":3,"q":"איזו מדינה מוקפת כולה בתוך דרום אפריקה?","a":"לסוטו","o":["אסוואטיני","בוטסואנה","נמיביה","זימבבואה","מוזמביק","זמביה","מלאווי"],"p":[28.2,-29.5],"t":"לסוטו נמצאת כולה בתוך דרום אפריקה, וכל השטח שלה גבוה מ־1,000 מטר — המדינה היחידה בעולם שכולה בגובה כזה. יש עוד שתי מדינות \"מוקפות\" כאלה: הוותיקן וסן מרינו, שתיהן בתוך איטליה."},{"id":"f35","l":3,"q":"איפה נמצא המקום הכי יבש בעולם, מחוץ לקטבים?","a":"מדבר אטקמה","o":["סהרה","גובי","הנגב","קלהארי","מדבר נמיב","עמק המוות","המדבר הערבי"],"p":[-69.5,-24],"t":"מדבר אטקמה בצ׳ילה כל כך יבש, שבתחנות מסוימות לא נמדד גשם במשך שנים רבות. הקרקע שם דומה כל כך למאדים, שנאס\"א בודקת בה רכבי חלל. בגלל השמיים הצלולים יש שם כמה מהטלסקופים הגדולים בעולם."},{"id":"f36","l":3,"q":"איזה נהר זורם דרך הכי הרבה מדינות?","a":"הדנובה","o":["הנילוס","האמזונס","המיסיסיפי","היאנגצה","הירדן","הגנגס","הריין"],"p":[19,47.5],"t":"הדנובה עוברת דרך עשר מדינות, מגרמניה עד הים השחור, ודרך ארבע ערי בירה: וינה, ברטיסלבה, בודפשט ובלגרד."},{"id":"f37","l":3,"q":"מה הנקודה הכי עמוקה באוקיינוסים?","a":"מכתש מריאנה","o":["מכתש רמון","ים המלח","הגרנד קניון","תעלת סואץ","מפרץ מקסיקו","המשולש הברמודי","אגם בייקל"],"p":[142.2,11.3],"t":"מכתש מריאנה באוקיינוס השקט עמוק כמעט 11 קילומטר. אם היו שמים בו את האוורסט, הפסגה עדיין הייתה מתחת למים בכ־2 קילומטר. רק מעט בני אדם ירדו לשם בצוללות מיוחדות — אחד מהם הוא הבמאי ג׳יימס קמרון."},{"id":"f38","l":3,"q":"באיזו מדינה רואים את הקילימנג׳רו, ההר הגבוה באפריקה?","a":"טנזניה","o":["מצרים","מרוקו","ניגריה","דרום אפריקה","אתיופיה","גאנה","סנגל"],"p":[37.35,-3.07],"t":"הקילימנג׳רו, 5,895 מטר, הוא הר געש רדום. למרות שהוא קרוב לקו המשווה, בפסגה שלו יש שלג וקרחונים. בטיפוס עוברים מיער טרופי, דרך שדות פרחים, עד מדבר קפוא."},{"id":"f39","l":3,"q":"לאיזו מדינה יש דגל שבנוי משני משולשים?","a":"נפאל","o":["שוויץ","הוותיקן","יפן","בהוטן","קפריסין","לבנון","קנדה"],"p":[85.3,27.7],"t":"דגל נפאל הוא היחיד בעולם שאינו מלבן: שני משולשים זה מעל זה, שמזכירים את פסגות ההימלאיה, ועליו ירח ושמש. ושוויץ והוותיקן? הן היחידות עם דגל מרובע."},{"id":"f40","l":3,"q":"איך נקראה ניו יורק כשהיא נוסדה?","a":"ניו אמסטרדם","o":["ניו לונדון","ניו פריז","ניו ג׳רזי","ניו המפשייר","ניו אורלינס","ניו מדריד","ניו ברלין"],"p":[-74,40.7],"t":"הולנדים ייסדו את העיר על האי מנהטן וקראו לה ניו אמסטרדם. ב־1664 האנגלים השתלטו עליה וקראו לה ניו יורק, על שם הדוכס מיורק. וול סטריט נקרא כך כי שם עמדה פעם חומת העץ של העיר ההולנדית."},{"id":"f41","l":3,"q":"לאיזו מדינה שייכת גרינלנד, האי הגדול בעולם?","a":"דנמרק","o":["נורווגיה","קנדה","איסלנד","ארצות הברית","בריטניה","שוודיה","רוסיה"],"p":[-42,72],"t":"גרינלנד שייכת לממלכת דנמרק, למרות שהיא גדולה ממנה פי 50 בערך. כ־80% ממנה מכוסה קרח. לפי הסיפור, את השם \"הארץ הירוקה\" נתן לה הוויקינג אריק האדום, כדי לשכנע אנשים לבוא לגור בה."},{"id":"f42","l":3,"q":"באיזו מדינה אין אף נהר שזורם כל השנה?","a":"ערב הסעודית","o":["מצרים","עיראק","סוריה","ירדן","לבנון","טורקיה","מרוקו"],"p":[45,24],"t":"ערב הסעודית היא המדינה הגדולה בעולם בלי אף נהר קבוע. את מי השתייה מקבלים בעיקר מהתפלה של מי ים, וממים שנמצאים עמוק מתחת לאדמה. במדבר \"הרובע הריק\" שלה יש דיונות בגובה של מאות מטרים."},{"id":"f43","l":4,"q":"מה קורה כשחוצים את קו התאריך מאסיה לאמריקה?","a":"חוזרים יום אחד אחורה","o":["מדלגים יום אחד קדימה","השעון זז שעה אחת","לא קורה כלום","עוברים לחורף","השמש שוקעת","משנים שנה","מגיעים לקוטב"],"p":[180,0],"t":"קו התאריך עובר באמצע האוקיינוס השקט. מי שחוצה אותו מאסיה לאמריקה \"חוזר\" יום אחד אחורה, ויכול לחגוג את אותו יום הולדת פעמיים! ככה קרה למלחים של מגלן: כשחזרו לספרד, היומן שלהם פיגר ביום."},{"id":"f44","l":4,"q":"איזו עיר היא הבירה הגבוהה בעולם (מקום מושב הממשלה)?","a":"לה פאס","o":["קיטו","בוגוטה","מקסיקו סיטי","אדיס אבבה","קטמנדו","לימה","ירושלים"],"p":[-68.1,-16.5],"t":"לה פאס בבוליביה נמצאת בגובה של כ־3,600 מטר. האוויר דליל, ומבקרים מתנשפים כבר בעליית מדרגות. כדי לעבור בין השכונות בנו שם רשת רכבלים ענקית שמשמשת כמו אוטובוס."},{"id":"f45","l":4,"q":"באיזו מדינה נמצא מפל ויקטוריה, על הגבול עם זמביה?","a":"זימבבואה","o":["קניה","טנזניה","אנגולה","דרום אפריקה","ניגריה","אתיופיה","מדגסקר"],"p":[25.85,-17.9],"t":"מפל ויקטוריה על נהר הזמבזי רחב כמעט 2 קילומטר. התושבים קוראים לו \"העשן הרועם\", כי רסס המים עולה למאות מטרים ורואים אותו מרחוק. בעונה היבשה אפשר אפילו לשחות בבריכה טבעית ממש על קצה המפל."}],"SIM":[["FR","IT","IE","BE","RO","MD","ML","SN"],["DE","NL","LU","RU","HU","BG","LT","EE","SI","SK","RS","HR","AM","YE"],["SE","NO","DK","FI","IS"],["PL","ID","AT","LV","PE","CA","CH"],["JO","SY","IQ","EG","SD","AE","LY"],["GH","SN","ML","ET","ZW","AO"],["US","MY","UY","CU","LR"],["AU","NZ","FJ"],["TR","TN","DZ","PK","AZ"],["CO","VE","EC"],["TH","CR","HT"],["KR","KP","JP","BD"],["AR","UY"],["IN","NE","NG"],["QA","BH"],["LA","KH","MM"]]};
+const FAITS = [{"n":"ישראל","e":"🇮🇱","f":"ים המלח הוא המקום הכי נמוך ביבשה בכל העולם."},{"n":"אירופה","e":"🏰","f":"באירופה יש יותר מ־40 מדינות, וחלק מהן קטנות יותר מעיר."},{"n":"אפריקה","e":"🦁","f":"באפריקה יש 54 מדינות — יותר מבכל יבשת אחרת."},{"n":"אסיה","e":"🏯","f":"יותר ממחצית האנשים בעולם גרים באסיה."},{"n":"האוקיינוס השקט","e":"🌊","f":"האוקיינוס השקט כל כך גדול, שכל היבשות ביחד היו נכנסות בתוכו."},{"n":"האוקיינוס האטלנטי","e":"⛵","f":"כריסטופר קולומבוס חצה את האוקיינוס האטלנטי בספינה, והפלגה לקחה לו בערך חודשיים."},{"n":"הים התיכון","e":"🏖️","f":"השם \"תיכון\" אומר \"באמצע\" — כי הוא באמצע בין שלוש יבשות."},{"n":"צרפת","e":"🇫🇷","f":"בחורף מגדל אייפל מתכווץ בערך ב־15 סנטימטר בגלל הקור!"},{"n":"איטליה","e":"🇮🇹","f":"בתוך העיר רומא יש מדינה שלמה קטנטנה: הוותיקן."},{"n":"ארצות הברית","e":"🇺🇸","f":"בדגל יש 50 כוכבים — כוכב אחד לכל מדינה בארצות הברית."},{"n":"ברזיל","e":"🇧🇷","f":"רוב יער הגשם של האמזונס נמצא בברזיל. הבירה היא ברזיליה, לא ריו!"},{"n":"סין","e":"🇨🇳","f":"החומה הסינית, עם כל הענפים שלה, ארוכה יותר מ־20,000 קילומטר."},{"n":"אוסטרליה","e":"🇦🇺","f":"באוסטרליה יש יותר קנגורו מאנשים. הבירה היא קנברה, לא סידני!"},{"n":"מצרים","e":"🇪🇬","f":"הפירמידה הגדולה בגיזה בנויה מיותר משני מיליון אבנים ענקיות."},{"n":"קנגורו","e":"🦘","f":"תינוק קנגורו נולד קטן כמו שעועית, וגדל בכיס של אמא שלו."},{"n":"פנדה","e":"🐼","f":"פנדה אוכלת במבוק כמעט כל היום — עד 14 שעות ביום!"},{"n":"פינגווין קיסרי","e":"🐧","f":"אבא פינגווין שומר על הביצה על הרגליים שלו, בקור של חורף שלם."},{"n":"דוב קוטב","e":"🐻‍❄️","f":"מתחת לפרווה הלבנה, העור של דוב הקוטב שחור — כדי לשמור על חום."},{"n":"ג׳ירפה","e":"🦒","f":"ג׳ירפה ישנה רק כמה דקות בכל פעם, לפעמים בעמידה."},{"n":"צפון אמריקה","e":"🗽","f":"בצפון אמריקה נמצא האי הכי גדול בעולם: גרינלנד."},{"n":"דרום אמריקה","e":"🦜","f":"בדרום אמריקה מדברים בעיקר ספרדית, ובברזיל פורטוגזית."},{"n":"אנטארקטיקה","e":"🧊","f":"באנטארקטיקה אין מדינות ואין ערים — רק מדענים שבאים לזמן קצר."},{"n":"האוקיינוס ההודי","e":"🐋","f":"זה האוקיינוס הכי חם בעולם."},{"n":"קו המשווה","e":"☀️","f":"על קו המשווה היום והלילה ארוכים כמעט בדיוק אותו דבר כל השנה."},{"n":"מדבר סהרה","e":"🐪","f":"סהרה הוא המדבר החם הגדול בעולם — כמעט בגודל של ארצות הברית."},{"n":"הים האדום","e":"🐠","f":"בים האדום יש שוניות אלמוגים עם מאות סוגים של דגים צבעוניים."},{"n":"ספרד","e":"🇪🇸","f":"בספרד אוכלים ארוחת ערב מאוחר מאוד, לפעמים בעשר בלילה."},{"n":"בריטניה","e":"🇬🇧","f":"ביג בן בלונדון הוא בעצם השם של הפעמון הגדול שבתוך המגדל."},{"n":"גרמניה","e":"🇩🇪","f":"את סוכריות הגומי בצורת דובים המציאו בגרמניה, לפני יותר מ־100 שנה."},{"n":"יוון","e":"🇬🇷","f":"ביוון התחילו את המשחקים האולימפיים, לפני כמעט 3,000 שנה."},{"n":"רוסיה","e":"🇷🇺","f":"ברוסיה יש 11 אזורי זמן: כשבצד אחד בוקר, בצד השני כבר ערב."},{"n":"יפן","e":"🇯🇵","f":"ביפן יש רכבות שנוסעות יותר מ־300 קילומטר בשעה."},{"n":"הודו","e":"🇮🇳","f":"בהודו נמצא הטאג׳ מהאל, מבנה לבן מפואר שבנה קיסר לזכר אשתו."},{"n":"קנדה","e":"🇨🇦","f":"לקנדה יש את קו החוף הארוך בעולם."},{"n":"מקסיקו","e":"🇲🇽","f":"במקסיקו גידלו תירס ושתו משקה שוקולד כבר לפני אלפי שנים."},{"n":"ארגנטינה","e":"🇦🇷","f":"ליונל מסי נולד בארגנטינה."},{"n":"קניה","e":"🇰🇪","f":"בספארי בקניה אפשר לראות אריות, פילים, ג׳ירפות וזברות."},{"n":"מרוקו","e":"🇲🇦","f":"רק 14 קילומטר של ים מפרידים בין מרוקו לספרד."},{"n":"טורקיה","e":"🇹🇷","f":"העיר איסטנבול נמצאת על שתי יבשות: חלק באירופה וחלק באסיה."},{"n":"לאמה","e":"🦙","f":"כשלאמה כועסת, היא יורקת!"},{"n":"טיגריס","e":"🐅","f":"לכל טיגריס יש פסים אחרים — כמו טביעת אצבע."},{"n":"קואלה","e":"🐨","f":"קואלה ישנה עד 20 שעות ביום."},{"n":"גמל","e":"🐪","f":"בדבשת של הגמל אין מים אלא שומן, שנותן לו כוח בלי לאכול."},{"n":"נהר הנילוס","e":"🛶","f":"הנילוס הוא אחד משני הנהרות הארוכים בעולם, יחד עם האמזונס."},{"n":"נהר האמזונס","e":"🐊","f":"באמזונס זורמים יותר מים מאשר בכל נהר אחר בעולם."},{"n":"הר האוורסט","e":"🏔️","f":"האוורסט הוא ההר הכי גבוה בעולם: 8,849 מטר."},{"n":"הרי האנדים","e":"⛰️","f":"האנדים הם רכס ההרים הארוך בעולם."},{"n":"הרי האלפים","e":"🎿","f":"באלפים מתאמנים רבים מאלופי העולם בסקי."},{"n":"אוקיינוס הקרח הצפוני","e":"🥶","f":"זה האוקיינוס הכי קטן, ורוב השנה הוא מכוסה קרח."},{"n":"גרינלנד","e":"❄️","f":"גרינלנד היא האי הגדול בעולם, ורובה מכוסה קרח, למרות השם \"הארץ הירוקה\"."},{"n":"נורווגיה","e":"🇳🇴","f":"בקיץ בצפון נורווגיה השמש לא שוקעת בכלל — יש שמש גם בחצות."},{"n":"איסלנד","e":"🇮🇸","f":"באיסלנד יש הרי געש ומעיינות חמים, ואין בכלל יתושים."},{"n":"הולנד","e":"🇳🇱","f":"בהולנד יש יותר אופניים מאנשים."},{"n":"שוויץ","e":"🇨🇭","f":"בשוויץ מדברים ארבע שפות רשמיות."},{"n":"צ׳ילה","e":"🇨🇱","f":"צ׳ילה ארוכה כמעט 4,300 קילומטר, אבל צרה מאוד."},{"n":"פרו","e":"🇵🇪","f":"בפרו נמצאת מאצ׳ו פיצ׳ו, עיר עתיקה על ראש הר."},{"n":"קובה","e":"🇨🇺","f":"בקובה נוסעות עד היום הרבה מכוניות ישנות מלפני 70 שנה."},{"n":"מדגסקר","e":"🇲🇬","f":"הלמורים, חיות חמודות עם זנב מפוספס, חיים בטבע רק במדגסקר."},{"n":"דרום אפריקה","e":"🇿🇦","f":"לדרום אפריקה יש שלוש ערי בירה!"},{"n":"אתיופיה","e":"🇪🇹","f":"לפי האגדה, את הקפה גילו באתיופיה בזכות עזים שאכלו את הפירות שלו."},{"n":"ניגריה","e":"🇳🇬","f":"ניגריה היא המדינה עם הכי הרבה אנשים באפריקה."},{"n":"ערב הסעודית","e":"🇸🇦","f":"בערב הסעודית אין אף נהר שזורם כל השנה."},{"n":"תאילנד","e":"🇹🇭","f":"הפיל הוא החיה הלאומית של תאילנד."},{"n":"אינדונזיה","e":"🇮🇩","f":"לאינדונזיה יש יותר מ־17,000 איים!"},{"n":"דרום קוריאה","e":"🇰🇷","f":"מדרום קוריאה הגיעו להקות הקיי־פופ."},{"n":"ניו זילנד","e":"🇳🇿","f":"בניו זילנד יש הרבה יותר כבשים מאנשים."},{"n":"אורנגאוטן","e":"🦧","f":"השם אורנגאוטן אומר \"איש היער\" בשפה המקומית."},{"n":"למור","e":"🐒","f":"למורים קופצים מעץ לעץ ואוהבים להשתזף בשמש בבוקר."},{"n":"ביזון","e":"🦬","f":"ביזון יכול לרוץ מהר כמו סוס, למרות שהוא שוקל כמו מכונית."},{"n":"פורטוגל","e":"🇵🇹","f":"לפני 500 שנה הפליגו מפורטוגל ספנים אמיצים, כמו וסקו דה גאמה שהגיע בים עד הודו."},{"n":"שוודיה","e":"🇸🇪","f":"בצפון שוודיה יש מלון שבונים מחדש מקרח ושלג בכל חורף."},{"n":"פינלנד","e":"🇫🇮","f":"לפינלנד קוראים \"ארץ אלף האגמים\", אבל יש בה בעצם יותר מ־180,000 אגמים!"},{"n":"פולין","e":"🇵🇱","f":"מארי קירי, האישה הראשונה שזכתה בפרס נובל, נולדה בוורשה."},{"n":"אוקראינה","e":"🇺🇦","f":"אוקראינה היא המדינה הכי גדולה שנמצאת כולה בתוך אירופה."},{"n":"אירלנד","e":"🇮🇪","f":"לאירלנד קוראים \"האי הירוק\", כי הגשם משקה בה את הדשא כל השנה."},{"n":"וייטנאם","e":"🇻🇳","f":"וייטנאם היא אחת המדינות שמגדלות הכי הרבה אורז בעולם."},{"n":"הפיליפינים","e":"🇵🇭","f":"בפיליפינים יש יותר מ־7,000 איים."},{"n":"איראן","e":"🇮🇷","f":"פעם קראו לאיראן פרס — ומשם השם של החתולים הפרסיים."},{"n":"מונגוליה","e":"🇲🇳","f":"במונגוליה הרבה משפחות נודדות עם הסוסים שלהן וגרות באוהלים עגולים."},{"n":"קולומביה","e":"🇨🇴","f":"בקולומביה חיים יותר סוגים של ציפורים מבכל מדינה אחרת בעולם."},{"n":"ונצואלה","e":"🇻🇪","f":"בוונצואלה נמצא המפל הכי גבוה בעולם: מפל אנחל, כמעט קילומטר של מים נופלים."},{"n":"ג׳מייקה","e":"🇯🇲","f":"יוסיין בולט, האיש הכי מהיר בעולם, נולד בג׳מייקה."},{"n":"טנזניה","e":"🇹🇿","f":"בטנזניה נמצא הקילימנג׳רו, ההר הכי גבוה באפריקה — ויש שלג בפסגה שלו, למרות שהוא קרוב לקו המשווה."},{"n":"אלג׳יריה","e":"🇩🇿","f":"אלג׳יריה היא המדינה הכי גדולה באפריקה, ורובה מדבר סהרה."},{"n":"הים השחור","e":"⚓","f":"במים העמוקים של הים השחור כמעט אין חמצן, ולכן ספינות עתיקות שטבעו שם נשמרו כמעט שלמות."},{"n":"הים הכספי","e":"🐟","f":"הים הכספי הוא בעצם האגם הכי גדול בעולם."},{"n":"הים הקריבי","e":"🏝️","f":"בים הקריבי שטו פעם שודדי ים אמיתיים שחיפשו ספינות עם זהב."},{"n":"תעלת פנמה","e":"🚢","f":"התעלה מחברת את האוקיינוס האטלנטי לאוקיינוס השקט, כך שספינות לא צריכות להקיף את כל דרום אמריקה."},{"n":"מצר גיברלטר","e":"🧭","f":"בגיברלטר חיים הקופים היחידים באירופה שחיים בטבע."},{"n":"נהר הדנובה","e":"🎻","f":"הדנובה עובר דרך עשר מדינות — יותר מכל נהר אחר בעולם."},{"n":"נהר המיסיסיפי","e":"🚣","f":"המיסיסיפי זורם יותר מ־3,700 קילומטר, עד מפרץ מקסיקו."},{"n":"הרי ההימלאיה","e":"🧗","f":"כמעט כל ההרים שגבוהים יותר מ־8,000 מטר נמצאים בהימלאיה."},{"n":"קונדור","e":"🦅","f":"לקונדור יש כנפיים ארוכות כמעט 3 מטר, והוא דואה שעות בלי להניף אותן."},{"n":"עצלן","e":"🦥","f":"העצלן זז כל כך לאט, שעל הפרווה שלו גדלות אצות ירוקות."},{"n":"יאק","e":"🐂","f":"ליאק יש פרווה ארוכה ועבה שמגינה עליו בקור הגדול שעל ההרים."}];
 // ================== RÉGLAGES ==================
 const CFG = {
   sessionN: 22,         // nombre FIXE de questions par séance (test de départ compris) : la barre ne bouge jamais
@@ -1426,7 +1501,7 @@ function record(w, ok){
 // ================== ÉCRANS ==================
 const $ = id => document.getElementById(id);
 function show(id){
-  ['sPick','sMik','sHome','sQuiz','sEnd'].forEach(s=>{ const e=$(s); const on = s===id;
+  ['sPick','sMik','sLoad','sHub','sQuiz','sGeo','sPass','sFun'].forEach(s=>{ const e=$(s); const on = s===id;
     if(on && e.classList.contains('hide')){ e.classList.remove('screen'); void e.offsetWidth; e.classList.add('screen'); }
     e.classList.toggle('hide', !on); });
   window.scrollTo(0,0);
@@ -1442,7 +1517,7 @@ function resetTest(){
   if(!P.test || !confirm('Remettre le test à zéro ?')) return;
   S = newState(); S.updated = Date.now(); saveLocal();
   if(HAS_G) gcall('resetState', KID).catch(()=>{});
-  showHome();
+  G = newGeo(); saveGeoLocal(); showHub();
 }
 // anciens états : un mot connu du premier coup restait « en cours » et revenait sans cesse
 function fixKnown(){
@@ -1454,30 +1529,17 @@ function fixKnown(){
 }
 async function choose(k){
   if(k === 'test') return show('sMik');
-  KID = k; P = KIDS[k]; localStorage.setItem(lsKey('kid'), k);
+  KID = k; P = KIDS[k]; localStorage.setItem(lsKey('kid'), k); document.body.dataset.kid = k;
   let st = null; try{ st = JSON.parse(localStorage.getItem(lsKey('state_'+k)) || 'null'); }catch(e){}
   S = (st && st.v === 2 && !P.demo) ? st : newState(); fixKnown();
-  showHome();
+  show('sLoad');
   if(HAS_G){
-    $('loadTxt').textContent = 'טוֹעֵן…'; $('startBtn').disabled = true;
     try{
       const remote = await gcall('loadState', k);
       if(remote){ const r = JSON.parse(remote); if(r.v === 2 && (r.updated||0) > (S.updated||0)){ S = r; fixKnown(); } }
     }catch(e){}
-    $('startBtn').disabled = false; $('loadTxt').textContent = '';
-    showHome();
   }
-}
-function showHome(){
-  const lastOk = S.lastDay === today() || S.lastDay === addDays(today(),-1);
-  $('hello').textContent = 'שָׁלוֹם ' + P.heb + '!';
-  $('goalTxt').textContent = S.placed ? 'הַמְּשִׂימָה: ' + CFG.sessionN + ' שְׁאֵלוֹת'
-                                      : 'פַּעַם רִאשׁוֹנָה: מִבְחָן קָצָר כְּדֵי לִמְצֹא אֶת הָרָמָה שֶׁלְּךָ';
-  $('stStreak').textContent = lastOk ? S.streakDays : 0;
-  $('stMast').textContent = learnedList().length;
-  $('stLvl').textContent = level();
-  $('resetBtn').classList.toggle('hide', !P.test);
-  show('sHome');
+  await loadGeo(); showHub();
 }
 
 function startSession(){
@@ -1559,57 +1621,27 @@ async function failSession(v){
   S = JSON.parse(sess.snap); fixKnown(); saveLocal();          // rien ne compte : on remet l'état d'avant
   const pct = Math.round(100*sess.correct/sess.asked);
   const mins = Math.max(1, Math.round((end-sess.start)/60000));
-  $('endTitle').textContent = 'הַתִּרְגּוּל לֹא נֶחְשָׁב';
-  $('endStars').textContent = '⏸️';
-  $('endSum').innerHTML = '<div><span>' + (v.why === 'fast'
-      ? 'עָנִיתָ מַהֵר מִדַּי, בְּלִי לִקְרֹא אֶת הַהַגְדָּרוֹת.'
-      : 'הָיוּ יוֹתֵר מִדַּי טָעֻיּוֹת.') + '</span></div>' +
-    '<div><span>קוֹרְאִים כָּל הַגְדָּרָה בְּשֶׁקֶט, וּמְנַסִּים שׁוּב.</span></div>';
-  $('fixBtn').classList.add('hide'); $('againBtn').classList.remove('hide');
-  show('sEnd');
+  showPassScreen('mots', {failed: v.why});
   const summary = {kid: P.name, test: !!P.test, noMail: !!P.noMail, placement: wasPlacement, failed: v.why, fast: v.fast,
     minutes: mins, asked: sess.asked, correct: sess.correct, pct, discovered: [], learned: [], knownNew: 0, forgotten: [],
     totalLearned: learnedList().length, totalKnown: masteredList().length - learnedList().length,
     inProgress: activeList().length, theta: Math.round(S.theta*100)/100, level: level(),
     choices: S.choices, pNew: Math.round(S.pNew*100)/100, streakDays: S.streakDays, frontier: []};
-  if(P.demo){ $('sentTxt').textContent = 'זוֹ הַדְגָּמָה — הַתּוֹצָאוֹת לֹא נִשְׁמָרוֹת'; return; }
-  if(!HAS_G){ $('sentTxt').textContent = '(מצב בדיקה — לא נשלח)'; window.lastSummary = summary; return; }
-  const to = P.family ? 'לַהוֹרִים' : 'לְאַבָּא';
-  $('sentTxt').textContent = '';
-  try{ await gcall('saveSession', KID, JSON.stringify(S), JSON.stringify(summary), JSON.stringify(sess.answers));
-       $('sentTxt').textContent = 'הַהוֹדָעָה נִשְׁלְחָה ' + to; }catch(e){}
+  window.lastSummary = summary;
+  if(P.demo || !HAS_G) return;
+  try{ await gcall('saveSession', KID, JSON.stringify(S), JSON.stringify(summary), JSON.stringify(sess.answers)); }catch(e){}
 }
 
 async function endSession(){
   const v = verdict(); if(v) return failSession(v);
-  $('endTitle').textContent = 'כָּל הַכָּבוֹד! 🎉'; $('againBtn').classList.add('hide');
   const end = Date.now(), d = today(), wasPlacement = sess.placement;
   if(wasPlacement) S.placed = true;
   if(S.lastDay !== d){ S.streakDays = (S.lastDay === addDays(d,-1)) ? S.streakDays+1 : 1; S.lastDay = d; }
   S.sessions++; S.updated = end; saveLocal();
   const pct = Math.round(100*sess.correct/sess.asked);
   const mins = Math.max(1, Math.round((end-sess.start)/60000));
-  const stars = pct>=90 ? 3 : pct>=75 ? 2 : 1;
-  const line = (a,b)=>'<div><span>'+a+'</span><b>'+b+'</b></div>';
-  if(wasPlacement){
-    $('endStars').textContent = '🏅 ' + level();
-    $('endSum').innerHTML = line('סִיַּמְתָּ אֶת מִבְחַן הַפְּתִיחָה!', '✓') +
-      line('תְּשׁוּבוֹת נְכוֹנוֹת', sess.correct + ' מִתּוֹךְ ' + sess.asked) +
-      line('מִילִים חֲדָשׁוֹת לִלְמֹד', sess.discovered.length);
-  } else {
-    $('endStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3-stars);
-    $('endSum').innerHTML =
-      line('תְּשׁוּבוֹת נְכוֹנוֹת', sess.correct + ' מִתּוֹךְ ' + sess.asked + ' (' + pct + '%)') +
-      line('זְמַן', mins + ' דַּקּוֹת') +
-      line('מִילִים חֲדָשׁוֹת שֶׁגִּלִּיתִי', sess.discovered.length) +
-      line('מִילִים שֶׁלָּמַדְתִּי עַד הַסּוֹף', sess.learned.length) +
-      line('סַךְ הַכֹּל מִילִים שֶׁלָּמַדְתִּי', learnedList().length) +
-      line('🔥 יָמִים בִּרְצִיפוּת', S.streakDays);
-  }
-  confetti(stars);
-  $('fixBtn').classList.toggle('hide', !sess.missed.length);
-  $('fixBtn').textContent = '🔁 לְתַקֵּן אֶת הַטָּעֻיּוֹת (' + sess.missed.length + ')';
-  show('sEnd');
+  if(sess.missed.length){ G.pending.mots = {day: today(), n: sess.missed.length}; saveGeoLocal(); showPassScreen('mots', {toFix: sess.missed.length}); }
+  else { addPass('mots', {score: sess.correct + '/' + sess.asked}); showPassScreen('mots', {pass: true}); }
   const summary = {
     kid: P.name, test: !!P.test, noMail: !!P.noMail, placement: wasPlacement, minutes: mins,
     asked: sess.asked, correct: sess.correct, pct,
@@ -1617,16 +1649,11 @@ async function endSession(){
     totalLearned: learnedList().length, totalKnown: masteredList().length - learnedList().length,
     inProgress: activeList().length, theta: Math.round(S.theta*100)/100, level: level(),
     choices: S.choices, pNew: Math.round(S.pNew*100)/100, streakDays: S.streakDays,
-    frontier: frontierSample()
+    frontier: frontierSample(), pass: !sess.missed.length
   };
-  if(P.demo){ $('sentTxt').textContent = 'זוֹ הַדְגָּמָה — הַתּוֹצָאוֹת לֹא נִשְׁמָרוֹת'; return; }
-  if(!HAS_G){ $('sentTxt').textContent = '(מצב בדיקה — לא נשלח)'; window.lastSummary = summary; return; }
-  const to = P.family ? 'לַהוֹרִים' : 'לְאַבָּא';
-  $('sentTxt').textContent = 'שׁוֹלֵחַ אֶת הַתּוֹצָאוֹת ' + to + '…';
-  try{
-    sess.row = await gcall('saveSession', KID, JSON.stringify(S), JSON.stringify(summary), JSON.stringify(sess.answers));
-    $('sentTxt').textContent = '✓ הַתּוֹצָאוֹת נִשְׁלְחוּ ' + to;
-  }catch(e){ $('sentTxt').textContent = '⚠️ לֹא הִצְלַחְתִּי לִשְׁלֹחַ — תַּרְאוּ אֶת הַמָּסָךְ ' + to; }
+  sess.summary = summary; window.lastSummary = summary;
+  if(P.demo || !HAS_G) return;
+  try{ sess.row = await gcall('saveSession', KID, JSON.stringify(S), JSON.stringify(summary), JSON.stringify(sess.answers)); }catch(e){}
 }
 
 // ================== CORRECTION DES ERREURS ==================
@@ -1642,13 +1669,9 @@ function startFix(){
 }
 function endFix(){
   const f = fix; fix = null;
-  $('endStars').textContent = '💯'; confetti(3);
-  $('endSum').innerHTML = '<div><span>כָּל הַמִּילִים נְכוֹנוֹת!</span><b>✓</b></div>' +
-    '<div><span>בַּפַּעַם הָרִאשׁוֹנָה</span><b>' + sess.correct + ' מִתּוֹךְ ' + sess.asked + '</b></div>';
-  $('fixBtn').classList.add('hide');
-  $('sentTxt').textContent = '';
-  show('sEnd');
-  if(HAS_G && sess.row) gcall('markCorrected', sess.row, f.total, f.tries).catch(()=>{});
+  addPass('mots', {score: sess.correct + '/' + sess.asked});
+  showPassScreen('mots', {pass: true});
+  if(HAS_G && !P.demo && sess.row) gcall('markCorrected', sess.row, f.total, f.tries, KID, JSON.stringify(Object.assign({}, sess.summary || {}, {pass: true}))).catch(()=>{});
 }
 
 // ================== EXTRAS ==================
@@ -1698,8 +1721,8 @@ function beep(ok){
   }catch(e){}
 }
 
-// ================== DÉMARRAGE ==================
-(function(){
+// ================== DÉMARRAGE (appelé à la fin de monde.js) ==================
+function boot(){
   let k = "<?= kid ?>";
   if(k.indexOf('<') === 0) k = '';
   if(!k) k = new URLSearchParams(location.search).get('kid') || '';
@@ -1711,7 +1734,7 @@ function beep(ok){
     KIDS.demo = Object.assign(gradeProfile(g, 'לָכֶם'), {demo:true}); choose('demo');
   }
   else show('sPick');
-})();
+}
 // enfant d'une famille inscrite (page inscription.html) : profil lu sur le serveur, niveau de départ selon la classe
 async function loadFamily(k){
   show('sPick'); $('sPick').innerHTML = '<div class="mascot">🦉</div><p class="sub">טוֹעֵן…</p>';
@@ -1733,6 +1756,339 @@ function gradeProfile(grade, name){
   const n = Math.max(1, Math.min(12, parseInt(g,10) || 4));
   return {name, heb:name, theta:Math.max(-1.5, Math.min(3, 0.9 + (n-5)*0.5)), target:0.8, newMin:2, pNew:0.55, choices: n >= 6 ? 6 : 4, maxCons:3};
 }
+
+// ================== MISSIONS « MONDE » : drapeaux, capitales, carte ==================
+// Données reprises de « Géographie Milan » (geo-milan/, construit par build.py dans GEO) :
+// GEO.K = pays {n nom, iso, cap, c continent, l niveau 1-4, id code de la carte}, GEO.WORD = ordre de célébrité,
+// GEO.NQ / GEO.EN = niqqud et anglais (règle de Mik : hébreu avec voyelles, puis l'anglais entre parenthèses),
+// GEO.F = faits « הידעת? » de Milan, GEO.SIM = drapeaux qui se ressemblent. Carte : borders.json (vraies frontières, 6 teintes).
+const ACTS = {
+  mots:      {he:'מִילִים',  fr:'mots',      em:'📖', n:22},
+  drapeaux:  {he:'דְּגָלִים', fr:'drapeaux',  em:'🚩', n:10},
+  capitales: {he:'בִּירוֹת',  fr:'capitales', em:'🏛️', n:10},
+  carte:     {he:'מַפָּה',    fr:'carte',     em:'🗺️', n:10}
+};
+const ACT_ORDER = ['mots','drapeaux','capitales','carte'];
+const CONT_HE = {eu:'אֵירוֹפָּה',as:'אַסְיָה',af:'אַפְרִיקָה',na:'צְפוֹן אָמֶרִיקָה',sa:'דְּרוֹם אָמֶרִיקָה',oc:'אוֹקְיָאנְיָה'};
+const GEOC = {fastMs: 900, maxFast: 4, minPct: 50, ivl: [0,1,2,4,8,16,30,60], newMax: 4};
+const flagOf = iso => String.fromCodePoint(...[...iso].map(c=>0x1F1E6 + c.charCodeAt(0) - 65));
+const RANK = Object.fromEntries(GEO.WORD.map((iso,i)=>[iso,i]));
+const PAYS = GEO.K.map(x=>({n:x.id, i:x.iso, c:x.c, l:x.l, h:x.n, k:x.cap, r: RANK[x.iso] ?? 200 + x.l}));
+const BY_N = Object.fromEntries(PAYS.map(p=>[p.n,p]));
+const BY_ISO = Object.fromEntries(PAYS.map(p=>[p.i,p]));
+const SIMOF = {}; GEO.SIM.forEach(g=>g.forEach(i=>{ SIMOF[i] = g.filter(j=>j !== i); }));
+// noms : hébreu avec voyelles + anglais
+const NQK = Object.keys(GEO.NQ).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+const HL = '\\u05D0-\\u05EA\\u05F3\\u05B0-\\u05C7';
+const NQR = new RegExp('(^|[^'+HL+'])([בלמהוש]{0,2})('+NQK.join('|')+')(?=$|[^'+HL+'])','g');
+const VH = s => String(s).replace(NQR, (m,pre,px,w)=>pre+px+GEO.NQ[w]);
+const ENof = s => [...new Set([...String(s).matchAll(NQR)].map(m=>GEO.EN[m[3]]).filter(Boolean))].join(', ');
+const nm = s => VH(s) + (ENof(s) ? '<small class="en">' + ENof(s) + '</small>' : '');          // pour un bouton
+const nmi = s => VH(s) + (ENof(s) ? ' ⁨(' + ENof(s) + ')⁩‏' : '');                    // dans une phrase
+const gshuf = a => { for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+const nowHM = () => { const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
+
+let G = null, gs = null, MAP = null;
+function newGeo(){ return {v:1, drapeaux:{}, capitales:{}, carte:{}, passes:{}, pending:{}, days:[], updated:0}; }
+const saveGeoLocal = () => { G.updated = Date.now(); localStorage.setItem(lsKey('geo_'+KID), JSON.stringify(G)); };
+async function loadGeo(){
+  G = null; try{ G = JSON.parse(localStorage.getItem(lsKey('geo_'+KID)) || 'null'); }catch(e){}
+  if(!G || G.v !== 1 || (P && P.demo)) G = newGeo();
+  if(HAS_G && !P.demo){
+    try{ const r = await gcall('loadState', KID + '|geo'); if(r){ const x = JSON.parse(r); if(x.v === 1 && (x.updated||0) > (G.updated||0)) G = x; } }catch(e){}
+  }
+}
+// ---------- passes, série ----------
+function passToday(act){ return (G.passes[today()] || {})[act]; }
+function addPass(act, info){
+  const d = today(); G.passes[d] = G.passes[d] || {}; G.passes[d][act] = Object.assign({t: nowHM()}, info);
+  if(!G.days.includes(d)) G.days.push(d);
+  G.days = G.days.slice(-90);
+  Object.keys(G.passes).sort().slice(0, -45).forEach(k=>delete G.passes[k]);
+  delete G.pending[act]; saveGeoLocal();
+}
+function passStreak(){
+  let n = 0, d = today(); if(!G.days.includes(d)) d = addDays(d, -1);
+  while(G.days.includes(d)){ n++; d = addDays(d, -1); }
+  return n;
+}
+// ---------- niveau et choix des pays (ordre de célébrité, comme dans « Géographie Milan ») ----------
+function startLevel(){ if(P.adult) return 4; const g = parseInt(P.grade, 10); return (KID === 'milan' || g >= 6) ? 2 : 1; }
+function pool(act){ return PAYS.filter(p => act !== 'capitales' || p.k); }
+function unlocked(act){
+  const mem = G[act]; let L = startLevel();
+  while(L < 4){ const items = pool(act).filter(p=>p.l === L);
+    const ok = items.filter(p => mem[p.n] && mem[p.n].b >= 3).length;
+    if(ok >= items.length * 0.6) L++; else break; }
+  return L;
+}
+function geoLevel(act){ const mem = G[act]; return pool(act).filter(p => mem[p.n] && mem[p.n].b >= 3).length; }
+function buildGeo(act){
+  const mem = G[act], t = today(), N = ACTS[act].n, L = unlocked(act);
+  const items = pool(act).filter(p=>p.l <= L);
+  const due = gshuf(items.filter(p=>mem[p.n] && mem[p.n].due <= t)).sort((a,b)=>mem[a.n].b - mem[b.n].b).slice(0, 5);
+  const known = gshuf(items.filter(p=>mem[p.n] && mem[p.n].due > t));
+  // nouveaux : les plus connus d'abord ; au début (peu de pays vus), assez pour remplir la partie en les voyant 2 fois
+  const nNew = Math.max(GEOC.newMax, Math.min(6, Math.ceil((N - due.length - known.length) / 2)));
+  const fresh = items.filter(p=>!mem[p.n]).sort((a,b)=>a.r - b.r).slice(0, nNew);
+  const out = [];
+  [...due, ...fresh, ...known].forEach(p=>{ if(out.length < N && !out.includes(p)) out.push(p); });
+  const first = gshuf(out.slice());
+  // pas assez de pays connus (début) : les nouveaux reviennent une 2e fois, plus loin dans la partie
+  const again = fresh.filter(p=>first.includes(p)).slice(0, N - first.length);
+  return [...first, ...again.map(p=>Object.assign({}, p, {again:true}))];
+}
+// question : sens direct pour un pays nouveau ou fragile, sens inverse quand il est bien su
+function makeQ(act, p){
+  const base = BY_N[p.n], r = G[act][p.n], strong = (r && r.b >= 3 || p.again) && Math.random() < 0.5;
+  if(act === 'carte') return {act, p: base, kind:'tap'};
+  if(act === 'drapeaux') return {act, p: base, kind: strong ? 'name2flag' : 'flag2name'};
+  return {act, p: base, kind: strong ? 'cap2name' : 'name2cap'};
+}
+function distractors(p, act, k){
+  const all = pool(act).filter(x=>x !== p), L = unlocked(act);
+  const sim = act === 'drapeaux' && L >= 3 ? gshuf((SIMOF[p.i] || []).map(i=>BY_ISO[i]).filter(x=>x && x !== p)) : [];
+  const near = gshuf(all.filter(x=>x.c === p.c && x.l <= L + 1)), far = gshuf(all.filter(x=>x.c !== p.c && x.l <= L));
+  const out = [];
+  [...sim.slice(0, 2), ...near, ...far].forEach(x=>{ if(out.length < k && !out.includes(x)) out.push(x); });
+  return out;
+}
+// ---------- déroulé d'une mission ----------
+function startGeo(act){
+  gs = {act, start: Date.now(), qs: buildGeo(act).map(p=>makeQ(act, p)), i:0, correct:0, answers:[], missed:[], fixing:false, fixQ:[], fixTries:0, newSeen:[]};
+  show('sGeo'); geoNext();
+}
+function geoBar(){
+  const a = gs.fixing ? gs.fixDone : gs.i, b = gs.fixing ? gs.fixTotal : gs.qs.length;
+  $('gCount').textContent = a + '/' + b; $('gBar').style.width = (100 * a / b) + '%';
+  $('gTitle').textContent = (gs.fixing ? '🔁 תִּקּוּן · ' : ACTS[gs.act].em + ' ') + ACTS[gs.act].he;
+}
+function geoNext(){
+  if(!gs.fixing && gs.i >= gs.qs.length) return geoEnd();
+  if(gs.fixing && !gs.fixQ.length) return geoPass();
+  const q = gs.fixing ? gs.fixQ[0] : gs.qs[gs.i];
+  gs.q = q; gs.t0 = Date.now(); gs.done = false;
+  geoBar();
+  $('gFb').className = 'fb'; $('gFb').innerHTML = ''; $('gNext').classList.add('hide');
+  const card = $('gCard'), opts = $('gOpts'), map = $('gMap');
+  card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  opts.innerHTML = ''; map.classList.add('hide');
+  const p = q.p;
+  if(q.kind === 'tap'){
+    card.innerHTML = '<div class="gq">אֵיפֹה <b>' + nmi(p.h) + '</b>?</div><div class="gsub">נוֹגְעִים בַּמְּדִינָה · ' + CONT_HE[p.c] + '</div>';
+    return drawMap(p);
+  }
+  const ds = distractors(p, q.act, 3), choices = gshuf([p, ...ds]);
+  if(q.kind === 'flag2name') card.innerHTML = '<div class="gflag">' + flagOf(p.i) + '</div><div class="gq">שֶׁל אֵיזוֹ מְדִינָה הַדֶּגֶל?</div>';
+  if(q.kind === 'name2flag') card.innerHTML = '<div class="gq">אֵיזֶה דֶּגֶל שֶׁל <b>' + nmi(p.h) + '</b>?</div>';
+  if(q.kind === 'name2cap')  card.innerHTML = '<div class="gq">מָה עִיר הַבִּירָה שֶׁל <b>' + nmi(p.h) + '</b>?</div><div class="gsub">' + flagOf(p.i) + '</div>';
+  if(q.kind === 'cap2name')  card.innerHTML = '<div class="gq"><b>' + nmi(p.k) + '</b> הִיא עִיר הַבִּירָה שֶׁל…</div>';
+  opts.classList.toggle('flags', q.kind === 'name2flag');
+  choices.forEach(c=>{
+    const b = document.createElement('button'); b.className = 'ch';
+    b.innerHTML = q.kind === 'name2flag' ? flagOf(c.i) : nm(q.kind === 'name2cap' ? c.k : c.h);
+    b.onclick = () => geoAnswer(c === p, b, c); b.dataset.good = c === p ? '1' : '';
+    opts.appendChild(b);
+  });
+}
+function geoAnswer(ok, btn, chosen){
+  if(gs.done) return; gs.done = true;
+  const q = gs.q, p = q.p, ms = Date.now() - gs.t0;
+  document.querySelectorAll('#gOpts .ch').forEach(b=>{ b.disabled = true; if(b.dataset.good) b.classList.add('ok'); });
+  if(btn && !ok) btn.classList.add('bad');
+  if(gs.fixing){
+    gs.fixTries++; gs.fixQ.shift();
+    if(ok) gs.fixDone++; else gs.fixQ.push(q);
+  } else {
+    gs.i++; if(ok) gs.correct++; else if(!gs.missed.some(m=>m.p === p)) gs.missed.push(q);
+    gs.answers.push({w: p.h, ok, chosen: chosen ? chosen.h : '', ms, ch: 4});
+    const mem = G[q.act], r = mem[p.n] || {b:0, due: today(), seen:0};
+    if(!mem[p.n]) gs.newSeen.push(p.h);
+    // comme dans « Géographie Milan » : une erreur fait reculer de 2 ; acquis à 3 bonnes réponses de suite
+    r.seen++; r.b = ok ? Math.min(r.b + 1, GEOC.ivl.length - 1) : Math.max(0, r.b - 2); r.due = addDays(today(), ok ? GEOC.ivl[r.b] : 1);
+    mem[p.n] = r; saveGeoLocal();
+    gs.fastRun = ms < GEOC.fastMs ? (gs.fastRun||0) + 1 : 0;
+    if(gs.fastRun === 3) toast('🐢 לְאַט לְאַט — קוֹרְאִים אֶת הַשְּׁאֵלָה');
+  }
+  beep(ok);
+  const fb = $('gFb');
+  if(ok){ fb.className = 'fb ok'; fb.textContent = ['🎉 נָכוֹן!','✨ יָפֶה!','👏 מְצֻיָּן!','🌟 כָּל הַכָּבוֹד!'][Math.random()*4|0]; setTimeout(geoNext, q.act === 'carte' ? 1300 : 900); }
+  else {
+    fb.className = 'fb bad';
+    const what = q.act === 'capitales' ? '<b>' + nmi(p.k) + '</b> הִיא עִיר הַבִּירָה שֶׁל <b>' + nmi(p.h) + '</b>'
+      : q.act === 'carte' ? '<b>' + nmi(p.h) + '</b> מְסֻמֶּנֶת בְּכָחֹל' + (chosen ? ' · נָגַעְתֶּם בְּ־' + nmi(chosen.h) : '')
+      : flagOf(p.i) + ' זֶה הַדֶּגֶל שֶׁל <b>' + nmi(p.h) + '</b>';
+    fb.innerHTML = what + (gs.fixing ? '' : '<br><span class="mute">נְתַקֵּן אֶת זֶה בַּסּוֹף</span>');
+    setTimeout(()=>$('gNext').classList.remove('hide'), 1200);
+  }
+}
+// ---------- carte à toucher : vraies frontières (borders.json de « Géographie Milan ») ----------
+async function loadMap(){
+  if(MAP) return MAP;
+  // page servie par Apps Script (ancien lien) : la carte est lue sur GitHub Pages
+  const r = await fetch(IN_GAS ? 'https://mikaelcohen-rgb.github.io/mots-pwpno5/borders.json' : 'borders.json'); MAP = await r.json();
+  MAP.by = Object.fromEntries(MAP.c.map(x=>[x.id, x]));
+  // cadrage de chaque continent : les pays du jeu sur ce continent (sans la Russie, trop large)
+  MAP.box = {};
+  PAYS.forEach(p=>{ const x = MAP.by[p.n]; if(!x || p.i === 'RU') return;
+    const b = x.b, o = MAP.box[p.c] || [1e9, 1e9, -1e9, -1e9];
+    MAP.box[p.c] = [Math.min(o[0], b[0]), Math.min(o[1], b[1]), Math.max(o[2], b[2]), Math.max(o[3], b[3])]; });
+  return MAP;
+}
+// fenêtre : une partie du continent (assez pour voir les voisins), le pays dedans mais pas forcément au centre
+function mapView(p){
+  const B = MAP.box[p.c], t = MAP.by[p.n].b, cw = B[2] - B[0], ch = B[3] - B[1];
+  const tw = t[2] - t[0], th = t[3] - t[1];
+  let w = Math.max(cw * (p.c === 'eu' ? 0.55 : 0.7), tw * 2.6, th * 2.6 / 0.9), h = w * 0.9;
+  const lo = (a, b) => a + Math.random() * Math.max(0, b - a);
+  // le pays doit être dans la fenêtre, avec une marge ; la fenêtre reste dans le continent si possible
+  let x = lo(Math.max(B[0], t[2] + w * 0.08 - w), Math.min(B[2] - w, t[0] - w * 0.08));
+  let y = lo(Math.max(B[1], t[3] + h * 0.08 - h), Math.min(B[3] - h, t[1] - h * 0.08));
+  if(!(x <= t[0] && x + w >= t[2])) x = (t[0] + t[2]) / 2 - w / 2;
+  if(!(y <= t[1] && y + h >= t[3])) y = (t[1] + t[3]) / 2 - h / 2;
+  return [x, y, w, h];
+}
+const mapLabel = (x, txt, vb) => '<text class="lbl" x="' + x.c[0] + '" y="' + x.c[1] + '" font-size="' + (vb[2] / 24).toFixed(0) + '" text-anchor="middle">' + txt + '</text>';
+async function drawMap(p){
+  const box = $('gMap'); box.classList.remove('hide');
+  if(!MAP){ box.innerHTML = '<p class="sent">טוֹעֵן מַפָּה…</p>'; try{ await loadMap(); }catch(e){ box.innerHTML = '<p class="sent">הַמַּפָּה לֹא נִטְעֲנָה</p>'; return; } }
+  if(gs.q.p !== p) return;
+  const vb = mapView(p);
+  box.innerHTML = '<svg viewBox="' + vb.map(v=>v.toFixed(0)).join(' ') + '" preserveAspectRatio="xMidYMid meet"><rect x="-9999" y="-9999" width="29999" height="29999" class="sea"/>' +
+    MAP.c.map(x=>'<path data-n="' + x.id + '" class="k' + x.k + '" d="' + x.d + '"/>').join('') + '<g id="gLbl"></g></svg>';
+  const svg = box.querySelector('svg');
+  svg.addEventListener('click', ev=>{
+    if(gs.done) return;
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const m = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const hit = ev.target.closest && ev.target.closest('path');
+    const target = svg.querySelector('path[data-n="' + p.n + '"]'), tx = MAP.by[p.n];
+    // petits pays : un toucher tout près compte (environ 14 px à l'écran)
+    const pad = vb[2] / svg.getBoundingClientRect().width * 14, bb = tx.b;
+    const small = Math.min(bb[2] - bb[0], bb[3] - bb[1]) < pad * 2;
+    const near = m.x >= bb[0] - pad && m.x <= bb[2] + pad && m.y >= bb[1] - pad && m.y <= bb[3] + pad;
+    const ok = (hit && hit.dataset.n === p.n) || (small && near);
+    target.classList.add('hi');
+    let lbl = mapLabel(tx, VH(p.h), vb);
+    if(!ok && hit && hit !== target){ hit.classList.add('wrong'); const hx = MAP.by[hit.dataset.n]; if(hx) lbl += mapLabel(hx, VH(hx.n), vb); }
+    svg.querySelector('#gLbl').innerHTML = lbl;
+    geoAnswer(!!ok, null, hit && BY_N[hit.dataset.n] && hit.dataset.n !== p.n ? BY_N[hit.dataset.n] : null);
+  });
+}
+// ---------- fin, pass, correction ----------
+function geoVerdict(){
+  const ms = gs.answers.map(a=>a.ms), fast = ms.filter(x=>x < GEOC.fastMs).length;
+  if(fast >= GEOC.maxFast) return {why:'fast', fast};
+  if(100 * gs.correct / gs.qs.length < GEOC.minPct) return {why:'errors', fast};
+  return null;
+}
+function geoEnd(){
+  const v = geoVerdict();
+  gs.summary = {act: gs.act, kid: P.name, asked: gs.qs.length, correct: gs.correct, pct: Math.round(100 * gs.correct / gs.qs.length),
+    minutes: Math.max(1, Math.round((Date.now() - gs.start) / 60000)), level: unlocked(gs.act), known: geoLevel(gs.act),
+    newSeen: gs.newSeen, missed: gs.missed.map(q=>q.p.h)};
+  if(v){ gs.summary.failed = v.why; gs.summary.fast = v.fast; geoSend(); return showPassScreen(gs.act, {failed: v.why}); }
+  if(!gs.missed.length) return geoPass();
+  G.pending[gs.act] = {n: gs.missed.length}; saveGeoLocal();
+  showPassScreen(gs.act, {toFix: gs.missed.length});
+}
+function geoStartFix(){
+  gs.fixing = true; gs.fixQ = gshuf(gs.missed.slice()); gs.fixTotal = gs.fixQ.length; gs.fixDone = 0; gs.fixTries = 0;
+  show('sGeo'); geoNext();
+}
+function geoPass(){
+  gs.summary.pass = true; gs.summary.fixed = gs.fixTotal || 0; gs.summary.fixTries = gs.fixTries || 0;
+  addPass(gs.act, {score: gs.correct + '/' + gs.qs.length});
+  geoSend(); showPassScreen(gs.act, {pass: true});
+}
+function geoSend(){
+  saveGeoLocal();
+  if(P.demo || !HAS_G) return;
+  gcall('saveGeo', KID, JSON.stringify(G), JSON.stringify(gs.summary), JSON.stringify(gs.answers)).catch(()=>{});
+}
+
+// ================== ÉCRAN DU PASS (commun à toutes les missions) ==================
+// étapes : 1. terminer  2. répondre sans bâcler  3. corriger les erreurs → ✅ pass
+function showPassScreen(act, st){
+  const A = ACTS[act], step = (ok, txt, sub) => '<li class="' + (ok === true ? 'ok' : ok === false ? 'no' : 'todo') + '"><i>' + (ok === true ? '✓' : ok === false ? '✕' : '…') + '</i><span>' + txt + (sub ? '<small>' + sub + '</small>' : '') + '</span></li>';
+  const asked = act === 'mots' ? sess.asked : gs.qs.length, correct = act === 'mots' ? sess.correct : gs.correct;
+  let html = '<div class="pmis">' + A.em + ' ' + A.he + '</div>';
+  if(st.failed){
+    html += '<div class="stamp no">לֹא עָבַר</div><ol class="steps">' +
+      step(true, 'כָּל הַשְּׁאֵלוֹת נַעֲנוּ') +
+      step(false, st.failed === 'fast' ? 'תְּשׁוּבוֹת מְהִירוֹת מִדַּי' : 'יוֹתֵר מִדַּי טָעֻיּוֹת', st.failed === 'fast' ? 'קוֹרְאִים כָּל שְׁאֵלָה עַד הַסּוֹף' : 'צָרִיךְ לְפָחוֹת חֵצִי נָכוֹן') +
+      step(null, 'מְתַקְּנִים אֶת הַטָּעֻיּוֹת') + '</ol>' +
+      '<p class="pnote">הַתִּרְגּוּל לֹא נֶחְשָׁב. מְנַסִּים שׁוּב, בְּשֶׁקֶט.</p>' +
+      '<button class="btn" onclick="' + (act === 'mots' ? 'startSession()' : "startGeo('" + act + "')") + '">🔁 לְנַסּוֹת שׁוּב</button>';
+  } else if(st.toFix){
+    html += '<div class="stamp almost">כִּמְעַט!</div><ol class="steps">' +
+      step(true, 'כָּל הַשְּׁאֵלוֹת נַעֲנוּ', correct + ' נְכוֹנוֹת מִתּוֹךְ ' + asked) +
+      step(true, 'תְּשׁוּבוֹת בִּתְשׂוּמֶת לֵב') +
+      step(null, 'נִשְׁאַר לְתַקֵּן ' + st.toFix + (st.toFix === 1 ? ' טָעוּת' : ' טָעֻיּוֹת'), 'וְאָז מְקַבְּלִים אֶת הַ־✅') + '</ol>' +
+      '<button class="btn" onclick="' + (act === 'mots' ? 'startFix()' : 'geoStartFix()') + '">🔁 לְתַקֵּן עַכְשָׁו</button>';
+  } else {
+    const p = passToday(act);
+    html += '<div class="stamp ok">✅ עָבַר!<small>הַיּוֹם ' + (p ? p.t : nowHM()) + '</small></div><ol class="steps">' +
+      step(true, 'כָּל הַשְּׁאֵלוֹת נַעֲנוּ', correct + ' נְכוֹנוֹת מִתּוֹךְ ' + asked) +
+      step(true, 'תְּשׁוּבוֹת בִּתְשׂוּמֶת לֵב') +
+      step(true, 'כָּל הַטָּעֻיּוֹת תֻּקְּנוּ') + '</ol>';
+    const done = ACT_ORDER.filter(a=>passToday(a)).length;
+    html += '<p class="pnote">' + done + ' מִתּוֹךְ 4 מְשִׂימוֹת הַיּוֹם' + (P.family || KID === 'milan' || KID === 'chiara' ? ' · הַהוֹרִים קִבְּלוּ הוֹדָעָה' : '') + '</p>';
+    confetti(3);
+  }
+  html += '<button class="btn alt" onclick="showHub()">חֲזָרָה לַמְּשִׂימוֹת</button>';
+  $('passBox').innerHTML = html; show('sPass');
+}
+
+// ================== ACCUEIL : les missions et « juste pour s'amuser » ==================
+function showHub(){
+  const lastOk = G && G.days.length;
+  $('hHello').textContent = 'שָׁלוֹם ' + P.heb + '!';
+  const done = ACT_ORDER.filter(a=>passToday(a)).length;
+  $('hRing').style.setProperty('--p', done / 4);
+  $('hRingTxt').innerHTML = '<b>' + done + '</b>/4';
+  $('hToday').textContent = done === 4 ? 'כָּל הַמְּשִׂימוֹת שֶׁל הַיּוֹם בּוּצְּעוּ! 🎉' : done ? 'יָפֶה! עוֹד ' + (4 - done) + ' מְשִׂימוֹת הַיּוֹם' : 'כָּל מְשִׂימָה שֶׁעוֹבֶרֶת = ✅';
+  $('hStreak').textContent = passStreak();
+  // une correction en attente n'a de sens que si la partie est encore en mémoire (sinon : nouvelle partie)
+  if(G.pending.mots && !(sess && sess.missed && sess.missed.length && G.pending.mots.day === today())) delete G.pending.mots;
+  ['drapeaux','capitales','carte'].forEach(a=>{ if(G.pending[a] && !(gs && gs.act === a && gs.missed.length)) delete G.pending[a]; });
+  $('hMis').innerHTML = ACT_ORDER.map(a=>{
+    const A = ACTS[a], p = passToday(a), pend = a === 'mots' ? (G.pending.mots && G.pending.mots.day === today()) : G.pending[a];
+    const lvl = a === 'mots' ? 'רָמָה ' + level() + ' · ' + learnedList().length + ' מִילִים' : geoLevel(a) + ' מְדִינוֹת · רָמָה ' + unlocked(a);
+    const state = p ? '<span class="tag ok">✅ עָבַר ' + p.t + '</span>' : pend ? '<span class="tag almost">נִשְׁאַר לְתַקֵּן</span>' : '<span class="tag">' + A.n + ' שְׁאֵלוֹת</span>';
+    return '<button class="mis' + (p ? ' done' : '') + '" onclick="openMission(\'' + a + '\')"><span class="mem">' + A.em + '</span><span class="mtx"><b>' + A.he + '</b><small>' + lvl + '</small></span>' + state + '</button>';
+  }).join('');
+  $('resetBtn').classList.toggle('hide', !P.test);
+  show('sHub');
+}
+function openMission(a){
+  if(a === 'mots'){
+    if(G.pending.mots && G.pending.mots.day === today() && sess && sess.missed && sess.missed.length && !passToday('mots')) return startFix();
+    return startSession();
+  }
+  if(G.pending[a] && gs && gs.act === a && gs.missed.length && !gs.fixing && !passToday(a)) return geoStartFix();
+  startGeo(a);
+}
+// « juste pour s'amuser » : הידעת ? sans points
+let funI = -1, FUN = null;
+function funDeck(){
+  if(FUN) return FUN;
+  FUN = FAITS.map(f=>({e:f.e, n:f.n, t:f.f})).concat(GEO.F.map(f=>({e:'💡', q:f.q, n:f.a, t:f.t})));
+  return FUN;
+}
+function showFun(){ funNext(); show('sFun'); }
+function funNext(){
+  const D = funDeck(); let i; do { i = Math.random() * D.length | 0; } while(D.length > 1 && i === funI);
+  funI = i; const f = D[i];
+  const c = $('funCard'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+  // fait de Milan : d'abord la question, la réponse au toucher
+  c.innerHTML = f.q
+    ? '<div class="femo">' + f.e + '</div><div class="fname">' + VH(f.q) + '</div><button class="btn alt" id="funShow">לִרְאוֹת אֶת הַתְּשׁוּבָה</button><div id="funAns" class="hide"><div class="fname">' + nmi(f.n) + '</div><p>' + VH(f.t) + '</p></div>'
+    : '<div class="femo">' + f.e + '</div><div class="fname">' + nmi(f.n) + '</div><p>' + VH(f.t) + '</p>';
+  if(f.q) $('funShow').onclick = () => { $('funShow').remove(); $('funAns').classList.remove('hide'); };
+}
+
+boot();
 </script>
 </body>
 </html>
