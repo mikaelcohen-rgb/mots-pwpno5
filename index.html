@@ -2131,7 +2131,7 @@ function ringSVG(done){
 function showHub(){
   setTone();
   const kid = isKid(), name = P.heb;
-  $('hHello').textContent = kid ? 'הַמַּסָּע שֶׁל ' + name : 'שָׁלוֹם ' + name;
+  $('hHello').textContent = P.demo ? 'הַמַּסָּע שֶׁלָּכֶם' : kid ? 'הַמַּסָּע שֶׁל ' + name : 'שָׁלוֹם ' + name;
   $('hToday').textContent = new Date().toLocaleDateString('he-IL', {weekday:'long', day:'numeric', month:'long'});
   const passed = ACT_ORDER.filter(a=>passToday(a)), done = passed.length;
   $('hRing').innerHTML = ringSVG(done);
