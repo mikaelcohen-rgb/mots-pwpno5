@@ -2149,9 +2149,10 @@ function showHub(){
   // les 7 derniers jours + série
   const st = passStreak(), J = Object.values(passStreak.jokers || {});
   let w = '';
-  for(let i = 6; i >= 0; i--){
-    const d = addDays(today(), -i), x = new Date(d + 'T12:00:00');
-    w += '<i class="' + (G.days.includes(d) ? 'on' : J.includes(d) ? 'jk' : i === 0 ? 'td' : '') + '">' + HE_DAYS[x.getDay()] + '</i>';
+  const t0 = today(), sun = addDays(t0, -new Date(t0 + 'T12:00:00').getDay());
+  for(let i = 0; i < 7; i++){
+    const d = addDays(sun, i);
+    w += '<i class="' + (G.days.includes(d) ? 'on' : J.includes(d) ? 'jk' : d === t0 ? 'td' : '') + '">' + HE_DAYS[i] + '</i>';
   }
   $('hWeek').innerHTML = w + '<span>' + (st ? st + ' יָמִים בִּרְצִיפוּת' : 'מַתְחִילִים רֶצֶף הַיּוֹם') + '</span>';
   // une correction en attente n'a de sens que si la partie est encore en mémoire (sinon : nouvelle partie)
@@ -2171,7 +2172,7 @@ function showHub(){
   // bouton collant : la prochaine mission non passée
   const nx = ACT_ORDER.find(a=>!passToday(a)), nb = $('hNext');
   nb.classList.toggle('hide', !nx);
-  if(nx){ nb.textContent = 'הַמְּשִׂימָה הַבָּאָה: ' + ACTS[nx].he.replace(/[֑-ׇ]/g, '') ; nb.onclick = () => openMission(nx); }
+  if(nx){ nb.textContent = 'הַמְּשִׂימָה הַבָּאָה: ' + ACTS[nx].he; nb.onclick = () => openMission(nx); }
   $('resetBtn').classList.toggle('hide', !P.test);
   show('sHub');
 }
