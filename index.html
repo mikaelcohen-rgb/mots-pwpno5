@@ -1935,8 +1935,8 @@ function gradeProfile(grade, name){
 // GEO.F = faits « הידעת? » de Milan, GEO.SIM = drapeaux qui se ressemblent. Carte : borders.json (vraies frontières, 6 teintes).
 const ACTS = {
   mots:      {he:'מִילִים',  fr:'mots',      em:'📖', n:22, min:5},
-  drapeaux:  {he:'דְּגָלִים', fr:'drapeaux',  em:'🚩', n:10, min:3},
-  capitales: {he:'בִּירוֹת',  fr:'capitales', em:'🏛️', n:10, min:3},
+  drapeaux:  {he:'דְּגָלִים', fr:'drapeaux',  em:'🚩', n:40, min:10},   // 4 fois plus long (demande des enfants, 2026-12-16)
+  capitales: {he:'בִּירוֹת',  fr:'capitales', em:'🏛️', n:40, min:10},
   carte:     {he:'מַפָּה',    fr:'carte',     em:'🗺️', n:10, min:4}
 };
 const ACT_ORDER = ['mots','drapeaux','capitales','carte'];
@@ -1969,7 +1969,7 @@ const isGirl = () => KID === 'chiara' || /chiara/.test(String(KID)) || P.girl;
 const isKid = () => !P.adult;
 const parentHe = () => (KID === 'milan' || KID === 'chiara' || /^mik_/.test(String(KID))) ? 'אַבָּא' : 'הַהוֹרִים';
 const CONT_HE = {eu:'אֵירוֹפָּה',as:'אַסְיָה',af:'אַפְרִיקָה',na:'צְפוֹן אָמֶרִיקָה',sa:'דְּרוֹם אָמֶרִיקָה',oc:'אוֹקְיָאנְיָה'};
-const GEOC = {fastMs: 900, maxFast: 4, minPct: 50, ivl: [0,1,2,4,8,16,30,60], newMax: 4};
+const GEOC = {fastMs: 900, maxFast: 4, minPct: 50, ivl: [0,0,0,2,4,8,16,30,60], newMax: 4};
 const flagOf = iso => String.fromCodePoint(...[...iso].map(c=>0x1F1E6 + c.charCodeAt(0) - 65));
 const RANK = Object.fromEntries(GEO.WORD.map((iso,i)=>[iso,i]));
 const PAYS = GEO.K.map(x=>({n:x.id, i:x.iso, c:x.c, l:x.l, h:x.n, k:x.cap, r: RANK[x.iso] ?? 200 + x.l}));
@@ -2025,14 +2025,31 @@ function buildGeo(act){
   const due = gshuf(items.filter(p=>mem[p.n] && mem[p.n].due <= t)).sort((a,b)=>mem[a.n].b - mem[b.n].b).slice(0, 5);
   const known = gshuf(items.filter(p=>mem[p.n] && mem[p.n].due > t));
   // nouveaux : les plus connus d'abord ; au début (peu de pays vus), assez pour remplir la partie en les voyant 2 fois
-  const nNew = Math.max(GEOC.newMax, Math.min(6, Math.ceil((N - due.length - known.length) / 2)));
+  const nNew = N > 10 ? Math.max(6, Math.ceil(N / 3) - due.length - Math.min(known.length, 4))
+    : Math.max(GEOC.newMax, Math.min(6, Math.ceil((N - due.length - known.length) / 2)));
   const fresh = items.filter(p=>!mem[p.n]).sort((a,b)=>a.r - b.r).slice(0, nNew);
   const out = [];
   [...due, ...fresh, ...known].forEach(p=>{ if(out.length < N && !out.includes(p)) out.push(p); });
   const first = gshuf(out.slice());
-  // pas assez de pays connus (début) : les nouveaux reviennent une 2e fois, plus loin dans la partie
-  const again = fresh.filter(p=>first.includes(p)).slice(0, N - first.length);
-  return [...first, ...again.map(p=>Object.assign({}, p, {again:true}))];
+  if(N <= 10){
+    // pas assez de pays connus (début) : les nouveaux reviennent une 2e fois, plus loin dans la partie
+    const again = fresh.filter(p=>first.includes(p)).slice(0, N - first.length);
+    return [...first, ...again.map(p=>Object.assign({}, p, {again:true}))];
+  }
+  // partie longue : un tour de ~N/3 pays, puis les pays pas encore validés reviennent (au plus 3 fois chacun)
+  const U = first.slice(0, Math.ceil(N / 3));
+  [...due, ...fresh, ...known].forEach(p=>{ if(U.length < Math.ceil(N / 3) && !U.includes(p)) U.push(p); });
+  const res = gshuf(U.slice()), weak = U.filter(p=>!(mem[p.n] && mem[p.n].b >= 3));
+  for(let round = 0; round < 2 && res.length < N; round++){
+    const pool2 = gshuf((weak.length ? weak : U).slice());
+    pool2.forEach(p=>{ if(res.length < N) res.push(Object.assign({}, p, {again:true})); });
+  }
+  const cnt = p => res.filter(x=>x.n === p.n).length;
+  gshuf(items.slice()).forEach(p=>{ if(res.length < N && cnt(p) < 2) res.push(Object.assign({}, p, {again: cnt(p) > 0})); });
+  for(let k = 0; res.length < N && U.length && k < 500; k++) res.push(Object.assign({}, U[k % U.length], {again:true}));
+  // pas deux fois le même pays de suite
+  for(let k = 1; k < res.length; k++) if(res[k].n === res[k-1].n){ const s = res.findIndex((x, z) => z > k + 1 && x.n !== res[k].n); if(s > 0) [res[k], res[s]] = [res[s], res[k]]; }
+  return res;
 }
 // question : sens direct pour un pays nouveau ou fragile, sens inverse quand il est bien su
 function makeQ(act, p){
@@ -2074,7 +2091,7 @@ function geoNext(){
     card.innerHTML = '<div class="gq">אֵיפֹה <b>' + nmi(p.h) + '</b>?</div><div class="gsub">נוֹגְעִים בַּמְּדִינָה · ' + CONT_HE[p.c] + '</div>';
     return drawMap(p);
   }
-  const ds = distractors(p, q.act, 3), choices = gshuf([p, ...ds]);
+  const ds = distractors(p, q.act, 5), choices = gshuf([p, ...ds]);
   if(q.kind === 'flag2name') card.innerHTML = '<div class="gflag">' + flagOf(p.i) + '</div><div class="gq">שֶׁל אֵיזוֹ מְדִינָה הַדֶּגֶל?</div>';
   if(q.kind === 'name2flag') card.innerHTML = '<div class="gq">אֵיזֶה דֶּגֶל שֶׁל <b>' + nmi(p.h) + '</b>?</div>';
   if(q.kind === 'name2cap')  card.innerHTML = '<div class="gq">מָה עִיר הַבִּירָה שֶׁל <b>' + nmi(p.h) + '</b>?</div><div class="gsub gfl">' + flagOf(p.i) + '</div>';
@@ -2176,7 +2193,7 @@ async function drawMap(p){
 // ---------- fin, pass, correction ----------
 function geoVerdict(){
   const ms = gs.answers.map(a=>a.ms), fast = ms.filter(x=>x < GEOC.fastMs).length;
-  if(fast >= GEOC.maxFast) return {why:'fast', fast};
+  if(fast >= Math.max(GEOC.maxFast, Math.round(gs.qs.length * 0.4))) return {why:'fast', fast};
   if(100 * gs.correct / gs.qs.length < GEOC.minPct) return {why:'errors', fast};
   return null;
 }
