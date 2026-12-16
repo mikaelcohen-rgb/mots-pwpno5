@@ -223,6 +223,56 @@
   @keyframes handoff{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
   .ecard .verdict small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
   .okt{color:var(--ok);font-weight:600}
+  /* tuiles de l'accueil (Mik + Expert UX, 2026-12-16) : une petite scène par jeu, une teinte par jeu */
+  .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .tiles>.tile{grid-column:span 3}
+  .tiles.three>.tile:not(.hero){grid-column:span 2;border-radius:18px;padding:10px 6px 12px}
+  .tiles.three>.tile:not(.hero){justify-content:flex-start;aspect-ratio:auto;padding:22px 6px 14px}
+  .tiles.three>.tile:not(.hero) .tart{height:64px;margin-bottom:6px}
+  .tiles.three>.tile:not(.hero) .tbadge{width:22px;height:22px;font-size:12px}
+  .tiles.three>.tile:not(.hero) small{font-size:12px}
+  .tile{--gl:#f2f2f7;--gd:#3a3a3c;position:relative;aspect-ratio:1;border:0;color:var(--ink);border-radius:22px;padding:12px 10px 14px;font-family:inherit;cursor:pointer;overflow:hidden;
+    background:linear-gradient(180deg,var(--gb) 0%,var(--card) 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+    box-shadow:0 1px 2px rgb(0 0 0 / .06);transition:transform .12s}
+  .tile{--gb:light-dark(var(--gl),color-mix(in srgb,var(--gd) 18%,#1c1c1e));--gs:light-dark(var(--gd),color-mix(in srgb,var(--gd) 75%,#fff));--gf:light-dark(color-mix(in srgb,var(--gd) 16%,#fff),color-mix(in srgb,var(--gd) 32%,#1c1c1e))}
+  .tile[data-g="violet"]{--gl:#f1edfb;--gd:#6b4fbf}
+  .tile[data-g="brick"]{--gl:#fdeeec;--gd:#c4473a}
+  .tile[data-g="amber"]{--gl:#fff4e0;--gd:#b26a00}
+  .tile[data-g="green"]{--gl:#e8f5ec;--gd:#2f8a4f}
+  .tile[data-g="teal"]{--gl:#e6f4f6;--gd:#1f7a8c}
+  .tile[data-g="orange"]{--gl:#fff0e6;--gd:#d0621b}
+  .tile:active{transform:scale(.96)}
+  .tile:active .tart{transform:translateY(-2px)}
+  .tart{display:block;width:100%;height:96px;transition:transform .12s}
+  .tart svg{width:100%;height:100%;fill:none;stroke:var(--gs);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .tart svg .l{fill:var(--gf)}
+  .tart svg .d{fill:var(--gs);stroke:none}
+  .tart svg .w{fill:var(--card);stroke:none}
+  .tart svg .p{stroke-dasharray:3 5}
+  .tart svg .t{fill:var(--gs);stroke:none;font:600 22px ui-rounded,-apple-system,sans-serif}
+  .ttx{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .tile b{font-size:17px;font-weight:600}
+  .tile small{font-size:13px;color:var(--muted)}
+  .tile.done small{color:var(--ok)}
+  .tile.fix small{color:var(--warn)}
+  .tbar{position:absolute;left:14px;right:14px;bottom:8px;height:4px;border-radius:4px;background:var(--soft)}
+  .tbar i{display:block;height:100%;border-radius:4px;background:var(--gs)}
+  .tbadge{position:absolute;top:8px;inset-inline-start:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;color:#fff;z-index:1}
+  .tbadge.ok{background:var(--ok)}
+  .tbadge.warn{background:var(--warn);color:light-dark(#fff,#000)}
+  .tbadge.bounce{animation:tbounce .5s ease-out .2s}
+  @keyframes tbounce{30%{transform:scale(1.3)}60%{transform:scale(.92)}}
+  /* la prochaine mission : toute la largeur */
+  .tiles>.tile.hero{grid-column:1/-1}
+  .tile.hero{aspect-ratio:auto;height:164px;flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 16px;text-align:right;
+    background:linear-gradient(270deg,var(--gb) 0%,var(--card) 80%)}
+  .tile.hero .tart{width:150px;height:120px;flex:none}
+  .tile.hero .ttx{align-items:flex-start;gap:4px}
+  .tile.hero em{font-style:normal;font-size:13px;color:var(--muted)}
+  .tile.hero b{font-size:22px}
+  .tile.hero .pill{margin-top:6px;background:var(--acc);color:var(--onAcc)}
+  #sHub .sec{margin-top:32px}
+  @media (prefers-reduced-motion: reduce){.tile,.tart{transition:none}.tile:active{transform:none}.tile:active .tart{transform:none}.tbadge.bounce{animation:none}}
   @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
   @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
   .pop{animation:pop .3s ease-out}
@@ -261,14 +311,12 @@
         <p class="hsub" id="hToday"></p>
       </div>
     </header>
-    <div id="hStatus"></div>
     <div class="week" id="hWeek"></div>
     <h2 class="sec">מְשִׂימוֹת</h2>
-    <div id="hMis"></div>
+    <div class="tiles" id="hMis"></div>
     <h2 class="sec hide" id="funSec">בְּיַחַד, בִּשְׁבִיל הַכֵּיף</h2>
-    <div id="hFun"></div>
+    <div class="tiles" id="hFun"></div>
     <button class="btn alt hide" id="resetBtn" onclick="resetTest()">Remettre le test à zéro</button>
-    <button class="btn next hide" id="hNext"></button>
   </div>
 
   <!-- Jeu -->
@@ -1874,6 +1922,17 @@ const ICON = {
   capitales: '<svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg>',
   carte: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.5 7.5h15M4.5 16.5h15"/></svg>'
 };
+// petites scènes des tuiles (Expert UX, 2026-12-16) : bichromie, une teinte par jeu, la même pour toute la famille
+// .l = aplat clair, trait = teinte foncée, .d = aplat foncé, .p = pointillés
+const ART = {
+  mots: '<svg viewBox="0 0 120 90"><path class="l" d="M14 22c15-6 31-6 46 4 15-10 31-10 46-4v52c-15-6-31-6-46 4-15-10-31-10-46-4z"/><path d="M60 26v52"/><text x="37" y="60" text-anchor="middle" class="t">א</text><text x="83" y="60" text-anchor="middle" class="t">A</text></svg>',
+  drapeaux: '<svg viewBox="0 0 120 90"><path d="M34 84V10"/><circle class="d" cx="34" cy="9" r="3"/><path class="l" d="M34 14c14-8 26 6 46-2v40c-20 8-32-6-46 2z"/><path d="M34 27c14-7 26 6 46-1M34 40c14-7 26 6 46-1"/><path class="p" d="M88 20c6 2 10 0 14-3M90 44c6 2 10 0 14-3"/></svg>',
+  capitales: '<svg viewBox="0 0 120 90"><path class="l" d="M26 40h68v34H26z"/><path class="l" d="M18 40 60 16l42 24z"/><path d="M34 44v26M47 44v26M60 44v26M73 44v26M86 44v26M18 78h84M22 74h76"/><path class="d" d="m60 4 2.4 5 5.4.6-4 3.7 1.1 5.3L60 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/></svg>',
+  carte: '<svg viewBox="0 0 120 90"><circle class="l" cx="56" cy="48" r="32"/><path d="M24 48h64M56 16c-12 10-12 54 0 64M56 16c12 10 12 54 0 64M30 32h52M30 64h52"/><path d="M84 22v18"/><path class="d" d="M84 8a8 8 0 0 1 8 8c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 8-8z"/><circle cx="84" cy="16" r="2.6" class="w"/></svg>',
+  ensemble: '<svg viewBox="0 0 120 90"><rect class="l" x="14" y="12" width="92" height="66" rx="6"/><path d="M22 60c6-12 14-4 20-14s12-2 18-10"/><path class="p" d="M30 66c10-4 18-14 30-16s18-14 30-22"/><path d="M84 22l10 10M94 22 84 32" class="x"/><circle class="d" cx="30" cy="66" r="4"/></svg>',
+  basket: '<svg viewBox="0 0 120 90"><path d="M66 10h44"/><path class="l" d="M74 14h28l-4 16H78z"/><path d="M80 14l2 16M88 14v16M96 14l-2 16"/><path class="p" d="M30 70C34 34 60 14 82 24"/><circle class="l" cx="30" cy="66" r="15"/><path d="M15 66h30M30 51v30M20 55c6 6 6 16 0 22M40 55c-6 6-6 16 0 22"/></svg>'
+};
+const GTINT = {mots:'violet', drapeaux:'brick', capitales:'amber', carte:'green', ensemble:'teal', basket:'orange'};
 // couleur de la personne : Milan bleu, Chiara rose, Mik et Oriana graphite, invités une teinte douce tirée du lien
 function setTone(){
   const base = P.test ? String(KID).replace(/^mik_/, '') : KID;
@@ -2201,14 +2260,8 @@ function showHub(){
   $('hToday').textContent = new Date().toLocaleDateString('he-IL', {weekday:'long', day:'numeric', month:'long'});
   const passed = ACT_ORDER.filter(a=>passToday(a)), done = passed.length;
   $('hRing').innerHTML = ringSVG(done);
-  // carte de statut du temps d'écran (enfants seulement)
-  if(kid){
-    const miss = ACT_ORDER.filter(a=>!passToday(a));
-    const last = done ? passed.map(a=>passToday(a).t).sort().pop() : '';
-    $('hStatus').innerHTML = done === 4
-      ? '<div class="status ok"><div class="ck">✓</div><div><b>זְמַן מָסָךְ פָּתוּחַ</b><small>כָּל 4 הַמְּשִׂימוֹת עָבְרוּ · ' + last + '</small></div></div>'
-      : '<div class="status"><div class="ck">' + (4 - done) + '</div><div><b>עוֹד ' + (4 - done === 1 ? 'מְשִׂימָה אַחַת' : (4 - done) + ' מְשִׂימוֹת') + ' לִזְמַן מָסָךְ</b><small>' + miss.map(a=>ACTS[a].he).join(' · ') + '</small></div></div>';
-  } else $('hStatus').innerHTML = '';
+  // l'anneau dit déjà où on en est : le sous-titre dit ce qu'il reste (enfants), la date (adultes)
+  if(kid) $('hToday').textContent = done === 4 ? 'זְמַן מָסָךְ פָּתוּחַ ✓' : 'עוֹד ' + (4 - done === 1 ? 'מְשִׂימָה אַחַת' : (4 - done) + ' מְשִׂימוֹת') + ' לִזְמַן מָסָךְ';
   // les 7 derniers jours + série
   const st = passStreak(), J = Object.values(passStreak.jokers || {});
   let w = '';
@@ -2221,21 +2274,26 @@ function showHub(){
   // une correction en attente n'a de sens que si la partie est encore en mémoire (sinon : nouvelle partie)
   if(G.pending.mots && !(sess && sess.missed && sess.missed.length && G.pending.mots.day === today())) delete G.pending.mots;
   ['drapeaux','capitales','carte'].forEach(a=>{ if(G.pending[a] && !(gs && gs.act === a && gs.missed.length)) delete G.pending[a]; });
-  $('hMis').innerHTML = ACT_ORDER.map(a=>{
+  // la prochaine mission en vedette (toute la largeur), les autres en carrés
+  const nx = ACT_ORDER.find(a=>!passToday(a));
+  let seen = {}; try{ seen = JSON.parse(sessionStorage.getItem('masaSeen') || '{}'); }catch(e){}
+  const order = nx ? [nx].concat(ACT_ORDER.filter(a=>a !== nx)) : ACT_ORDER;
+  $('hMis').innerHTML = order.map(a=>{
     const A = ACTS[a], p = passToday(a), pend = a === 'mots' ? (G.pending.mots && G.pending.mots.day === today()) : G.pending[a];
     const prog = a !== 'mots' && gs && gs.act === a && !gs.fixing && gs.i > 0 && gs.i < gs.qs.length && !p;
     const lvl = 'רָמָה ' + (a === 'mots' ? level() : unlocked(a));
-    let cls = '', sub, end;
-    if(p){ cls = ' done'; sub = 'עָבַר · ' + (p.score || '') + ' · ' + p.t; end = '<span class="tick">✓</span>'; }
-    else if(pend){ cls = ' fix'; const n = a === 'mots' ? G.pending.mots.n : G.pending[a].n; sub = '<span class="dot"></span>כִּמְעַט — לְתַקֵּן ' + n + (n === 1 ? ' טָעוּת' : ' טָעֻיּוֹת'); end = '<span class="pill warn">לְתַקֵּן</span>'; }
-    else if(prog){ sub = gs.i + '/' + gs.qs.length; end = '<span class="pill">הֶמְשֵׁךְ</span>'; }
-    else { sub = A.n + ' שְׁאֵלוֹת · כְּ־' + A.min + ' דַּקּ׳'; end = '<span class="pill">הַתְחֵל</span>'; }
-    return '<button class="mis' + cls + '" onclick="openMission(\'' + a + '\')"><span class="mem' + (prog ? ' prog' : '') + '">' + ICON[a] + '</span><span class="mtx"><b>' + A.he + '</b><em>' + lvl + '</em><small>' + sub + '</small></span>' + end + '</button>';
+    let cls = '', sub, badge = '', bar = '', go = 'הַתְחֵל';
+    if(p){ cls = ' done'; sub = 'עָבַר · ' + p.t; badge = '<span class="tbadge ok' + (seen[a] === today() ? '' : ' bounce') + '">✓</span>'; seen[a] = today(); }
+    else if(pend){ cls = ' fix'; const n = a === 'mots' ? G.pending.mots.n : G.pending[a].n; sub = 'לְתַקֵּן ' + n + (n === 1 ? ' טָעוּת' : ' טָעֻיּוֹת'); badge = '<span class="tbadge warn">!</span>'; go = 'לְתַקֵּן'; }
+    else if(prog){ sub = 'הֶמְשֵׁךְ · ' + gs.i + '/' + gs.qs.length; bar = '<span class="tbar"><i style="width:' + Math.round(gs.i / gs.qs.length * 100) + '%"></i></span>'; go = 'הֶמְשֵׁךְ'; }
+    else sub = lvl + ' · ' + A.min + ' דַּקּ׳';
+    const hero = a === nx;
+    return '<button class="tile' + cls + (hero ? ' hero' : '') + '" data-g="' + GTINT[a] + '" onclick="openMission(\'' + a + '\')">' + badge +
+      '<span class="tart">' + ART[a] + '</span><span class="ttx">' + (hero ? '<em>הַמְּשִׂימָה הַבָּאָה</em>' : '') + '<b>' + A.he + '</b><small>' + sub + '</small>' +
+      (hero ? '<span class="pill">' + go + '</span>' : '') + '</span>' + bar + '</button>';
   }).join('');
-  // bouton collant : la prochaine mission non passée
-  const nx = ACT_ORDER.find(a=>!passToday(a)), nb = $('hNext');
-  nb.classList.toggle('hide', !nx);
-  if(nx){ nb.textContent = 'הַמְּשִׂימָה הַבָּאָה: ' + ACTS[nx].he; nb.onclick = () => openMission(nx); }
+  $('hMis').classList.toggle('three', !!nx);
+  try{ sessionStorage.setItem('masaSeen', JSON.stringify(seen)); }catch(e){}
   $('resetBtn').classList.toggle('hide', !P.test);
   funHub();
   show('sHub');
@@ -2468,8 +2526,8 @@ function funHub(){
   const on = isFam();
   $('funSec').classList.toggle('hide', !on);
   $('hFun').innerHTML = !on ? '' :
-    '<button class="mis fun" onclick="eWho(\'carte\')"><span class="mem">' + FICON.carte + '</span><span class="mtx"><b>מוּל הַמַּפָּה</b><small>מַצְבִּיעִים עַל מַפַּת הַקִּיר, שׁוֹאֲלִים, מְגַלִּים · בְּלִי צִיּוּנִים</small></span><span class="chev">‹</span></button>' +
-    '<button class="mis fun" onclick="eWho(\'basket\')"><span class="mem">' + FICON.basket + '</span><span class="mtx"><b>כַּדּוּרְסַל</b><small>אִימּוּן בַּחוּץ, 1–2 שַׂחְקָנִים · Hoops Coach בְּאַנְגְּלִית</small></span><span class="chev">‹</span></button>';
+    '<button class="tile" data-g="teal" onclick="eWho(\'carte\')"><span class="tart">' + ART.ensemble + '</span><span class="ttx"><b>מוּל הַמַּפָּה</b><small>מִשְׂחָק מוּל מַפַּת הַקִּיר</small></span></button>' +
+    '<button class="tile" data-g="orange" onclick="eWho(\'basket\')"><span class="tart">' + ART.basket + '</span><span class="ttx"><b>כַּדּוּרְסַל</b><small>Hoops Coach · בְּאַנְגְּלִית</small></span></button>';
 }
 
 // ---------- « מִי מְשַׂחֵק? » : on coche qui est là, chaque fois ----------
