@@ -3,39 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>עוֹלָם וּמִלִּים</title>
+<title>מַסָּע</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#f5f5f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="עולם ומילים">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf6'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='118' font-size='92' text-anchor='middle'%3E%F0%9F%A6%89%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="מסע">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231d1d1f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='7'%3E%3Ccircle cx='90' cy='90' r='50'/%3E%3Cellipse cx='90' cy='90' rx='22' ry='50'/%3E%3Cpath d='M40 90h100M48 64h84M48 116h84'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   /* Charte UX de Mik : sobre, une seule couleur d'accent (celle de la personne), police arrondie (appli d'enfants) */
   :root{
     color-scheme:light dark;
     --bg:light-dark(#f5f5f7,#000); --card:light-dark(#fff,#1c1c1e); --ink:light-dark(#1d1d1f,#f5f5f7);
     --muted:light-dark(#6e6e73,#98989d); --line:light-dark(#e5e5ea,#38383a); --soft:light-dark(#f2f2f7,#2c2c2e);
-    --acc:#5856d6; --accBg:light-dark(#eeeefc,#26264a);
+    --acc:light-dark(#3a3a3c,#d1d1d6); --accBg:light-dark(#ebebef,#2c2c2e); --onAcc:light-dark(#fff,#000);
     --ok:light-dark(#248a3d,#30d158); --okBg:light-dark(#e9f7ee,#13301c);
     --warn:light-dark(#b25000,#ff9f0a); --warnBg:light-dark(#fff4e5,#3a2a10);
     --bad:light-dark(#d70015,#ff453a); --badBg:light-dark(#fdecee,#3a1416);
     --sea:light-dark(#e8f1fb,#0f1d2e); --land:light-dark(#d4d8de,#3a3a3c);
   }
-  body[data-kid="milan"]{--acc:light-dark(#0a66d8,#4c9dff);--accBg:light-dark(#e8f1fd,#14253d)}
-  body[data-kid="chiara"]{--acc:light-dark(#c2307a,#ff6fb1);--accBg:light-dark(#fcebf3,#3a1729)}
+  /* une seule couleur d'accent : celle de la personne (Mik et Oriana : graphite ; invités : une teinte douce) */
+  body[data-tone="milan"]{--acc:light-dark(#0066cc,#4c9dff);--accBg:light-dark(#e6f0fa,#13243a);--onAcc:#fff}
+  body[data-tone="chiara"]{--acc:light-dark(#c2366e,#e88bb0);--accBg:light-dark(#f9ebf1,#3a1a28);--onAcc:light-dark(#fff,#1c1c1e)}
+  body[data-tone="t0"]{--acc:light-dark(#1a7f74,#4fc3b5);--accBg:light-dark(#e6f3f1,#12302c);--onAcc:light-dark(#fff,#000)}
+  body[data-tone="t1"]{--acc:light-dark(#6e56cf,#a18ff0);--accBg:light-dark(#efecfa,#251f40);--onAcc:light-dark(#fff,#000)}
+  body[data-tone="t2"]{--acc:light-dark(#b85c00,#ffa64d);--accBg:light-dark(#fbefe3,#3a2610);--onAcc:light-dark(#fff,#000)}
+  body[data-tone="t3"]{--acc:light-dark(#4a6a8a,#9db8d4);--accBg:light-dark(#ebf0f5,#1e2a36);--onAcc:light-dark(#fff,#000)}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;min-height:100%}
   body{color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden;
-    font-family:ui-rounded,"SF Pro Rounded","Rubik",-apple-system,"Arial Hebrew",system-ui,sans-serif}
+    font-family:ui-rounded,"SF Pro Rounded",Rubik,"Arial Hebrew",system-ui,sans-serif;font-size:17px}
   .wrap{max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
-  h1{font-size:28px;font-weight:700;margin:6px 0 2px;letter-spacing:-.2px}
+  h1{font-size:30px;font-weight:600;margin:6px 0 2px;letter-spacing:-.2px}
   .sub{color:var(--muted);text-align:center;margin:0 0 20px;font-size:17px}
   .mascot{font-size:56px;text-align:center;margin-top:8px}
   .mute{color:var(--muted)}
 
-  .btn{display:block;width:100%;border:0;border-radius:14px;min-height:54px;padding:14px;font:600 20px inherit;font-family:inherit;color:#fff;margin:12px 0;cursor:pointer;
+  .btn{display:block;width:100%;border:0;border-radius:14px;min-height:54px;padding:14px;font:600 19px inherit;font-family:inherit;color:var(--onAcc);margin:12px 0;cursor:pointer;
     background:var(--acc);transition:transform .12s,opacity .12s}
   .btn:active{transform:scale(.98);opacity:.85}
   .btn.alt{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 1px var(--line)}
@@ -44,28 +49,48 @@
   .btn.kid small{display:block;font-weight:400;font-size:15px;color:var(--muted)}
 
   /* accueil */
-  .hub{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 6px}
-  .hsub{margin:2px 0 0;color:var(--muted);font-size:16px}
-  .ring{--p:0;width:76px;height:76px;border-radius:50%;flex:none;display:grid;place-items:center;
-    background:conic-gradient(var(--ok) calc(var(--p)*360deg), var(--line) 0);transition:background .4s}
-  .ring span{direction:ltr;width:62px;height:62px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:15px;color:var(--muted)}
-  .ring b{font-size:24px;color:var(--ink);font-weight:700}
-  .streak{display:inline-block;background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
-  .streak b{color:var(--ink)}
-  .sec{font-size:15px;font-weight:600;color:var(--muted);margin:26px 4px 10px;letter-spacing:.2px}
+  .hub{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 14px}
+  .hub h1{font-size:28px;margin:0}
+  .hsub{margin:2px 0 0;color:var(--muted);font-size:15px}
+  .ring{width:64px;height:64px;flex:none;position:relative}
+  .ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke:var(--line);stroke-width:7}
+  .ring circle.on{stroke:var(--ok)}
+  .ring span{position:absolute;inset:0;display:grid;place-items:center;direction:ltr;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+  .status{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgb(0 0 0 / .06)}
+  .status.ok{background:var(--okBg)}
+  .status .ck{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:20px;font-weight:600;background:var(--soft);color:var(--muted)}
+  .status.ok .ck{background:var(--ok);color:#fff}
+  .status b{display:block;font-size:17px;font-weight:600}
+  .status small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .week{display:flex;align-items:center;gap:6px;margin:12px 4px 0}
+  .week i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
+  .week i.on{background:var(--ok);color:#fff;box-shadow:none}
+  .week i.jk{box-shadow:inset 0 0 0 1.5px var(--ok);color:var(--ok)}
+  .week i.td{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc);font-weight:600}
+  .week span{margin-inline-start:auto;font-size:13px;color:var(--muted)}
+  .sec{font-size:13px;font-weight:400;color:var(--muted);margin:24px 16px 8px;letter-spacing:.2px}
   .mis{display:flex;align-items:center;gap:14px;width:100%;border:0;background:var(--card);color:var(--ink);border-radius:16px;
-    padding:14px 16px;margin:0 0 10px;text-align:right;font-family:inherit;cursor:pointer;min-height:72px;
-    box-shadow:0 1px 2px rgb(0 0 0 / .06);transition:transform .12s}
+    padding:12px 14px;margin:0 0 8px;text-align:right;font-family:inherit;cursor:pointer;min-height:72px;transition:transform .12s}
   .mis:active{transform:scale(.985)}
-  .mem{font-size:30px;width:46px;height:46px;border-radius:12px;background:var(--accBg);display:grid;place-items:center;flex:none}
-  .mtx{flex:1;min-width:0}
-  .mtx b{display:block;font-size:19px;font-weight:600}
-  .mtx small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
-  .tag{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
-  .tag.ok{background:var(--okBg);color:var(--ok);font-weight:600}
-  .tag.almost{background:var(--warnBg);color:var(--warn);font-weight:600}
-  .mis.done .mem{background:var(--okBg)}
+  .mis.done{background:var(--okBg)}
+  .mem{font-size:22px;width:40px;height:40px;border-radius:50%;background:var(--accBg);display:grid;place-items:center;flex:none;position:relative}
+  .mem svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8}
+  .mem.prog{box-shadow:0 0 0 2.5px var(--acc)}
   .mis.fun .mem{background:var(--soft)}
+  .mtx{flex:1;min-width:0}
+  .mtx b{font-size:17px;font-weight:600}
+  .mtx em{font-style:normal;font-size:12px;color:var(--muted);margin-inline-start:6px}
+  .mtx small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .mis.done .mtx small{color:var(--ok)}
+  .mis.fix .mtx small{color:var(--warn)}
+  .pill{font-size:15px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--acc);color:var(--onAcc);white-space:nowrap}
+  .pill.warn{background:var(--warn);color:light-dark(#fff,#000)}
+  .pill.soft{background:var(--soft);color:var(--muted);font-weight:400}
+  .tick{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600;flex:none}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--warn);display:inline-block;margin-inline-end:6px;vertical-align:middle}
+  .next{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));margin-top:20px;box-shadow:0 4px 16px rgb(0 0 0 / .12)}
+  .alldone{text-align:center;color:var(--ok);font-weight:600;margin:18px 0 0}
 
   /* question */
   .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -87,13 +112,13 @@
     box-shadow:inset 0 0 0 1px var(--line);transition:transform .1s,background .15s}
   .ch:active:not(:disabled){transform:scale(.97)}
   .ch.ok{background:var(--ok);color:#fff;box-shadow:none;animation:yay .4s}
-  .ch.bad{background:var(--bad);color:#fff;box-shadow:none;animation:shake .35s}
+  .ch.bad{background:var(--soft);color:var(--muted);text-decoration:line-through;box-shadow:none;animation:shake .35s}
   .ch:disabled{opacity:1}
   .ch:disabled:not(.ok):not(.bad){opacity:.45}
   @keyframes yay{40%{transform:scale(1.05)}}
   @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
   .fb{margin-top:14px;padding:12px 16px;border-radius:14px;font-size:18px;display:none;line-height:1.55}
-  .fb.bad{display:block;background:var(--badBg)}
+  .fb.bad{display:block;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
   .fb.ok{display:block;background:var(--okBg);text-align:center;font-weight:600;color:var(--ok)}
   .new{position:absolute;top:-11px;left:14px;background:var(--acc);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px;font-weight:600}
   .gq{font-size:22px;text-align:center}
@@ -111,30 +136,36 @@
   .gmap path.wrong{fill:light-dark(#8e8e93,#636366)}
   .gmap .lbl{font-family:inherit;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;vector-effect:non-scaling-stroke;pointer-events:none}
   .ch small.en,.mis small.en{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px;direction:ltr}
-  .ch.ok small.en,.ch.bad small.en{color:#fff;opacity:.85}
+  .ch.ok small.en{color:#fff;opacity:.85}
   @keyframes blink{50%{opacity:.45}}
 
-  /* pass */
-  .pmis{text-align:center;color:var(--muted);font-size:16px;margin:18px 0 10px;font-weight:600}
-  .stamp{margin:0 auto 18px;text-align:center;font-size:34px;font-weight:700;padding:18px 10px;border-radius:20px;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
-  .stamp small{display:block;font-size:15px;font-weight:400;margin-top:4px;opacity:.8}
-  .stamp.ok{background:var(--okBg);color:var(--ok)}
-  .stamp.almost{background:var(--warnBg);color:var(--warn)}
-  .stamp.no{background:var(--badBg);color:var(--bad)}
-  .steps{list-style:none;padding:6px 16px;margin:0;background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgb(0 0 0 / .06)}
-  .steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
+  /* fin de mission */
+  .pmis{text-align:center;color:var(--muted);font-size:15px;margin:16px 0 14px}
+  .seal{width:72px;height:72px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:34px;font-weight:600;color:#fff;background:var(--ok);animation:pop .35s ease-out;font-variant-numeric:tabular-nums}
+  .seal.warn{background:var(--warn);color:light-dark(#fff,#000);font-size:30px}
+  .ptitle{text-align:center;font-size:30px;font-weight:600;margin:0 0 4px}
+  .psub{text-align:center;color:var(--muted);font-size:15px;margin:0 0 18px}
+  .steps{list-style:none;padding:4px 16px;margin:0;background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgb(0 0 0 / .06)}
+  .steps li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px;min-height:52px}
   .steps li:last-child{border:0}
-  .steps i{font-style:normal;width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;font-weight:700;background:var(--soft);color:var(--muted)}
-  .steps li.ok i{background:var(--ok);color:#fff}
-  .steps li.no i{background:var(--bad);color:#fff}
-  .steps li.todo i{background:var(--warnBg);color:var(--warn)}
-  .steps small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
-  .pnote{text-align:center;color:var(--muted);font-size:15px;margin:14px 0 0}
+  .steps li>span{flex:1}
+  .steps i{font-style:normal;width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--line);color:transparent}
+  .steps li.ok i{background:var(--ok);color:#fff;box-shadow:none}
+  .steps small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .steps li.no small{color:var(--warn)}
+  .steps .pill{border:0;font-family:inherit;cursor:pointer}
+  .pnote{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0}
+  details.recap{margin-top:12px;background:var(--card);border-radius:16px;padding:12px 16px;font-size:15px}
+  details.recap summary{cursor:pointer;color:var(--muted)}
+  details.recap ul{margin:8px 0 0;padding:0;list-style:none}
+  details.recap li{padding:5px 0;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
+  details.recap li:last-child{border:0}
+  details.recap li span:last-child{color:var(--muted);white-space:nowrap}
 
   /* juste pour s'amuser */
   .funcard{text-align:center;min-height:280px;display:flex;flex-direction:column;justify-content:center}
-  .femo{font-size:64px;line-height:1.2}
-  .fname{font-weight:700;font-size:22px;margin:6px 0 8px}
+  .femo{font-size:48px;line-height:1.2}
+  .fname{font-weight:600;font-size:22px;margin:6px 0 8px}
   .funcard p{margin:0;font-size:20px;line-height:1.6}
 
   .sent{text-align:center;color:var(--muted);margin-top:12px;font-size:15px}
@@ -153,11 +184,10 @@
 
   <!-- Choix de l'enfant -->
   <div id="sPick" class="hide screen">
-    <div class="mascot">🦉</div>
-    <h1>מִי מְשַׂחֵק?</h1>
-    <p class="sub">בְּחַר אֶת הַשֵּׁם שֶׁלְּךָ</p>
-    <button class="btn kid" onclick="choose('milan')"><span class="em">🚀</span><span>מִילָאן<small>Milan</small></span></button>
-    <button class="btn kid pink" onclick="choose('chiara')"><span class="em">🌈</span><span>קְיָארָה<small>Chiara</small></span></button>
+    <h1 style="text-align:center;margin-top:24px">מַסָּע</h1>
+    <p class="sub">מִי מְשַׂחֵק?</p>
+    <button class="btn kid" onclick="choose('milan')"><span>מִילָאן<small>Milan</small></span></button>
+    <button class="btn kid" onclick="choose('chiara')"><span>קְיָארָה<small>Chiara</small></span></button>
   </div>
 
   <!-- Mode test de Mik -->
@@ -174,18 +204,20 @@
   <!-- Accueil : missions du jour + « juste pour s'amuser » -->
   <div id="sHub" class="hide screen">
     <header class="hub">
-      <div>
+      <div class="ring" id="hRing"></div>
+      <div style="flex:1">
         <h1 id="hHello"></h1>
         <p class="hsub" id="hToday"></p>
       </div>
-      <div class="ring" id="hRing"><span id="hRingTxt"></span></div>
     </header>
-    <div class="streak">🔥 <b id="hStreak">0</b> יָמִים בִּרְצִיפוּת</div>
-    <h2 class="sec">הַמְּשִׂימוֹת שֶׁל הַיּוֹם</h2>
+    <div id="hStatus"></div>
+    <div class="week" id="hWeek"></div>
+    <h2 class="sec">מְשִׂימוֹת</h2>
     <div id="hMis"></div>
     <h2 class="sec">סְתָם בִּשְׁבִיל הַכֵּיף</h2>
-    <button class="mis fun" onclick="showFun()"><span class="mem">💡</span><span class="mtx"><b>הֲיָדַעְתָּ?</b><small>עֻבְדּוֹת מַפְתִּיעוֹת מֵהָעוֹלָם</small></span><span class="tag">בְּלִי נְקֻדּוֹת</span></button>
-    <button class="btn alt hide" id="resetBtn" onclick="resetTest()">🔄 Remettre le test à zéro</button>
+    <button class="mis fun" onclick="showFun()"><span class="mem">💡</span><span class="mtx"><b>הֲיָדַעְתָּ?</b><small>עֻבְדּוֹת מַפְתִּיעוֹת מֵהָעוֹלָם · בְּלִי נְקֻדּוֹת</small></span></button>
+    <button class="btn alt hide" id="resetBtn" onclick="resetTest()">Remettre le test à zéro</button>
+    <button class="btn next hide" id="hNext"></button>
   </div>
 
   <!-- Jeu -->
@@ -229,7 +261,7 @@
 
   <!-- Juste pour s'amuser -->
   <div id="sFun" class="hide screen">
-    <div class="top"><button class="x" onclick="showHub()" aria-label="סְגִירָה">✕</button><div class="gtitle" style="margin:0">💡 הֲיָדַעְתָּ?</div></div>
+    <div class="top"><button class="x" onclick="showHub()" aria-label="סְגִירָה">✕</button><div class="gtitle" style="margin:0">הֲיָדַעְתָּ?</div></div>
     <div class="card funcard pop" id="funCard"></div>
     <button class="btn" onclick="funNext()">עוֹד עֻבְדָּה ←</button>
   </div>
@@ -1685,7 +1717,7 @@ function combo(ok){
 function confetti(level){
   const cv = $('confetti'), ctx = cv.getContext('2d');
   cv.width = innerWidth; cv.height = innerHeight;
-  const cols = ['#8b5cf6','#f472b6','#fbbf24','#22c55e','#38bdf8','#fb923c'];
+  const ac = getComputedStyle(document.body).getPropertyValue('--acc').trim() || '#0066cc', cols = ['#30d158','#248a3d', ac, '#d1d1d6'];
   const n = 40 + 40*(level||1);
   const ps = Array.from({length:n}, ()=>({x:cv.width/2 + (Math.random()-.5)*60, y:cv.height*0.35,
     vx:(Math.random()-.5)*12, vy:-Math.random()*13-4, r:Math.random()*6+4, c:cols[Math.floor(Math.random()*cols.length)],
@@ -1737,7 +1769,7 @@ function boot(){
 }
 // enfant d'une famille inscrite (page inscription.html) : profil lu sur le serveur, niveau de départ selon la classe
 async function loadFamily(k){
-  show('sPick'); $('sPick').innerHTML = '<div class="mascot">🦉</div><p class="sub">טוֹעֵן…</p>';
+  show('sPick'); $('sPick').innerHTML = '<p class="sub" style="margin-top:40vh">טוֹעֵן…</p>';
   let f = null;
   try{ f = await gcall('getProfile', k); }catch(e){}
   if(!f){
@@ -1763,12 +1795,29 @@ function gradeProfile(grade, name){
 // GEO.NQ / GEO.EN = niqqud et anglais (règle de Mik : hébreu avec voyelles, puis l'anglais entre parenthèses),
 // GEO.F = faits « הידעת? » de Milan, GEO.SIM = drapeaux qui se ressemblent. Carte : borders.json (vraies frontières, 6 teintes).
 const ACTS = {
-  mots:      {he:'מִילִים',  fr:'mots',      em:'📖', n:22},
-  drapeaux:  {he:'דְּגָלִים', fr:'drapeaux',  em:'🚩', n:10},
-  capitales: {he:'בִּירוֹת',  fr:'capitales', em:'🏛️', n:10},
-  carte:     {he:'מַפָּה',    fr:'carte',     em:'🗺️', n:10}
+  mots:      {he:'מִילִים',  fr:'mots',      em:'📖', n:22, min:5},
+  drapeaux:  {he:'דְּגָלִים', fr:'drapeaux',  em:'🚩', n:10, min:3},
+  capitales: {he:'בִּירוֹת',  fr:'capitales', em:'🏛️', n:10, min:3},
+  carte:     {he:'מַפָּה',    fr:'carte',     em:'🗺️', n:10, min:4}
 };
 const ACT_ORDER = ['mots','drapeaux','capitales','carte'];
+// icônes au trait (charte : pas d'emoji en décoration)
+const ICON = {
+  mots: '<svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg>',
+  drapeaux: '<svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5c4-2 7 2 14 0v9c-7 2-10-2-14 0"/></svg>',
+  capitales: '<svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg>',
+  carte: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.5 7.5h15M4.5 16.5h15"/></svg>'
+};
+// couleur de la personne : Milan bleu, Chiara rose, Mik et Oriana graphite, invités une teinte douce tirée du lien
+function setTone(){
+  const base = P.test ? String(KID).replace(/^mik_/, '') : KID;
+  let t = base === 'milan' || base === 'chiara' ? base : '';
+  if(!t && !P.adult && /^f/.test(String(KID))){ let h = 0; for(const c of String(KID)) h = (h * 31 + c.charCodeAt(0)) | 0; t = 't' + Math.abs(h) % 4; }
+  document.body.dataset.tone = t;
+}
+const isGirl = () => KID === 'chiara' || /chiara/.test(String(KID)) || P.girl;
+const isKid = () => !P.adult;
+const parentHe = () => (KID === 'milan' || KID === 'chiara' || /^mik_/.test(String(KID))) ? 'אַבָּא' : 'הַהוֹרִים';
 const CONT_HE = {eu:'אֵירוֹפָּה',as:'אַסְיָה',af:'אַפְרִיקָה',na:'צְפוֹן אָמֶרִיקָה',sa:'דְּרוֹם אָמֶרִיקָה',oc:'אוֹקְיָאנְיָה'};
 const GEOC = {fastMs: 900, maxFast: 4, minPct: 50, ivl: [0,1,2,4,8,16,30,60], newMax: 4};
 const flagOf = iso => String.fromCodePoint(...[...iso].map(c=>0x1F1E6 + c.charCodeAt(0) - 65));
@@ -1806,11 +1855,6 @@ function addPass(act, info){
   G.days = G.days.slice(-90);
   Object.keys(G.passes).sort().slice(0, -45).forEach(k=>delete G.passes[k]);
   delete G.pending[act]; saveGeoLocal();
-}
-function passStreak(){
-  let n = 0, d = today(); if(!G.days.includes(d)) d = addDays(d, -1);
-  while(G.days.includes(d)){ n++; d = addDays(d, -1); }
-  return n;
 }
 // ---------- niveau et choix des pays (ordre de célébrité, comme dans « Géographie Milan ») ----------
 function startLevel(){ if(P.adult) return 4; const g = parseInt(P.grade, 10); return (KID === 'milan' || g >= 6) ? 2 : 1; }
@@ -1861,7 +1905,7 @@ function startGeo(act){
 function geoBar(){
   const a = gs.fixing ? gs.fixDone : gs.i, b = gs.fixing ? gs.fixTotal : gs.qs.length;
   $('gCount').textContent = a + '/' + b; $('gBar').style.width = (100 * a / b) + '%';
-  $('gTitle').textContent = (gs.fixing ? '🔁 תִּקּוּן · ' : ACTS[gs.act].em + ' ') + ACTS[gs.act].he;
+  $('gTitle').textContent = (gs.fixing ? 'תִּקּוּן · ' : '') + ACTS[gs.act].he;
 }
 function geoNext(){
   if(!gs.fixing && gs.i >= gs.qs.length) return geoEnd();
@@ -2007,57 +2051,124 @@ function geoSend(){
   gcall('saveGeo', KID, JSON.stringify(G), JSON.stringify(gs.summary), JSON.stringify(gs.answers)).catch(()=>{});
 }
 
-// ================== ÉCRAN DU PASS (commun à toutes les missions) ==================
-// étapes : 1. terminer  2. répondre sans bâcler  3. corriger les erreurs → ✅ pass
+// ================== ÉCRAN DE FIN (commun à toutes les missions) ==================
+// Checklist du pass : l'enfant voit exactement ce qui lui manque. Jamais de rouge : rater = « pas encore ».
 function showPassScreen(act, st){
-  const A = ACTS[act], step = (ok, txt, sub) => '<li class="' + (ok === true ? 'ok' : ok === false ? 'no' : 'todo') + '"><i>' + (ok === true ? '✓' : ok === false ? '✕' : '…') + '</i><span>' + txt + (sub ? '<small>' + sub + '</small>' : '') + '</span></li>';
+  const A = ACTS[act];
   const asked = act === 'mots' ? sess.asked : gs.qs.length, correct = act === 'mots' ? sess.correct : gs.correct;
-  let html = '<div class="pmis">' + A.em + ' ' + A.he + '</div>';
+  const fixBtn = '<button class="pill warn" onclick="' + (act === 'mots' ? 'startFix()' : 'geoStartFix()') + '">לְתַקֵּן</button>';
+  const step = (ok, txt, sub, extra) => '<li class="' + (ok ? 'ok' : 'no') + '"><i>✓</i><span>' + txt + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (extra || '') + '</li>';
+  const you = isGirl() ? 'עָנִית' : 'עָנִיתָ', fixed = isGirl() ? 'תִּקַּנְתְּ' : 'תִּקַּנְתָּ';
+  let left = 0, title, seal, sub = '', btn, steps;
+  const s1 = step(true, you + ' עַל כָּל ' + asked + ' הַשְּׁאֵלוֹת', correct + ' נְכוֹנוֹת');
   if(st.failed){
-    html += '<div class="stamp no">לֹא עָבַר</div><ol class="steps">' +
-      step(true, 'כָּל הַשְּׁאֵלוֹת נַעֲנוּ') +
-      step(false, st.failed === 'fast' ? 'תְּשׁוּבוֹת מְהִירוֹת מִדַּי' : 'יוֹתֵר מִדַּי טָעֻיּוֹת', st.failed === 'fast' ? 'קוֹרְאִים כָּל שְׁאֵלָה עַד הַסּוֹף' : 'צָרִיךְ לְפָחוֹת חֵצִי נָכוֹן') +
-      step(null, 'מְתַקְּנִים אֶת הַטָּעֻיּוֹת') + '</ol>' +
-      '<p class="pnote">הַתִּרְגּוּל לֹא נֶחְשָׁב. מְנַסִּים שׁוּב, בְּשֶׁקֶט.</p>' +
-      '<button class="btn" onclick="' + (act === 'mots' ? 'startSession()' : "startGeo('" + act + "')") + '">🔁 לְנַסּוֹת שׁוּב</button>';
+    const fast = st.failed === 'fast';
+    left = fast ? 2 : 2;
+    steps = s1 + step(!fast, you + ' בְּלִי לְמַהֵר', fast ? 'הַרְבֵּה תְּשׁוּבוֹת מַהֵר מִדַּי — קוֹרְאִים אֶת הַשְּׁאֵלָה עַד הַסּוֹף' : '') +
+      (fast ? '' : step(false, 'לְפָחוֹת חֲצִי נָכוֹן', 'הַפַּעַם ' + correct + ' מִתּוֹךְ ' + asked)) +
+      step(false, fixed + ' אֶת כָּל הַטָּעֻיּוֹת', 'אַחֲרֵי שֶׁמְּנַסִּים שׁוּב');
+    title = 'עוֹד קְצָת'; sub = 'הַפַּעַם זֶה לֹא נֶחְשָׁב — מְנַסִּים שׁוּב בְּנַחַת';
+    seal = '<div class="seal warn">↻</div>';
+    btn = '<button class="btn" onclick="' + (act === 'mots' ? 'startSession()' : "startGeo('" + act + "')") + '">לְנַסּוֹת שׁוּב</button>';
   } else if(st.toFix){
-    html += '<div class="stamp almost">כִּמְעַט!</div><ol class="steps">' +
-      step(true, 'כָּל הַשְּׁאֵלוֹת נַעֲנוּ', correct + ' נְכוֹנוֹת מִתּוֹךְ ' + asked) +
-      step(true, 'תְּשׁוּבוֹת בִּתְשׂוּמֶת לֵב') +
-      step(null, 'נִשְׁאַר לְתַקֵּן ' + st.toFix + (st.toFix === 1 ? ' טָעוּת' : ' טָעֻיּוֹת'), 'וְאָז מְקַבְּלִים אֶת הַ־✅') + '</ol>' +
-      '<button class="btn" onclick="' + (act === 'mots' ? 'startFix()' : 'geoStartFix()') + '">🔁 לְתַקֵּן עַכְשָׁו</button>';
+    left = 1;
+    steps = s1 + step(true, you + ' בְּלִי לְמַהֵר') +
+      step(false, fixed + ' אֶת כָּל הַטָּעֻיּוֹת', 'נִשְׁאֲרוּ ' + st.toFix, fixBtn);
+    title = 'עוֹד קְצָת'; sub = 'עוֹד צַעַד אֶחָד וּמְקַבְּלִים ✓';
+    seal = '<div class="seal warn">' + left + '</div>';
+    btn = '<button class="btn" onclick="' + (act === 'mots' ? 'startFix()' : 'geoStartFix()') + '">לְתַקֵּן עַכְשָׁו</button>';
   } else {
     const p = passToday(act);
-    html += '<div class="stamp ok">✅ עָבַר!<small>הַיּוֹם ' + (p ? p.t : nowHM()) + '</small></div><ol class="steps">' +
-      step(true, 'כָּל הַשְּׁאֵלוֹת נַעֲנוּ', correct + ' נְכוֹנוֹת מִתּוֹךְ ' + asked) +
-      step(true, 'תְּשׁוּבוֹת בִּתְשׂוּמֶת לֵב') +
-      step(true, 'כָּל הַטָּעֻיּוֹת תֻּקְּנוּ') + '</ol>';
-    const done = ACT_ORDER.filter(a=>passToday(a)).length;
-    html += '<p class="pnote">' + done + ' מִתּוֹךְ 4 מְשִׂימוֹת הַיּוֹם' + (P.family || KID === 'milan' || KID === 'chiara' ? ' · הַהוֹרִים קִבְּלוּ הוֹדָעָה' : '') + '</p>';
-    confetti(3);
+    steps = s1 + step(true, you + ' בְּלִי לְמַהֵר') + step(true, fixed + ' אֶת כָּל הַטָּעֻיּוֹת');
+    title = isGirl() ? 'עָבַרְתְּ!' : P.adult || /^f/.test(String(KID)) ? 'עָבַר!' : 'עָבַרְתָּ!';
+    sub = 'הַיּוֹם ' + (p ? p.t : nowHM());
+    seal = '<div class="seal">✓</div>';
+    btn = '<button class="btn" onclick="showHub()">חֲזָרָה לַמְּשִׂימוֹת</button>';
   }
-  html += '<button class="btn alt" onclick="showHub()">חֲזָרָה לַמְּשִׂימוֹת</button>';
+  let html = '<div class="pmis">' + A.he + '</div>' + seal + '<div class="ptitle">' + title + '</div><p class="psub">' + sub + '</p><ol class="steps">' + steps + '</ol>';
+  if(!P.adult && !P.noMail && !P.test && !P.demo && (st.failed || !st.toFix))
+    html += '<p class="pnote">' + parentHe() + ' קִבֵּל' + (parentHe() === 'הַהוֹרִים' ? 'וּ' : '') + ' הוֹדָעָה</p>';
+  // résumé repliable : ce qu'on a vu pendant la partie
+  const ans = act === 'mots' ? sess.answers.map(a=>({t: a.w, ok: a.ok})) : gs.answers.map(a=>({t: nmi(a.w), ok: a.ok}));
+  if(ans.length){
+    const seen = {}; ans.forEach(a=>{ seen[a.t] = seen[a.t] === false ? false : a.ok; });
+    html += '<details class="recap"><summary>מָה הָיָה בַּמְּשִׂימָה (' + Object.keys(seen).length + ')</summary><ul>' +
+      Object.entries(seen).map(([t, ok])=>'<li><span>' + t + '</span><span>' + (ok ? '⭐' : 'שׁוּב בְּקָרוֹב') + '</span></li>').join('') + '</ul></details>';
+  }
+  html += btn;
+  if(st.failed || st.toFix) html += '<button class="btn alt" onclick="showHub()">חֲזָרָה לַמְּשִׂימוֹת</button>';
   $('passBox').innerHTML = html; show('sPass');
+  // célébration courte, seulement quand les 4 missions du jour sont passées
+  if(!st.failed && !st.toFix && ACT_ORDER.every(a=>passToday(a))) confetti(1);
 }
 
 // ================== ACCUEIL : les missions et « juste pour s'amuser » ==================
+const HE_DAYS = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+// série tolérante : un jour manqué par semaine (joker) ne casse pas la série
+function passStreak(){
+  const has = d => G.days.includes(d);
+  let n = 0, d = today(), jokers = {}, miss = 0;
+  if(!has(d)) d = addDays(d, -1);
+  for(let k = 0; k < 400; k++){
+    if(has(d)){ n++; miss = 0; }
+    else {
+      const wk = weekOf(d);
+      if(jokers[wk] || miss || !n) break;
+      jokers[wk] = d; miss = 1;
+    }
+    d = addDays(d, -1);
+  }
+  passStreak.jokers = jokers;
+  return n;
+}
+function weekOf(d){ const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() - x.getDay()); return x.toISOString().slice(0, 10); }
+function ringSVG(done){
+  const r = 27, C = 2 * Math.PI * r, seg = C / 4, gap = 5;
+  return '<svg viewBox="0 0 64 64">' + [0,1,2,3].map(i=>'<circle cx="32" cy="32" r="' + r + '" class="' + (i < done ? 'on' : '') +
+    '" stroke-dasharray="' + (seg - gap).toFixed(1) + ' ' + (C - seg + gap).toFixed(1) + '" stroke-dashoffset="' + (-i * seg - gap / 2).toFixed(1) + '"/>').join('') +
+    '</svg><span>' + done + '/4</span>';
+}
 function showHub(){
-  const lastOk = G && G.days.length;
-  $('hHello').textContent = 'שָׁלוֹם ' + P.heb + '!';
-  const done = ACT_ORDER.filter(a=>passToday(a)).length;
-  $('hRing').style.setProperty('--p', done / 4);
-  $('hRingTxt').innerHTML = '<b>' + done + '</b>/4';
-  $('hToday').textContent = done === 4 ? 'כָּל הַמְּשִׂימוֹת שֶׁל הַיּוֹם בּוּצְּעוּ! 🎉' : done ? 'יָפֶה! עוֹד ' + (4 - done) + ' מְשִׂימוֹת הַיּוֹם' : 'כָּל מְשִׂימָה שֶׁעוֹבֶרֶת = ✅';
-  $('hStreak').textContent = passStreak();
+  setTone();
+  const kid = isKid(), name = P.heb;
+  $('hHello').textContent = kid ? 'הַמַּסָּע שֶׁל ' + name : 'שָׁלוֹם ' + name;
+  $('hToday').textContent = new Date().toLocaleDateString('he-IL', {weekday:'long', day:'numeric', month:'long'});
+  const passed = ACT_ORDER.filter(a=>passToday(a)), done = passed.length;
+  $('hRing').innerHTML = ringSVG(done);
+  // carte de statut du temps d'écran (enfants seulement)
+  if(kid){
+    const miss = ACT_ORDER.filter(a=>!passToday(a));
+    const last = done ? passed.map(a=>passToday(a).t).sort().pop() : '';
+    $('hStatus').innerHTML = done === 4
+      ? '<div class="status ok"><div class="ck">✓</div><div><b>זְמַן מָסָךְ פָּתוּחַ</b><small>כָּל 4 הַמְּשִׂימוֹת עָבְרוּ · ' + last + '</small></div></div>'
+      : '<div class="status"><div class="ck">' + (4 - done) + '</div><div><b>עוֹד ' + (4 - done === 1 ? 'מְשִׂימָה אַחַת' : (4 - done) + ' מְשִׂימוֹת') + ' לִזְמַן מָסָךְ</b><small>' + miss.map(a=>ACTS[a].he).join(' · ') + '</small></div></div>';
+  } else $('hStatus').innerHTML = '';
+  // les 7 derniers jours + série
+  const st = passStreak(), J = Object.values(passStreak.jokers || {});
+  let w = '';
+  for(let i = 6; i >= 0; i--){
+    const d = addDays(today(), -i), x = new Date(d + 'T12:00:00');
+    w += '<i class="' + (G.days.includes(d) ? 'on' : J.includes(d) ? 'jk' : i === 0 ? 'td' : '') + '">' + HE_DAYS[x.getDay()] + '</i>';
+  }
+  $('hWeek').innerHTML = w + '<span>' + (st ? st + ' יָמִים בִּרְצִיפוּת' : 'מַתְחִילִים רֶצֶף הַיּוֹם') + '</span>';
   // une correction en attente n'a de sens que si la partie est encore en mémoire (sinon : nouvelle partie)
   if(G.pending.mots && !(sess && sess.missed && sess.missed.length && G.pending.mots.day === today())) delete G.pending.mots;
   ['drapeaux','capitales','carte'].forEach(a=>{ if(G.pending[a] && !(gs && gs.act === a && gs.missed.length)) delete G.pending[a]; });
   $('hMis').innerHTML = ACT_ORDER.map(a=>{
     const A = ACTS[a], p = passToday(a), pend = a === 'mots' ? (G.pending.mots && G.pending.mots.day === today()) : G.pending[a];
-    const lvl = a === 'mots' ? 'רָמָה ' + level() + ' · ' + learnedList().length + ' מִילִים' : geoLevel(a) + ' מְדִינוֹת · רָמָה ' + unlocked(a);
-    const state = p ? '<span class="tag ok">✅ עָבַר ' + p.t + '</span>' : pend ? '<span class="tag almost">נִשְׁאַר לְתַקֵּן</span>' : '<span class="tag">' + A.n + ' שְׁאֵלוֹת</span>';
-    return '<button class="mis' + (p ? ' done' : '') + '" onclick="openMission(\'' + a + '\')"><span class="mem">' + A.em + '</span><span class="mtx"><b>' + A.he + '</b><small>' + lvl + '</small></span>' + state + '</button>';
+    const prog = a !== 'mots' && gs && gs.act === a && !gs.fixing && gs.i > 0 && gs.i < gs.qs.length && !p;
+    const lvl = 'רָמָה ' + (a === 'mots' ? level() : unlocked(a));
+    let cls = '', sub, end;
+    if(p){ cls = ' done'; sub = 'עָבַר · ' + (p.score || '') + ' · ' + p.t; end = '<span class="tick">✓</span>'; }
+    else if(pend){ cls = ' fix'; const n = a === 'mots' ? G.pending.mots.n : G.pending[a].n; sub = '<span class="dot"></span>כִּמְעַט — לְתַקֵּן ' + n + (n === 1 ? ' טָעוּת' : ' טָעֻיּוֹת'); end = '<span class="pill warn">לְתַקֵּן</span>'; }
+    else if(prog){ sub = gs.i + '/' + gs.qs.length; end = '<span class="pill">הֶמְשֵׁךְ</span>'; }
+    else { sub = A.n + ' שְׁאֵלוֹת · כְּ־' + A.min + ' דַּקּ׳'; end = '<span class="pill">הַתְחֵל</span>'; }
+    return '<button class="mis' + cls + '" onclick="openMission(\'' + a + '\')"><span class="mem' + (prog ? ' prog' : '') + '">' + ICON[a] + '</span><span class="mtx"><b>' + A.he + '</b><em>' + lvl + '</em><small>' + sub + '</small></span>' + end + '</button>';
   }).join('');
+  // bouton collant : la prochaine mission non passée
+  const nx = ACT_ORDER.find(a=>!passToday(a)), nb = $('hNext');
+  nb.classList.toggle('hide', !nx);
+  if(nx){ nb.textContent = 'הַמְּשִׂימָה הַבָּאָה: ' + ACTS[nx].he.replace(/[֑-ׇ]/g, '') ; nb.onclick = () => openMission(nx); }
   $('resetBtn').classList.toggle('hide', !P.test);
   show('sHub');
 }
@@ -2067,6 +2178,7 @@ function openMission(a){
     return startSession();
   }
   if(G.pending[a] && gs && gs.act === a && gs.missed.length && !gs.fixing && !passToday(a)) return geoStartFix();
+  if(gs && gs.act === a && !gs.fixing && gs.i > 0 && gs.i < gs.qs.length && !passToday(a)){ show('sGeo'); return geoNext(); }   // reprendre
   startGeo(a);
 }
 // « juste pour s'amuser » : הידעת ? sans points
