@@ -1489,7 +1489,7 @@ let KID=null, P=null, S=null, sess=null, cur=null, fix=null;
 const today = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 const addDays = (s,n) => { const d=new Date(s+'T12:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
 function newState(){
-  return {v:2, theta:P.theta, dc:{}, bAdj:{}, placed:false, choices:P.choices, poolTarget:6, pNew:P.pNew,
+  return {v:2, theta:P.theta, dc:{}, bAdj:{}, placed:!!P.noPlacement, choices:P.choices, poolTarget:6, pNew:P.pNew,
           q:0, words:{}, recent:[], streakDays:0, lastDay:'', sessions:0, updated:0};
 }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
@@ -1653,7 +1653,7 @@ function record(w, ok){
   if(S.recent.length >= 10 && S.q % 5 === 0){
     const a = acc();
     if(a > P.target + 0.08){
-      if(S.choices < CFG.maxChoices) S.choices++;
+      if(S.choices < (P.maxChoices || CFG.maxChoices)) S.choices++;
       else S.poolTarget = Math.min(12, S.poolTarget+1);
       S.pNew = Math.max(0.3, S.pNew - 0.05);
     } else if(a < P.target - 0.10){
@@ -1707,6 +1707,9 @@ async function choose(k){
       if(remote){ const r = JSON.parse(remote); if(r.v === 2 && (r.updated||0) > (S.updated||0)){ S = r; fixKnown(); } }
     }catch(e){}
   }
+  // débutant : un début de test commencé avant le réglage est oublié ; jamais plus de choix que prévu
+  if(P.noPlacement && !S.sessions){ S = newState(); S.updated = Date.now(); }
+  if(P.maxChoices && S.choices > P.maxChoices) S.choices = P.maxChoices;
   await loadGeo(); showHub();
 }
 
@@ -1917,12 +1920,15 @@ async function loadFamily(k){
   }
   if(!f){ $('sPick').innerHTML = '<div class="mascot">🦉</div><p class="sub">הַקִּשּׁוּר לֹא תָּקִין. בַּקְּשׁוּ קִשּׁוּר חָדָשׁ.</p>'; return; }
   try{ localStorage.setItem(lsKey('fam_'+k), JSON.stringify(f)); }catch(e){}
-  KIDS[k] = Object.assign(gradeProfile(f.grade, f.name), {family:true});
+  KIDS[k] = Object.assign(gradeProfile(BEGINNERS[k] ? 'debutant' : f.grade, f.name), {family:true});
   choose(k);
 }
 // profil de départ selon la classe (Chiara, 5e : θ 0,9 ; Milan, 6e : θ 1,4) ; adulte : niveau proche de Mik
+// débutants en hébreu (demande de Mik, 2026-12-17) : les mots les plus faciles, 4 choix fixes, pas de test de départ, montée lente
+const BEGINNERS = {fde4bd373: 1};
 function gradeProfile(grade, name){
   const g = String(grade);
+  if(g === 'debutant') return {name, heb:name, theta:-3, target:0.85, newMin:1, pNew:0.85, choices:4, maxChoices:4, noPlacement:true, maxCons:3};
   if(g === 'adulte') return {name, heb:name, theta:4.0, target:0.75, newMin:3, pNew:0.45, choices:6, adult:true, consGaps:[4], maxCons:3};
   const n = Math.max(1, Math.min(12, parseInt(g,10) || 4));
   return {name, heb:name, theta:Math.max(-1.5, Math.min(3, 0.9 + (n-5)*0.5)), target:0.8, newMin:2, pNew:0.55, choices: n >= 6 ? 6 : 4, maxCons:3};
